@@ -1,23 +1,23 @@
+import LocalizedText from "../../components/common/LocalizedText";
+import { useState } from "react";
 import AdminLayout from "../../layouts/AdminLayout";
-import { Bell } from "lucide-react";
-
-export default function Notifications() {
-  return (
-    <AdminLayout title="System Notifications" subtitle="Send and manage system-wide notifications">
-      <div className="rounded-2xl bg-white p-12 shadow-[0_4px_14px_rgba(0,0,0,0.04)] ring-1 ring-black/5 text-center">
-        <div className="flex justify-center mb-4">
-          <div className="h-16 w-16 rounded-full bg-[#FEE4EB] flex items-center justify-center">
-            <Bell className="h-8 w-8 text-[#F33B7D]" />
-          </div>
-        </div>
-        <h2 className="text-lg font-semibold text-[#0D0D0D] mb-2">Notifications Management Coming Soon</h2>
-        <p className="text-sm text-[#8F8C8C] max-w-md mx-auto">
-          Backend endpoints for notifications are not implemented yet. This feature will allow admins to compose, schedule, and send system-wide notifications to users.
-        </p>
-        <p className="text-xs text-[#B8AEB2] mt-4">
-          Status: Pending backend development
-        </p>
-      </div>
-    </AdminLayout>
-  );
+import api from "../../api/axios";
+import { BellRing, CheckCircle2, Send, Users, UserRound, Stethoscope } from "lucide-react";
+export default function Notifications(){
+ const [form,setForm]=useState({title:"",message:"",audience:"all",priority:"normal"}); const [loading,setLoading]=useState(false); const [notice,setNotice]=useState(null); const [error,setError]=useState("");
+ const update=(e)=>setForm(v=>({...v,[e.target.name]:e.target.value}));
+ const submit=async(e)=>{e.preventDefault();setLoading(true);setNotice(null);setError("");try{const r=await api.post("/admin/notifications/broadcast",form);setNotice(r.data?.data||r.data);setForm({title:"",message:"",audience:"all",priority:"normal"});}catch(err){setError(err.response?.data?.message||"Notification could not be sent.");}finally{setLoading(false);}}
+ return <AdminLayout title="Notifications" subtitle="Create and deliver announcements to Flora members.">
+ <div className="grid gap-5 xl:grid-cols-[1.2fr_.8fr]">
+ <form onSubmit={submit} className="rounded-2xl bg-white p-6 shadow-sm ring-1 ring-[#F0DCE4]"><div className="mb-5 flex items-center gap-3"><span className="grid h-11 w-11 place-items-center rounded-xl bg-[#FCE8EF] text-[#E34D83]"><BellRing/></span><div><h2 className="font-semibold text-[#49343D]"><LocalizedText text={"New announcement"} leading={""} trailing={""} /></h2><p className="text-xs text-[#A18D95]"><LocalizedText text={"The notification is delivered in real time."} leading={""} trailing={""} /></p></div></div>
+ {error&&<p className="mb-4 rounded-xl bg-red-50 p-3 text-sm text-red-700">{error}</p>}{notice&&<div className="mb-4 flex items-start gap-2 rounded-xl bg-green-50 p-3 text-sm text-green-800"><CheckCircle2 size={18}/><span><LocalizedText text={"Sent successfully to"} leading={""} trailing={" "} /><b>{notice.sent}</b> <LocalizedText text={"active account(s)."} leading={""} trailing={""} /></span></div>}
+ <label className="mb-2 block text-sm font-medium text-[#66515B]"><LocalizedText text={"Notification title"} leading={""} trailing={""} /></label><input name="title" maxLength="120" required value={form.title} onChange={update} placeholder="e.g. New wellness resources available" className="mb-4 w-full rounded-xl border border-[#EEDDE4] px-4 py-3 text-sm outline-none focus:border-[#E77BA0]"/>
+ <label className="mb-2 block text-sm font-medium text-[#66515B]"><LocalizedText text={"Message"} leading={""} trailing={""} /></label><textarea name="message" maxLength="1000" required rows="5" value={form.message} onChange={update} placeholder="Write a clear and helpful message for members…" className="mb-1 w-full resize-y rounded-xl border border-[#EEDDE4] px-4 py-3 text-sm outline-none focus:border-[#E77BA0]"/><p className="mb-4 text-right text-xs text-[#B09DA5]">{form.message.length}/1000</p>
+ <div className="grid gap-4 sm:grid-cols-2"><div><label className="mb-2 block text-sm font-medium text-[#66515B]"><LocalizedText text={"Send to"} leading={""} trailing={""} /></label><select name="audience" value={form.audience} onChange={update} className="w-full rounded-xl border border-[#EEDDE4] bg-white px-3 py-3 text-sm"><option value="all"><LocalizedText text={"All active members"} leading={""} trailing={""} /></option><option value="patients"><LocalizedText text={"Patients only"} leading={""} trailing={""} /></option><option value="doctors"><LocalizedText text={"Doctors only"} leading={""} trailing={""} /></option></select></div><div><label className="mb-2 block text-sm font-medium text-[#66515B]"><LocalizedText text={"Priority"} leading={""} trailing={""} /></label><select name="priority" value={form.priority} onChange={update} className="w-full rounded-xl border border-[#EEDDE4] bg-white px-3 py-3 text-sm"><option value="low"><LocalizedText text={"Low"} leading={""} trailing={""} /></option><option value="normal"><LocalizedText text={"Normal"} leading={""} trailing={""} /></option><option value="high"><LocalizedText text={"High"} leading={""} trailing={""} /></option></select></div></div>
+ <button disabled={loading||!form.title.trim()||!form.message.trim()} className="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#E94F86] px-5 py-3 text-sm font-semibold text-white shadow-md shadow-[#E94F86]/20 hover:bg-[#D83E75] disabled:cursor-not-allowed disabled:opacity-60"><Send size={17}/>{loading?"Sending…":"Send notification"}</button>
+ </form>
+ <div className="space-y-4"><div className="rounded-2xl bg-gradient-to-br from-[#FCE5ED] to-[#FFF7FA] p-6 ring-1 ring-[#F2D9E3]"><span className="grid h-12 w-12 place-items-center rounded-2xl bg-white text-[#E34D83] shadow-sm"><BellRing size={22}/></span><h3 className="mt-4 text-lg font-semibold text-[#573C48]"><LocalizedText text={"Keep your community informed"} leading={""} trailing={""} /></h3><p className="mt-2 text-sm leading-6 text-[#8D6F7D]"><LocalizedText text={"Share platform updates, new educational resources, maintenance notices and important announcements."} leading={""} trailing={""} /></p></div>
+ <div className="rounded-2xl bg-white p-5 shadow-sm ring-1 ring-[#F0DCE4]"><h3 className="font-semibold text-[#49343D]"><LocalizedText text={"Audience selection"} leading={""} trailing={""} /></h3><div className="mt-4 space-y-4">{[{icon:Users,title:"All active members",desc:"Patients and verified or registered doctors"},{icon:UserRound,title:"Patients",desc:"Active patient accounts"},{icon:Stethoscope,title:"Doctors",desc:"Active doctor accounts"}].map(x=><div key={x.title} className="flex gap-3"><span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-[#FFF1F5] text-[#D85C86]"><x.icon size={17}/></span><div><p className="text-sm font-medium text-[#59434D]">{x.title}</p><p className="text-xs text-[#A18D95]">{x.desc}</p></div></div>)}</div></div>
+ <p className="px-1 text-xs leading-5 text-[#A18D95]"><LocalizedText text={"Messages are stored in each recipient’s notification center and pushed immediately to connected sessions."} leading={""} trailing={""} /></p></div>
+ </div></AdminLayout>
 }

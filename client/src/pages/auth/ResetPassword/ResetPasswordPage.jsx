@@ -1,3 +1,4 @@
+import LocalizedText from "../../../components/common/LocalizedText";
 import React, { useMemo, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import { resetPassword } from "../../../services/auth.service";
@@ -81,15 +82,13 @@ const navigate = useNavigate();
         <KeyRound className="h-5 w-5 text-[#F33B7D]" />
       </div>
       <h2 className="text-center font-display text-xl font-semibold text-[#0D0D0D]">
-        Reset Your Password
-      </h2>
+        <LocalizedText text={"Reset Your Password"} leading={""} trailing={" "} /></h2>
       <p className="mt-1 text-center text-sm text-[#8F8C8C]">
-        Enter your new password below.
-      </p>
+        <LocalizedText text={"Enter your new password below."} leading={""} trailing={" "} /></p>
 
       <form className="mt-6 space-y-4" onSubmit={handleSubmit}>
         <div>
-          <Label>New Password</Label>
+          <Label><LocalizedText text={"New Password"} leading={""} trailing={""} /></Label>
           <PasswordField
             icon={Lock}
             show={showPassword}
@@ -117,7 +116,7 @@ const navigate = useNavigate();
         </div>
 
         <div>
-          <Label>Confirm New Password</Label>
+          <Label><LocalizedText text={"Confirm New Password"} leading={""} trailing={""} /></Label>
           <PasswordField
             icon={Lock}
             show={showConfirm}
@@ -130,8 +129,7 @@ const navigate = useNavigate();
 
         <div>
           <p className="mb-2 text-xs font-semibold text-[#3D3939]">
-            Password must contain:
-          </p>
+            <LocalizedText text={"Password must contain:"} leading={""} trailing={" "} /></p>
           <div className="grid grid-cols-2 gap-2">
             {requirements.map(({ label, test }) => {
               const passed = test(password);
@@ -156,7 +154,7 @@ const navigate = useNavigate();
           </div>
         </div>
 
-        <Button type="submit">Reset Password</Button>
+        <Button type="submit"><LocalizedText text={"Reset Password"} leading={""} trailing={""} /></Button>
       </form>
     </AuthSplitLayout>
   );

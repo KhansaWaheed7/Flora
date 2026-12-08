@@ -1,6 +1,8 @@
 const asyncHandler = require("../utils/asyncHandler");
 const ApiResponse = require("../utils/ApiResponse");
 const { sendMessageSchema } = require("../validators/message.validator");
+const { getIO } = require("../socket");
+const { NEW_MESSAGE, MESSAGE_READ } = require("../constants/socketEvents");
 
 const {
   sendMessage,
@@ -20,6 +22,13 @@ exports.sendMessage = asyncHandler(async (req, res) => {
     validatedData.message,
     req.file
   );
+
+  // Broadcast REST-sent text and attachment messages to the open chat room.
+  try {
+    getIO().to(req.params.chatId).emit(NEW_MESSAGE, message);
+  } catch (socketError) {
+    console.error("Unable to broadcast new chat message:", socketError.message);
+  }
 
   res.status(201).json(
     new ApiResponse(
@@ -56,6 +65,16 @@ exports.markMessagesAsRead = asyncHandler(async (req, res) => {
     req.params.chatId,
     req.user.id
   );
+
+  // Notify the other participant immediately that their messages were read.
+  try {
+    getIO().to(req.params.chatId).emit(MESSAGE_READ, {
+      chatId: req.params.chatId,
+      userId: req.user.id,
+    });
+  } catch (socketError) {
+    console.error("Unable to broadcast chat read status:", socketError.message);
+  }
 
   res.status(200).json(
     new ApiResponse(

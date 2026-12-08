@@ -4,24 +4,18 @@ import {
   UserCheck,
   Stethoscope,
   Users,
-  MessageCircle,
   BarChart3,
+  ClipboardList,
   Bell,
   Settings,
+  BookOpen,
   ChevronDown,
 } from "lucide-react";
 import Logo from "../common/Logo";
+import LanguageSwitcher from "../common/LanguageSwitcher";
+import { useLanguage } from "../../context/LanguageContext";
 
-const navItems = [
-  { icon: LayoutDashboard, label: "Dashboard", path: "/admin/dashboard" },
-  { icon: UserCheck, label: "Doctor Approval", path: "/admin/doctor-approval" },
-  { icon: Stethoscope, label: "Doctors", path: "/admin/doctors" },
-  { icon: Users, label: "Users", path: "/admin/users" },
-  { icon: MessageCircle, label: "Chat Monitoring", path: "/admin/chat-monitoring" },
-  { icon: BarChart3, label: "Consultations", path: "/admin/consultations" },
-  { icon: Bell, label: "Notifications", path: "/admin/notifications" },
-  { icon: Settings, label: "Settings", path: "/admin/settings" },
-];
+
 
 function NavItem({ icon: Icon, label, active, path, onClick }) {
   return (
@@ -42,6 +36,18 @@ function NavItem({ icon: Icon, label, active, path, onClick }) {
 
 export default function AdminSidebar({ sidebarOpen, setSidebarOpen, user = { fullName: "Admin" } }) {
   const location = useLocation();
+  const { t } = useLanguage();
+  const navItems = [
+    { icon: LayoutDashboard, label: t("common.dashboard"), path: "/admin/dashboard" },
+    { icon: UserCheck, label: t("admin.doctorApproval"), path: "/admin/doctor-approval" },
+    { icon: Stethoscope, label: t("admin.doctors"), path: "/admin/doctors" },
+    { icon: Users, label: t("admin.users"), path: "/admin/users" },
+    { icon: BarChart3, label: t("admin.consultations"), path: "/admin/consultations" },
+    { icon: ClipboardList, label: t("admin.activityLogs"), path: "/admin/settings#activity" },
+    { icon: Bell, label: t("common.notifications"), path: "/admin/notifications" },
+    { icon: BookOpen, label: t("admin.educationLibrary"), path: "/admin/education" },
+    { icon: Settings, label: t("common.settings"), path: "/admin/settings" },
+  ];
   const isActive = (path) => location.pathname.startsWith(path);
 
   return (
@@ -58,7 +64,7 @@ export default function AdminSidebar({ sidebarOpen, setSidebarOpen, user = { ful
         <div className="flex items-center px-4 py-6 border-b border-[#F0DCE4] flex-shrink-0">
           <Logo />
           <span className="ml-1 -translate-y-1 rounded-full bg-[#F33B7D] px-2 py-0.5 text-[10px] font-bold text-white">
-            Admin
+            {t("admin.portal")}
           </span>
         </div>
 
@@ -68,7 +74,7 @@ export default function AdminSidebar({ sidebarOpen, setSidebarOpen, user = { ful
               <NavItem
                 key={item.label}
                 {...item}
-                active={isActive(item.path)}
+                active={isActive(item.path.split("#")[0])}
                 onClick={() => setSidebarOpen(false)}
               />
             ))}
@@ -76,6 +82,7 @@ export default function AdminSidebar({ sidebarOpen, setSidebarOpen, user = { ful
         </div>
 
         <div className="border-t border-[#F0DCE4] p-4 flex-shrink-0 bg-[#FEE4EB]">
+          <div className="mb-3 flex justify-end"><LanguageSwitcher /></div>
           <div className="flex items-center gap-3">
             <div className="relative flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-full bg-[#F33B7D] text-sm font-bold text-white">
               {(user?.fullName || "A").charAt(0)}

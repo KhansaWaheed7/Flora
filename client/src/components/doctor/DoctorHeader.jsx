@@ -1,3 +1,4 @@
+import LocalizedText from "../common/LocalizedText";
 import { Menu, Bell, User, Settings, LogOut, ChevronRight } from "lucide-react";
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
@@ -5,6 +6,8 @@ import { useNavigate } from "react-router-dom";
 import Avatar from "../common/Avatar";
 import { logout } from "../../utils/auth";
 import { markNotificationAsRead } from "../../services/notification.service";
+import LanguageSwitcher from "../common/LanguageSwitcher";
+import { useLanguage } from "../../context/LanguageContext";
 
 function getInitials(name = "") {
   const parts = name.trim().split(/\s+/).filter(Boolean);
@@ -49,6 +52,8 @@ export default function DoctorHeader({
   notificationCount = 0,
   notifications = [],
 }) {
+  const { language, t } = useLanguage();
+  const isUrdu = language === "ur";
   const navigate = useNavigate();
   const [showNotifications, setShowNotifications] = useState(false);
   const [showProfile, setShowProfile] = useState(false);
@@ -75,6 +80,7 @@ export default function DoctorHeader({
       </div>
 
       <div className="flex items-center gap-3">
+        <LanguageSwitcher compact />
         <div className="relative z-30">
           <button
             onClick={() => {
@@ -96,9 +102,9 @@ export default function DoctorHeader({
             <div className="absolute right-0 top-12 z-50 w-80 overflow-hidden rounded-2xl border border-[#F0DCE4] bg-white shadow-xl">
               <div className="flex items-center justify-between border-b border-[#F0DCE4] px-4 py-3">
                 <div>
-                  <h3 className="text-sm font-bold text-[#0D0D0D]">Notifications</h3>
+                  <h3 className="text-sm font-bold text-[#0D0D0D]">{t("common.notifications")}</h3>
                   <p className="text-xs text-[#8F8C8C]">
-                    {notificationCount} unread
+                    {notificationCount} {isUrdu ? "غیر پڑھی ہوئی" : "unread"}
                   </p>
                 </div>
               </div>
@@ -107,8 +113,8 @@ export default function DoctorHeader({
                 {notifications.length === 0 ? (
                   <div className="px-4 py-8 text-center">
                     <Bell className="mx-auto h-8 w-8 text-[#D8D3D5]" />
-                    <p className="mt-2 text-sm font-medium text-[#4A4A4A]">No notifications</p>
-                    <p className="mt-1 text-xs text-[#8F8C8C]">You're all caught up!</p>
+                    <p className="mt-2 text-sm font-medium text-[#4A4A4A]">{t("common.noNotifications")}</p>
+                    <p className="mt-1 text-xs text-[#8F8C8C]">{isUrdu ? "آپ تمام اطلاعات دیکھ چکے ہیں!" : "You're all caught up!"}</p>
                   </div>
                 ) : (
                   notifications.map((notification) => (
@@ -159,8 +165,7 @@ export default function DoctorHeader({
                 }}
                 className="flex w-full items-center justify-center gap-1 border-t border-[#F0DCE4] px-4 py-3 text-xs font-semibold text-[#F33B7D] hover:bg-[#FEF4F4]"
               >
-                View all notifications
-                <ChevronRight className="h-3.5 w-3.5" />
+                <LocalizedText text={"View all notifications"} leading={""} trailing={" "} /><ChevronRight className="h-3.5 w-3.5" />
               </button>
             </div>
           )}
@@ -192,14 +197,14 @@ export default function DoctorHeader({
                 </div>
               </div>
               <button onClick={() => { setShowProfile(false); navigate("/doctor/profile"); }} className="flex w-full items-center gap-2 rounded-xl px-3 py-2.5 text-left text-sm text-[#3D3939] hover:bg-[#FEF4F4]">
-                <User className="h-4 w-4" /> <span>Profile</span>
+                <User className="h-4 w-4" /> <span><LocalizedText text={"Profile"} leading={""} trailing={""} /></span>
               </button>
               <button onClick={() => { setShowProfile(false); navigate("/doctor/settings"); }} className="flex w-full items-center gap-2 rounded-xl px-3 py-2.5 text-left text-sm text-[#3D3939] hover:bg-[#FEF4F4]">
-                <Settings className="h-4 w-4" /> <span>Settings</span>
+                <Settings className="h-4 w-4" /> <span><LocalizedText text={"Settings"} leading={""} trailing={""} /></span>
               </button>
               <div className="mt-1 border-t border-[#F0DCE4] pt-1">
                 <button onClick={handleLogout} className="flex w-full items-center gap-2 rounded-xl px-3 py-2.5 text-left text-sm text-[#F33B7D] hover:bg-[#FEF4F4]">
-                  <LogOut className="h-4 w-4" /> <span>Logout</span>
+                  <LogOut className="h-4 w-4" /> <span><LocalizedText text={"Logout"} leading={""} trailing={""} /></span>
                 </button>
               </div>
             </div>

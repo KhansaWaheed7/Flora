@@ -26,14 +26,14 @@ export default function PageLayout({ children, title, subtitle, backTo }) {
   );
 
   return (
-    <div className="flex min-h-screen w-full bg-[#FEF4F4]">
+    <div className="flora-shell flex min-h-screen w-full bg-[#FEF4F4]">
       <Sidebar
         sidebarOpen={sidebarOpen}
         setSidebarOpen={setSidebarOpen}
         user={user}
       />
 
-      <main className="flex-1 p-5 sm:p-7">
+      <main className="min-w-0 w-full flex-1 overflow-x-hidden p-3 sm:p-5 lg:p-7">
         <Header
           title={titleNode}
           subtitle={subtitle}

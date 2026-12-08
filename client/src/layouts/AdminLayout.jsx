@@ -9,7 +9,7 @@ export default function AdminLayout({ children, title, subtitle }) {
   const { user } = useAuth();
 
   return (
-    <div className="flex min-h-screen w-full bg-[#FEF4F4]">
+    <div className="flora-shell flex min-h-screen w-full bg-[#FEF4F4]">
       <AdminSidebar
         sidebarOpen={sidebarOpen}
         setSidebarOpen={setSidebarOpen}

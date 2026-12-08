@@ -1,4 +1,6 @@
 import { Routes, Route, Navigate } from "react-router-dom";
+import LocalizationDomBridge from "./components/common/LocalizationDomBridge";
+import AIConsentGate from "./components/common/AIConsentGate";
 
 import LandingPage from "./pages/public/Landing/LandingPage";
 import TermsAndConditions from "./pages/public/TermsAndConditions";
@@ -18,6 +20,8 @@ import SettingsPage from "./pages/settings/SettingsPage";
 import NotificationsPage from "./pages/notifications/NotificationsPage";
 
 import CycleTrackerDashboard from "./pages/cycle-tracker/CycleTrackerDashboard";
+import DietNutritionPage from "./pages/diet-nutrition/DietNutritionPage";
+import ExercisePage from "./pages/exercise/ExercisePage";
 import LogPeriod from "./pages/cycle-tracker/LogPeriod";
 import EditCycle from "./pages/cycle-tracker/EditCycle";
 import CycleHistory from "./pages/cycle-tracker/CycleHistory";
@@ -50,10 +54,13 @@ import DoctorApproval from "./pages/admin/DoctorApproval";
 import DoctorDetails from "./pages/admin/DoctorDetails";
 import UsersManagement from "./pages/admin/UsersManagement";
 import DoctorManagement from "./pages/admin/DoctorManagement";
-import ChatMonitoring from "./pages/admin/ChatMonitoring";
 import Consultations from "./pages/admin/Consultations";
 import Notifications from "./pages/admin/Notifications";
 import AdminSettings from "./pages/admin/Settings";
+import EducationManagement from "./pages/admin/EducationManagement";
+import EducationResourcesManagement from "./pages/admin/EducationResourcesManagement";
+import EducationLibrary from "./pages/education/EducationLibrary";
+import EducationArticle from "./pages/education/EducationArticle";
 
 // ===== DOCTOR PORTAL IMPORTS =====
 import DoctorRoute from "./routes/DoctorRoute";
@@ -97,7 +104,9 @@ import PatientProfile from "./pages/doctor-portal/PatientProfile";
 
 function App() {
   return (
-    <Routes>
+    <>
+      <LocalizationDomBridge />
+      <Routes>
       {/* ==================== PUBLIC ROUTES ==================== */}
       <Route path="/" element={<LandingPage />} />
       <Route path="/terms" element={<TermsAndConditions />} />
@@ -151,17 +160,40 @@ function App() {
           </ProtectedRoute>
         }
       />
-
       <Route
-    path="/notifications"
-    element={
-      <ProtectedRoute>
-        <NotificationsPage />
-      </ProtectedRoute>
-    }
-  />
+        path="/notifications"
+        element={
+          <ProtectedRoute>
+            <NotificationsPage />
+          </ProtectedRoute>
+        }
+      />
 
-  {/* ==================== CYCLE TRACKER ==================== */}
+      {/* ==================== EDUCATION LIBRARY ==================== */}
+      <Route path="/education" element={<ProtectedRoute><EducationLibrary /></ProtectedRoute>} />
+      <Route path="/education/:identifier" element={<ProtectedRoute><EducationArticle /></ProtectedRoute>} />
+
+      {/* ==================== DIET & NUTRITION ==================== */}
+      <Route
+        path="/diet-nutrition"
+        element={
+          <ProtectedRoute>
+            <DietNutritionPage />
+          </ProtectedRoute>
+        }
+      />
+
+      {/* ==================== EXERCISE ==================== */}
+      <Route
+        path="/exercise"
+        element={
+          <ProtectedRoute>
+            <ExercisePage />
+          </ProtectedRoute>
+        }
+      />
+
+      {/* ==================== CYCLE TRACKER ==================== */}
       <Route
         path="/cycle-tracker"
         element={
@@ -224,7 +256,7 @@ function App() {
         path="/pcos-detection"
         element={
           <ProtectedRoute>
-            <PCOSIntro />
+            <AIConsentGate moduleKey="pcos-detection"><PCOSIntro /></AIConsentGate>
           </ProtectedRoute>
         }
       />
@@ -232,7 +264,7 @@ function App() {
         path="/pcos-detection/assessment"
         element={
           <ProtectedRoute>
-            <PCOSQuestionnaire />
+            <AIConsentGate moduleKey="pcos-detection"><PCOSQuestionnaire /></AIConsentGate>
           </ProtectedRoute>
         }
       />
@@ -240,7 +272,7 @@ function App() {
         path="/pcos-detection/analyzing"
         element={
           <ProtectedRoute>
-            <PCOSAnalyzing />
+            <AIConsentGate moduleKey="pcos-detection"><PCOSAnalyzing /></AIConsentGate>
           </ProtectedRoute>
         }
       />
@@ -248,7 +280,7 @@ function App() {
         path="/pcos-detection/result"
         element={
           <ProtectedRoute>
-            <PCOSResult />
+            <AIConsentGate moduleKey="pcos-detection"><PCOSResult /></AIConsentGate>
           </ProtectedRoute>
         }
       />
@@ -256,7 +288,7 @@ function App() {
         path="/pcos-detection/recommendations"
         element={
           <ProtectedRoute>
-            <PCOSRecommendations />
+            <AIConsentGate moduleKey="pcos-detection"><PCOSRecommendations /></AIConsentGate>
           </ProtectedRoute>
         }
       />
@@ -264,7 +296,7 @@ function App() {
         path="/pcos-detection/history"
         element={
           <ProtectedRoute>
-            <PCOSHistory />
+            <AIConsentGate moduleKey="pcos-detection"><PCOSHistory /></AIConsentGate>
           </ProtectedRoute>
         }
       />
@@ -272,7 +304,7 @@ function App() {
         path="/pcos-detection/:id"
         element={
           <ProtectedRoute>
-            <PCOSDetails />
+            <AIConsentGate moduleKey="pcos-detection"><PCOSDetails /></AIConsentGate>
           </ProtectedRoute>
         }
       />
@@ -287,7 +319,7 @@ function App() {
         }
       />
       <Route
-        path="/pregnancy/update"
+        path="/pregnancy/register"
         element={
           <ProtectedRoute>
             <RegisterPregnancy />
@@ -348,7 +380,7 @@ function App() {
         path="/gynae-assistant"
         element={
           <ProtectedRoute>
-            <GynaeAssistantPage />
+            <AIConsentGate moduleKey="gynae-assistant"><GynaeAssistantPage /></AIConsentGate>
           </ProtectedRoute>
         }
       />
@@ -356,7 +388,7 @@ function App() {
         path="/gynae-assistant/history"
         element={
           <ProtectedRoute>
-            <GynaeConversationHistoryPage />
+            <AIConsentGate moduleKey="gynae-assistant"><GynaeConversationHistoryPage /></AIConsentGate>
           </ProtectedRoute>
         }
       />
@@ -364,7 +396,7 @@ function App() {
         path="/gynae-assistant/history/:id"
         element={
           <ProtectedRoute>
-            <GynaeConversationDetailPage />
+            <AIConsentGate moduleKey="gynae-assistant"><GynaeConversationDetailPage /></AIConsentGate>
           </ProtectedRoute>
         }
       />
@@ -374,7 +406,7 @@ function App() {
         path="/medical-reports"
         element={
           <ProtectedRoute>
-            <MedicalReportsPage />
+            <AIConsentGate moduleKey="medical-reports"><MedicalReportsPage /></AIConsentGate>
           </ProtectedRoute>
         }
       />
@@ -382,7 +414,7 @@ function App() {
         path="/medical-reports/upload"
         element={
           <ProtectedRoute>
-            <UploadMedicalReportPage />
+            <AIConsentGate moduleKey="medical-reports"><UploadMedicalReportPage /></AIConsentGate>
           </ProtectedRoute>
         }
       />
@@ -390,7 +422,7 @@ function App() {
         path="/medical-reports/:id/processing"
         element={
           <ProtectedRoute>
-            <ReportProcessingPage />
+            <AIConsentGate moduleKey="medical-reports"><ReportProcessingPage /></AIConsentGate>
           </ProtectedRoute>
         }
       />
@@ -398,39 +430,28 @@ function App() {
         path="/medical-reports/:id"
         element={
           <ProtectedRoute>
-            <MedicalReportDetailsPage />
+            <AIConsentGate moduleKey="medical-reports"><MedicalReportDetailsPage /></AIConsentGate>
           </ProtectedRoute>
         }
       />
 
-      {/* ==================== CHAT (FEATURE/CHAT BRANCH) ==================== */}
+      {/* ==================== CHAT / CONSULTATIONS ==================== */}
       <Route
-        path="/chat"
-        element={
-          <ProtectedRoute>
-            <MyConsultations />
-          </ProtectedRoute>
-        }
-      />
-
-      <Route
-        path="/chat/doctors"
+        path="/chat/find-doctor"
         element={
           <ProtectedRoute>
             <FindDoctor />
           </ProtectedRoute>
         }
       />
-
       <Route
-  path="/chat/doctors/:id"
-  element={
-    <ProtectedRoute>
-      <PatientDoctorProfile />
-    </ProtectedRoute>
-  }
-/>
-
+        path="/chat/doctor/:id"
+        element={
+          <ProtectedRoute>
+            <PatientDoctorProfile />
+          </ProtectedRoute>
+        }
+      />
       <Route
         path="/chat/request-sent"
         element={
@@ -439,7 +460,6 @@ function App() {
           </ProtectedRoute>
         }
       />
-
       <Route
         path="/chat/my-consultations"
         element={
@@ -448,7 +468,6 @@ function App() {
           </ProtectedRoute>
         }
       />
-
       <Route
         path="/chat/:id/pending"
         element={
@@ -457,7 +476,6 @@ function App() {
           </ProtectedRoute>
         }
       />
-
       <Route
         path="/chat/:id/rejected"
         element={
@@ -466,7 +484,6 @@ function App() {
           </ProtectedRoute>
         }
       />
-
       <Route
         path="/chat/:id/closed"
         element={
@@ -475,7 +492,6 @@ function App() {
           </ProtectedRoute>
         }
       />
-
       <Route
         path="/chat/:id/doctor-profile"
         element={
@@ -484,7 +500,6 @@ function App() {
           </ProtectedRoute>
         }
       />
-
       <Route
         path="/chat/:id"
         element={
@@ -495,12 +510,7 @@ function App() {
       />
 
       {/* ==================== ADMIN PORTAL ==================== */}
-
-      <Route
-  path="/admin"
-  element={<AdminLogin />}
-/>
-
+      <Route path="/admin" element={<AdminLogin />} />
       <Route
         path="/admin/dashboard"
         element={
@@ -509,7 +519,6 @@ function App() {
           </AdminRoute>
         }
       />
-
       <Route
         path="/admin/doctor-approval"
         element={
@@ -518,9 +527,6 @@ function App() {
           </AdminRoute>
         }
       />
-
-      
-
       <Route
         path="/admin/doctor-details/:id"
         element={
@@ -529,16 +535,6 @@ function App() {
           </AdminRoute>
         }
       />
-
-      <Route
-  path="/admin/doctors"
-  element={
-    <AdminRoute>
-      <DoctorManagement />
-    </AdminRoute>
-  }
-/>
-
       <Route
         path="/admin/users"
         element={
@@ -547,16 +543,14 @@ function App() {
           </AdminRoute>
         }
       />
-
       <Route
-        path="/admin/chat-monitoring"
+        path="/admin/doctors"
         element={
           <AdminRoute>
-            <ChatMonitoring />
+            <DoctorManagement />
           </AdminRoute>
         }
       />
-
       <Route
         path="/admin/consultations"
         element={
@@ -565,7 +559,6 @@ function App() {
           </AdminRoute>
         }
       />
-
       <Route
         path="/admin/notifications"
         element={
@@ -574,7 +567,22 @@ function App() {
           </AdminRoute>
         }
       />
-
+      <Route
+        path="/admin/education"
+        element={
+          <AdminRoute>
+            <EducationManagement />
+          </AdminRoute>
+        }
+      />
+      <Route
+        path="/admin/education/resources"
+        element={
+          <AdminRoute>
+            <EducationResourcesManagement />
+          </AdminRoute>
+        }
+      />
       <Route
         path="/admin/settings"
         element={
@@ -593,7 +601,6 @@ function App() {
           </DoctorRoute>
         }
       />
-
       <Route
         path="/doctor/consultation-requests"
         element={
@@ -602,7 +609,6 @@ function App() {
           </DoctorRoute>
         }
       />
-
       <Route
         path="/doctor/active-patients"
         element={
@@ -611,16 +617,14 @@ function App() {
           </DoctorRoute>
         }
       />
-
       <Route
         path="/doctor/messages/:id"
         element={
-          <DoctorRoute> 
+          <DoctorRoute>
             <DoctorChat />
           </DoctorRoute>
         }
       />
-
       <Route
         path="/doctor/patient/:id"
         element={
@@ -629,7 +633,6 @@ function App() {
           </DoctorRoute>
         }
       />
-
       <Route
         path="/doctor/closed-consultations"
         element={
@@ -639,78 +642,74 @@ function App() {
         }
       />
       <Route
-  path="/doctor/verification"
-  element={
-    <DoctorRoute>
-      <DoctorVerification />
-    </DoctorRoute>
-  }
-/>
-
-<Route
-  path="/doctor/messages"
-  element={
-    <DoctorRoute>
-      <DoctorMessages />
-    </DoctorRoute>
-  }
-/>
-
-<Route
-  path="/doctor/schedule"
-  element={
-    <DoctorRoute>
-      <DoctorSchedule />
-    </DoctorRoute>
-  }
-/>
-<Route
-  path="/doctor/notifications"
-  element={
-    <DoctorRoute>
-      <DoctorNotifications />
-    </DoctorRoute>
-  }
-/>
-
-<Route
-  path="/doctor/profile"
-  element={
-    <DoctorRoute>
-      <DoctorProfile />
-    </DoctorRoute>
-  }
-/>
-<Route
-  path="/doctor/profile/details"
-  element={
-    <DoctorRoute>
-      <DoctorProfileDetails />
-    </DoctorRoute>
-  }
-/>
-<Route
-  path="/doctor/profile/edit"
-  element={
-    <DoctorRoute>
-      <DoctorEditProfile />
-    </DoctorRoute>
-  }
-  
-/>
-
-<Route
-  path="/doctor/settings"
-  element={
-    <DoctorRoute>
-      <DoctorSettings />
-    </DoctorRoute>
-  }
-/>
+        path="/doctor/verification"
+        element={
+          <DoctorRoute>
+            <DoctorVerification />
+          </DoctorRoute>
+        }
+      />
+      <Route
+        path="/doctor/messages"
+        element={
+          <DoctorRoute>
+            <DoctorMessages />
+          </DoctorRoute>
+        }
+      />
+      <Route
+        path="/doctor/schedule"
+        element={
+          <DoctorRoute>
+            <DoctorSchedule />
+          </DoctorRoute>
+        }
+      />
+      <Route
+        path="/doctor/notifications"
+        element={
+          <DoctorRoute>
+            <DoctorNotifications />
+          </DoctorRoute>
+        }
+      />
+      <Route
+        path="/doctor/profile"
+        element={
+          <DoctorRoute>
+            <DoctorProfile />
+          </DoctorRoute>
+        }
+      />
+      <Route
+        path="/doctor/profile/details"
+        element={
+          <DoctorRoute>
+            <DoctorProfileDetails />
+          </DoctorRoute>
+        }
+      />
+      <Route
+        path="/doctor/profile/edit"
+        element={
+          <DoctorRoute>
+            <DoctorEditProfile />
+          </DoctorRoute>
+        }
+      />
+      <Route
+        path="/doctor/settings"
+        element={
+          <DoctorRoute>
+            <DoctorSettings />
+          </DoctorRoute>
+        }
+      />
 
       {/* ==================== FALLBACK ==================== */}
       <Route path="*" element={<Navigate to="/dashboard" replace />} />
-    </Routes>
+      </Routes>
+    </>
   );
 }
 

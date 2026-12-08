@@ -1,3 +1,4 @@
+import LocalizedText from "../../components/common/LocalizedText";
 import { useEffect, useState } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import AdminLayout from "../../layouts/AdminLayout";
@@ -149,8 +150,7 @@ export default function DoctorDetails() {
         <div className="flex justify-center py-12">
           <div className="flex items-center gap-2 text-sm text-[#8F8C8C]">
             <div className="h-4 w-4 animate-spin rounded-full border-2 border-[#F33B7D] border-t-transparent"></div>
-            Loading doctor details...
-          </div>
+            <LocalizedText text={"Loading doctor details..."} leading={""} trailing={" "} /></div>
         </div>
       </AdminLayout>
     );
@@ -160,7 +160,7 @@ export default function DoctorDetails() {
     return (
       <AdminLayout title="Doctor Details" subtitle="Review doctor application">
         <div className="text-center py-12">
-          <p className="text-sm text-red-600">Doctor not found</p>
+          <p className="text-sm text-red-600"><LocalizedText text={"Doctor not found"} leading={""} trailing={""} /></p>
         </div>
       </AdminLayout>
     );
@@ -172,8 +172,7 @@ export default function DoctorDetails() {
         onClick={() => navigate("/admin/doctor-approval")}
         className="mb-4 flex items-center gap-2 text-sm font-semibold text-[#F33B7D] hover:text-[#d92b6b] transition-colors"
       >
-        <ArrowLeft className="h-4 w-4" /> Back to Approvals
-      </button>
+        <ArrowLeft className="h-4 w-4" /> <LocalizedText text={"Back to Approvals"} leading={""} trailing={" "} /></button>
 
       {error && (
         <div className="mb-4 rounded-xl bg-red-50 px-4 py-3 text-sm text-red-600 ring-1 ring-red-100 flex items-center gap-2">
@@ -215,8 +214,7 @@ export default function DoctorDetails() {
             <div className="border-b border-[#F0DCE4] pb-4">
               <h3 className="text-sm font-semibold text-[#0D0D0D] mb-3 flex items-center gap-2">
                 <User className="h-4 w-4 text-[#F33B7D]" />
-                Contact Information
-              </h3>
+                <LocalizedText text={"Contact Information"} leading={""} trailing={" "} /></h3>
               <div className="space-y-2">
                 <div className="flex items-center gap-2 text-sm text-[#3D3939]">
                   <Mail className="h-4 w-4 text-[#8F8C8C]" />
@@ -235,16 +233,15 @@ export default function DoctorDetails() {
             <div className="border-b border-[#F0DCE4] pb-4">
               <h3 className="text-sm font-semibold text-[#0D0D0D] mb-3 flex items-center gap-2">
                 <BriefcaseMedical className="h-4 w-4 text-[#F33B7D]" />
-                Professional Details
-              </h3>
+                <LocalizedText text={"Professional Details"} leading={""} trailing={" "} /></h3>
               <div className="space-y-2 text-sm">
                 <div className="flex justify-between py-1">
-                  <span className="text-[#8F8C8C]">Specialization:</span>
+                  <span className="text-[#8F8C8C]"><LocalizedText text={"Specialization:"} leading={""} trailing={""} /></span>
                   <span className="text-[#0D0D0D] font-medium">{doctor.specialization || "N/A"}</span>
                 </div>
                 {doctor.hospital && (
                   <div className="flex justify-between py-1">
-                    <span className="text-[#8F8C8C]">Hospital/Clinic:</span>
+                    <span className="text-[#8F8C8C]"><LocalizedText text={"Hospital/Clinic:"} leading={""} trailing={""} /></span>
                     <span className="text-[#0D0D0D] font-medium flex items-center gap-1">
                       <Building2 className="h-3.5 w-3.5 text-[#8F8C8C]" />
                       {doctor.hospital}
@@ -253,7 +250,7 @@ export default function DoctorDetails() {
                 )}
                 {doctor.doctorVerification?.pmdcRegistrationNumber && (
                   <div className="flex justify-between py-1">
-                    <span className="text-[#8F8C8C]">PMDC Registration:</span>
+                    <span className="text-[#8F8C8C]"><LocalizedText text={"PMDC Registration:"} leading={""} trailing={""} /></span>
                     <span className="text-[#0D0D0D] font-medium flex items-center gap-1">
                       <IdCard className="h-3.5 w-3.5 text-[#8F8C8C]" />
                       {doctor.doctorVerification.pmdcRegistrationNumber}
@@ -262,7 +259,7 @@ export default function DoctorDetails() {
                 )}
                 {doctor.doctorVerification?.registrationType && (
                   <div className="flex justify-between py-1">
-                    <span className="text-[#8F8C8C]">Registration Type:</span>
+                    <span className="text-[#8F8C8C]"><LocalizedText text={"Registration Type:"} leading={""} trailing={""} /></span>
                     <span className="text-[#0D0D0D] font-medium">
                       {doctor.doctorVerification.registrationType.charAt(0).toUpperCase() + 
                        doctor.doctorVerification.registrationType.slice(1)}
@@ -271,7 +268,7 @@ export default function DoctorDetails() {
                 )}
                 {doctor.yearsOfExperience !== undefined && doctor.yearsOfExperience !== null && (
                   <div className="flex justify-between py-1">
-                    <span className="text-[#8F8C8C]">Years of Experience:</span>
+                    <span className="text-[#8F8C8C]"><LocalizedText text={"Years of Experience:"} leading={""} trailing={""} /></span>
                     <span className="text-[#0D0D0D] font-medium flex items-center gap-1">
                       <Clock className="h-3.5 w-3.5 text-[#8F8C8C]" />
                       {doctor.yearsOfExperience} {doctor.yearsOfExperience === 1 ? 'year' : 'years'}
@@ -286,8 +283,7 @@ export default function DoctorDetails() {
               <div className="border-b border-[#F0DCE4] pb-4">
                 <h3 className="text-sm font-semibold text-[#0D0D0D] mb-3 flex items-center gap-2">
                   <GraduationCap className="h-4 w-4 text-[#F33B7D]" />
-                  Qualifications
-                </h3>
+                  <LocalizedText text={"Qualifications"} leading={""} trailing={" "} /></h3>
                 <div className="space-y-3">
                   {doctor.doctorVerification.qualifications.map((qual, index) => (
                     <div key={index} className="bg-[#FEFAFB] p-3 rounded-lg border border-[#F0DCE4]">
@@ -296,7 +292,7 @@ export default function DoctorDetails() {
                       {qual.completionYear && (
                         <p className="text-xs text-[#8F8C8C] flex items-center gap-1 mt-1">
                           <Calendar className="h-3 w-3" />
-                          Completed: {qual.completionYear}
+                          <LocalizedText text={"Completed:"} leading={""} trailing={" "} />{qual.completionYear}
                         </p>
                       )}
                     </div>
@@ -310,7 +306,7 @@ export default function DoctorDetails() {
               <div className="border-b border-[#F0DCE4] pb-4">
                 <h3 className="text-sm font-semibold text-[#0D0D0D] mb-3 flex items-center gap-2">
                   <FileText className="h-4 w-4 text-[#F33B7D]" />
-                  Verification Documents ({doctor.doctorVerification.documents.length})
+                  <LocalizedText text={"Verification Documents ("} leading={""} trailing={""} />{doctor.doctorVerification.documents.length})
                 </h3>
 
                 <div className="space-y-2">
@@ -336,15 +332,14 @@ export default function DoctorDetails() {
                               </span>
                               {!hasUrl && (
                                 <span className="text-xs bg-red-100 text-red-700 px-2 py-0.5 rounded-full flex-shrink-0">
-                                  No URL
-                                </span>
+                                  <LocalizedText text={"No URL"} leading={""} trailing={" "} /></span>
                               )}
                             </div>
                             <div className="flex items-center gap-3 mt-0.5 flex-wrap">
                               {doc.uploadedAt && (
                                 <p className="text-xs text-[#8F8C8C] flex items-center gap-1">
                                   <Calendar className="h-3 w-3" />
-                                  Uploaded: {new Date(doc.uploadedAt).toLocaleDateString()}
+                                  <LocalizedText text={"Uploaded:"} leading={""} trailing={" "} />{new Date(doc.uploadedAt).toLocaleDateString()}
                                 </p>
                               )}
                               {doc.originalName && (
@@ -354,7 +349,7 @@ export default function DoctorDetails() {
                               )}
                               {doc.publicId && (
                                 <p className="text-xs text-[#8F8C8C]">
-                                  ID: {doc.publicId.substring(0, 20)}...
+                                  <LocalizedText text={"ID:"} leading={""} trailing={" "} />{doc.publicId.substring(0, 20)}...
                                 </p>
                               )}
                             </div>
@@ -367,13 +362,11 @@ export default function DoctorDetails() {
                               className="text-sm font-semibold text-[#F33B7D] hover:underline flex items-center gap-1 px-3 py-1 rounded-lg hover:bg-[#F33B7D]/10 transition-colors"
                             >
                               <ExternalLink className="h-4 w-4" />
-                              View
-                            </button>
+                              <LocalizedText text={"View"} leading={""} trailing={" "} /></button>
                           ) : (
                             <span className="text-sm text-red-500 flex items-center gap-1 px-3 py-1">
                               <AlertCircle className="h-4 w-4" />
-                              Missing URL
-                            </span>
+                              <LocalizedText text={"Missing URL"} leading={""} trailing={" "} /></span>
                           )}
                         </div>
                       </div>
@@ -386,7 +379,7 @@ export default function DoctorDetails() {
             {/* Bio */}
             {doctor.bio && (
               <div>
-                <h3 className="text-sm font-semibold text-[#0D0D0D] mb-2">About</h3>
+                <h3 className="text-sm font-semibold text-[#0D0D0D] mb-2"><LocalizedText text={"About"} leading={""} trailing={""} /></h3>
                 <p className="text-sm text-[#3D3939] leading-relaxed">{doctor.bio}</p>
               </div>
             )}
@@ -395,7 +388,7 @@ export default function DoctorDetails() {
 
         {/* Action Panel */}
         <div className="rounded-2xl bg-white p-6 shadow-[0_4px_14px_rgba(0,0,0,0.04)] ring-1 ring-black/5 h-fit sticky top-4">
-          <h3 className="text-sm font-semibold text-[#0D0D0D] mb-4">Approval Decision</h3>
+          <h3 className="text-sm font-semibold text-[#0D0D0D] mb-4"><LocalizedText text={"Approval Decision"} leading={""} trailing={""} /></h3>
           
           <div className="space-y-3">
             <button
@@ -418,28 +411,23 @@ export default function DoctorDetails() {
           </div>
 
           <div className="mt-4 p-3 rounded-lg bg-[#FEF4F4] text-xs">
-            <p className="font-semibold text-[#0D0D0D] mb-2">Review checklist:</p>
+            <p className="font-semibold text-[#0D0D0D] mb-2"><LocalizedText text={"Review checklist:"} leading={""} trailing={""} /></p>
             <ul className="space-y-1.5 text-[#8F8C8C]">
               <li className="flex items-center gap-2">
                 <CheckCircle className="h-3 w-3 text-[#22C55E]" />
-                Verify identity
-              </li>
+                <LocalizedText text={"Verify identity"} leading={""} trailing={" "} /></li>
               <li className="flex items-center gap-2">
                 <CheckCircle className="h-3 w-3 text-[#22C55E]" />
-                Check specialization
-              </li>
+                <LocalizedText text={"Check specialization"} leading={""} trailing={" "} /></li>
               <li className="flex items-center gap-2">
                 <CheckCircle className="h-3 w-3 text-[#22C55E]" />
-                Review qualifications
-              </li>
+                <LocalizedText text={"Review qualifications"} leading={""} trailing={" "} /></li>
               <li className="flex items-center gap-2">
                 <CheckCircle className="h-3 w-3 text-[#22C55E]" />
-                Validate PMDC registration
-              </li>
+                <LocalizedText text={"Validate PMDC registration"} leading={""} trailing={" "} /></li>
               <li className="flex items-center gap-2">
                 <CheckCircle className="h-3 w-3 text-[#22C55E]" />
-                Review documents
-              </li>
+                <LocalizedText text={"Review documents"} leading={""} trailing={" "} /></li>
             </ul>
           </div>
         </div>

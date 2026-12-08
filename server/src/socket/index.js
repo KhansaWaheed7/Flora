@@ -23,6 +23,9 @@ const initializeSocket = (server) => {
 
   io.on("connection", (socket) => {
 
+  // Private room for inbox/list events across all authenticated sessions.
+  socket.join(`user:${socket.user._id.toString()}`);
+
   console.log(
     `${socket.user.fullName} connected (${socket.id})`
   );

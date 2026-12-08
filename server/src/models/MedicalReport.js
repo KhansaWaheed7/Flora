@@ -284,6 +284,7 @@ const medicalReportSchema = new mongoose.Schema(
         default: "web",
       },
       userAgent: String,
+      language: { type: String, enum: ["en", "ur"], default: "en" },
     },
 
     disclaimer: {

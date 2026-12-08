@@ -2,9 +2,10 @@ const Pregnancy = require("../models/Pregnancy");
 const PregnancyReminder = require("../models/PregnancyReminder");
 const ApiError = require("../utils/ApiError");
 const Notification = require("../models/Notification");
+const { localizeStaticContent } = require("../utils/localization");
 
 // Get all reminders
-const getReminders = async (userId) => {
+const getReminders = async (userId, language = "en") => {
   const pregnancy = await Pregnancy.findOne({
     user: userId,
     isActive: true,
@@ -14,9 +15,10 @@ const getReminders = async (userId) => {
     throw new ApiError(404, "Active pregnancy not found.");
   }
 
-  return await PregnancyReminder.find({
+  const reminders = await PregnancyReminder.find({
     pregnancy: pregnancy._id,
-  }).sort({ week: 1 });
+  }).sort({ week: 1 }).lean();
+  return localizeStaticContent(reminders, language);
 };
 
 // Mark reminder completed
@@ -63,7 +65,7 @@ const completeReminder = async (userId, reminderId) => {
 };
 
 // Get next pending reminder
-const getUpcomingReminder = async (userId) => {
+const getUpcomingReminder = async (userId, language = "en") => {
   const pregnancy = await Pregnancy.findOne({
     user: userId,
     isActive: true,
@@ -79,7 +81,7 @@ const getUpcomingReminder = async (userId) => {
     week: { $gte: pregnancy.currentWeek },
   }).sort({ week: 1 });
 
-  return reminder;
+  return localizeStaticContent(reminder?.toObject ? reminder.toObject() : reminder, language);
 };
 
 module.exports = {

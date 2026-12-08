@@ -1,5 +1,6 @@
 // client/src/pages/gynae-assistant/GynaeConversationHistoryPage.jsx
 
+import LocalizedText from "../../components/common/LocalizedText";
 import { useEffect, useMemo, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import {
@@ -316,8 +317,7 @@ export default function GynaeConversationHistoryPage() {
             className="inline-flex items-center justify-center gap-2 rounded-xl border border-[#F33B7D] bg-white px-4 py-2.5 text-xs font-semibold text-[#F33B7D] transition hover:bg-[#FEE4EB]"
           >
             <Plus className="h-4 w-4" />
-            New Conversation
-          </button>
+            <LocalizedText text={"New Conversation"} leading={""} trailing={" "} /></button>
         </div>
 
         {/* CONTENT */}
@@ -327,8 +327,7 @@ export default function GynaeConversationHistoryPage() {
             <div className="flex min-h-[300px] items-center justify-center">
               <div className="flex items-center gap-3 text-sm text-[#8F8C8C]">
                 <div className="h-5 w-5 animate-spin rounded-full border-2 border-[#F33B7D] border-t-transparent" />
-                Loading conversation history...
-              </div>
+                <LocalizedText text={"Loading conversation history..."} leading={""} trailing={" "} /></div>
             </div>
           )}
 
@@ -338,14 +337,13 @@ export default function GynaeConversationHistoryPage() {
               <div className="flex items-start gap-3">
                 <AlertTriangle className="h-5 w-5 flex-shrink-0 text-[#F33B7D]" />
                 <div>
-                  <p className="font-medium text-[#3D3939]">Failed to load conversations</p>
+                  <p className="font-medium text-[#3D3939]"><LocalizedText text={"Failed to load conversations"} leading={""} trailing={""} /></p>
                   <p className="mt-1">{error}</p>
                   <button
                     onClick={loadConversations}
                     className="mt-3 rounded-lg bg-[#F33B7D] px-4 py-2 text-xs font-medium text-white hover:bg-[#d92f6b]"
                   >
-                    Try Again
-                  </button>
+                    <LocalizedText text={"Try Again"} leading={""} trailing={" "} /></button>
                 </div>
               </div>
             </div>
@@ -375,8 +373,7 @@ export default function GynaeConversationHistoryPage() {
                   onClick={() => setFilter("all")}
                   className="mt-4 rounded-lg bg-[#F33B7D] px-4 py-2 text-xs font-medium text-white hover:bg-[#d92f6b]"
                 >
-                  View all conversations
-                </button>
+                  <LocalizedText text={"View all conversations"} leading={""} trailing={" "} /></button>
               )}
             </div>
           )}
@@ -452,7 +449,7 @@ export default function GynaeConversationHistoryPage() {
                           )}
 
                           <span className="text-[10px] text-[#B8AEB2]">
-                            {messageCount} message{messageCount !== 1 ? "s" : ""}
+                            {messageCount} <LocalizedText text={"message"} leading={""} trailing={""} />{messageCount !== 1 ? "s" : ""}
                           </span>
                         </div>
                       </div>
@@ -494,12 +491,9 @@ export default function GynaeConversationHistoryPage() {
 
           <div>
             <p className="text-xs font-semibold text-[#3D3939]">
-              Your conversations are private and secure.
-            </p>
+              <LocalizedText text={"Your conversations are private and secure."} leading={""} trailing={" "} /></p>
             <p className="mt-1 text-xs leading-5 text-[#8F8C8C]">
-              Only you can view your Gynae Assistant conversation history. All data is
-              encrypted and stored securely.
-            </p>
+              <LocalizedText text={"Only you can view your Gynae Assistant conversation history. All data is\r\n              encrypted and stored securely."} leading={""} trailing={" "} /></p>
           </div>
         </div>
       </div>
@@ -512,8 +506,7 @@ export default function GynaeConversationHistoryPage() {
             <div className="border-b border-[#F1E8EA] px-6 py-4">
               <div className="flex items-center justify-between">
                 <h3 className="text-lg font-semibold text-[#0D0D0D]">
-                  Delete Conversation
-                </h3>
+                  <LocalizedText text={"Delete Conversation"} leading={""} trailing={" "} /></h3>
                 <button
                   onClick={handleCancelDelete}
                   className="rounded-full p-1 hover:bg-[#FEF4F4]"
@@ -531,19 +524,16 @@ export default function GynaeConversationHistoryPage() {
                 </div>
                 <div>
                   <p className="text-sm text-[#3D3939]">
-                    Are you sure you want to delete this conversation?
-                  </p>
+                    <LocalizedText text={"Are you sure you want to delete this conversation?"} leading={""} trailing={" "} /></p>
                   <p className="mt-1 text-sm text-[#8F8C8C]">
                     <span className="font-medium">
                       "{getConversationDisplayTitle(selectedConversation)}"
                     </span>
                     <br />
-                    This action cannot be undone and all messages will be permanently removed.
-                  </p>
+                    <LocalizedText text={"This action cannot be undone and all messages will be permanently removed."} leading={""} trailing={" "} /></p>
                   {selectedConversation.messages && (
                     <p className="mt-2 text-xs text-[#B8AEB2]">
-                      {getMessageCount(selectedConversation.messages)} messages will be deleted
-                    </p>
+                      {getMessageCount(selectedConversation.messages)} <LocalizedText text={"messages will be deleted"} leading={""} trailing={" "} /></p>
                   )}
                 </div>
               </div>
@@ -558,8 +548,7 @@ export default function GynaeConversationHistoryPage() {
                   disabled={isDeleting}
                   className="flex-1 rounded-xl border border-[#F1E8EA] bg-white px-4 py-2.5 text-sm font-medium text-[#3D3939] transition hover:bg-[#FEF4F4] disabled:opacity-50"
                 >
-                  Cancel
-                </button>
+                  <LocalizedText text={"Cancel"} leading={""} trailing={" "} /></button>
                 <button
                   type="button"
                   onClick={handleConfirmDelete}
@@ -569,8 +558,7 @@ export default function GynaeConversationHistoryPage() {
                   {isDeleting ? (
                     <span className="flex items-center justify-center gap-2">
                       <span className="h-4 w-4 animate-spin rounded-full border-2 border-white border-t-transparent" />
-                      Deleting...
-                    </span>
+                      <LocalizedText text={"Deleting..."} leading={""} trailing={" "} /></span>
                   ) : (
                     "Delete"
                   )}

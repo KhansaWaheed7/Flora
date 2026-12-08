@@ -1,13 +1,13 @@
 // DashboardLayout.jsx
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import Sidebar from "../components/dashboard/Sidebar";
 import Header from "../components/dashboard/Header";
 import { useAuth } from "../context/AuthContext";
+import { useLanguage } from "../context/LanguageContext";
 
 
 export default function DashboardLayout({
   children,
-  title,
   subtitle,
 }) {
   
@@ -16,6 +16,7 @@ export default function DashboardLayout({
   const [profileOpen, setProfileOpen] = useState(false);
 
 const { user } = useAuth();
+const { language } = useLanguage();
 const userName =
   user?.fullName?.split(" ")[0] ||
   user?.name?.split(" ")[0] ||
@@ -23,14 +24,14 @@ const userName =
 
 const currentHour = new Date().getHours();
 
-let greeting = "Good Morning";
+let greeting = language === "ur" ? "صبح بخیر" : "Good Morning";
 
 if (currentHour >= 12 && currentHour < 17) {
-  greeting = "Good Afternoon";
+  greeting = language === "ur" ? "دوپہر بخیر" : "Good Afternoon";
 } else if (currentHour >= 17 && currentHour < 21) {
-  greeting = "Good Evening";
+  greeting = language === "ur" ? "شام بخیر" : "Good Evening";
 } else if (currentHour >= 21 || currentHour < 5) {
-  greeting = "Good Night";
+  greeting = language === "ur" ? "شب بخیر" : "Good Night";
 }
 
 const greetingTitle = `${greeting}, ${userName} `;
@@ -46,14 +47,14 @@ const greetingTitle = `${greeting}, ${userName} `;
   };
 
   return (
-    <div className="flex min-h-screen w-full bg-[#FEF4F4]">
+    <div className="flora-shell flex min-h-screen w-full bg-[#FEF4F4]">
       <Sidebar 
         sidebarOpen={sidebarOpen}
         setSidebarOpen={setSidebarOpen}
         user={user}
       />
 
-      <main className="flex-1 p-5 sm:p-7">
+      <main className="min-w-0 w-full flex-1 overflow-x-hidden p-3 sm:p-5 lg:p-7">
         <Header
           title={greetingTitle}
           subtitle={subtitle}

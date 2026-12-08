@@ -3,6 +3,7 @@ const Message = require("../models/Message");
 const ApiError = require("../utils/ApiError");
 const EncryptionUtil = require("../utils/encryptionUtil");
 const { createNotification } = require("./notification.service");
+const { emitToUser } = require("../socket/services/socketEmitter");
 
 
 // Send Message
@@ -112,24 +113,30 @@ const sendMessage = async (
     receiver.toString() ===
     chat.patient.toString()
   ) {
-    chat.unreadCounts.patient += 1;
+    chat.unreadCounts.patient = (chat.unreadCounts.patient || 0) + 1;
   } else {
-    chat.unreadCounts.doctor += 1;
+    chat.unreadCounts.doctor = (chat.unreadCounts.doctor || 0) + 1;
   }
 
   await chat.save();
 
-  await createNotification({
-    userId: receiver,
-    type: "message",
-    title: "New message",
-    message: message?.trim()
-      ? "You received a new secure message."
-      : "You received a new attachment.",
-    link: `/chat/${chat._id}`,
-    uniqueKey: `message-${newMessage._id}`,
-    metadata: { chatId: chat._id, messageId: newMessage._id, senderId },
-  });
+  // A notification failure must never stop the message from being delivered
+  // in real time (the message is already saved at this point).
+  try {
+    await createNotification({
+      userId: receiver,
+      type: "message",
+      title: "New message",
+      message: message?.trim()
+        ? "You received a new secure message."
+        : "You received a new attachment.",
+      link: `/chat/${chat._id}`,
+      uniqueKey: `message-${newMessage._id}`,
+      metadata: { chatId: chat._id, messageId: newMessage._id, senderId },
+    });
+  } catch (notificationError) {
+    console.error("Message notification failed:", notificationError.message);
+  }
 
   const populatedMessage = await newMessage.populate(
   "sender",
@@ -144,6 +151,16 @@ if (messageResponse.attachment) {
   delete messageResponse.attachment.encryptionIV;
   delete messageResponse.attachment.encryptionAuthTag;
 }
+
+// Update the recipient's conversation list even when they have not joined
+// this individual chat room.
+emitToUser(receiver, "conversation:new-message", {
+  chatId: chat._id.toString(),
+  message: messageResponse,
+  unreadCount: receiver.toString() === chat.patient.toString()
+    ? chat.unreadCounts.patient
+    : chat.unreadCounts.doctor,
+});
 
 return messageResponse;
 };
@@ -318,6 +335,11 @@ console.log("Messages marked as read:", {
   }
 
   await chat.save();
+
+  emitToUser(userId, "conversation:read", {
+    chatId: chat._id.toString(),
+    unreadCount: 0,
+  });
 
   return true;
 

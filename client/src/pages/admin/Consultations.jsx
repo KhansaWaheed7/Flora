@@ -1,23 +1,24 @@
+import LocalizedText from "../../components/common/LocalizedText";
+import { useEffect, useState } from "react";
 import AdminLayout from "../../layouts/AdminLayout";
-import { BarChart3 } from "lucide-react";
+import api from "../../api/axios";
+import { Activity, CalendarDays, CheckCircle2, Clock3, RefreshCw, XCircle } from "lucide-react";
 
+const Stat = ({ label, value, icon: Icon, tone }) => <div className="rounded-2xl bg-white p-5 shadow-sm ring-1 ring-[#F0DCE4]"><div className="flex items-center justify-between"><p className="text-sm text-[#8F7C84]">{label}</p><span className={`grid h-10 w-10 place-items-center rounded-xl ${tone}`}><Icon size={19}/></span></div><p className="mt-3 text-3xl font-semibold text-[#3D2932]">{value ?? "—"}</p></div>;
 export default function Consultations() {
-  return (
-    <AdminLayout title="Consultations Analytics" subtitle="View consultation statistics and trends">
-      <div className="rounded-2xl bg-white p-12 shadow-[0_4px_14px_rgba(0,0,0,0.04)] ring-1 ring-black/5 text-center">
-        <div className="flex justify-center mb-4">
-          <div className="h-16 w-16 rounded-full bg-[#FEE4EB] flex items-center justify-center">
-            <BarChart3 className="h-8 w-8 text-[#F33B7D]" />
-          </div>
-        </div>
-        <h2 className="text-lg font-semibold text-[#0D0D0D] mb-2">Consultations Analytics Coming Soon</h2>
-        <p className="text-sm text-[#8F8C8C] max-w-md mx-auto">
-          Backend endpoints for consultations analytics are not implemented yet. This feature will display consultation statistics, trends, and performance metrics.
-        </p>
-        <p className="text-xs text-[#B8AEB2] mt-4">
-          Status: Pending backend development
-        </p>
-      </div>
-    </AdminLayout>
-  );
+  const [data,setData]=useState(null); const [loading,setLoading]=useState(true); const [error,setError]=useState("");
+  const load=async()=>{try{setLoading(true);setError("");const r=await api.get("/admin/consultations");setData(r.data?.data||r.data);}catch(e){setError(e.response?.data?.message||"Could not load consultation overview.");}finally{setLoading(false);}};
+  useEffect(()=>{load();},[]);
+  const stats=[{label:"Total consultations",value:data?.total,icon:Activity,tone:"bg-[#FCE8EF] text-[#E34D83]"},{label:"Awaiting response",value:data?.pending,icon:Clock3,tone:"bg-[#FFF4DF] text-[#C28A27]"},{label:"Active",value:data?.active,icon:CalendarDays,tone:"bg-[#E8F5EE] text-[#438B61]"},{label:"Completed",value:data?.closed,icon:CheckCircle2,tone:"bg-[#F0EAFE] text-[#8564C7]"}];
+  return <AdminLayout title="Consultations" subtitle="Monitor consultation activity and service status.">
+    <div className="mb-5 flex justify-end"><button onClick={load} className="inline-flex items-center gap-2 rounded-xl border border-[#F0DCE4] bg-white px-4 py-2.5 text-sm font-medium text-[#80576A] hover:bg-[#FFF7FA]"><RefreshCw size={16}/> <LocalizedText text={"Refresh"} leading={""} trailing={""} /></button></div>
+    {error&&<div className="mb-4 rounded-xl bg-red-50 p-3 text-sm text-red-700">{error}</div>}
+    <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">{stats.map(s=><Stat key={s.label} {...s}/>)}</div>
+    <div className="mt-5 grid gap-4 lg:grid-cols-[1.3fr_.7fr]">
+      <section className="rounded-2xl bg-white p-5 shadow-sm ring-1 ring-[#F0DCE4]"><div className="mb-4 flex items-center justify-between"><div><h2 className="font-semibold text-[#49343D]"><LocalizedText text={"Recent consultations"} leading={""} trailing={""} /></h2><p className="mt-1 text-xs text-[#A18D95]"><LocalizedText text={"Latest requests and their status · no chat messages are shown"} leading={""} trailing={""} /></p></div><Activity className="text-[#E36B94]"/></div>
+        {loading?<p className="py-10 text-center text-sm text-[#A18D95]"><LocalizedText text={"Loading activity…"} leading={""} trailing={""} /></p>:!data?.recent?.length?<p className="py-10 text-center text-sm text-[#A18D95]"><LocalizedText text={"No consultation activity yet."} leading={""} trailing={""} /></p>:<div className="divide-y divide-[#F7EAF0]">{data.recent.map((c)=><div key={c._id} className="flex flex-wrap items-center gap-3 py-3"><div className="grid h-9 w-9 place-items-center rounded-full bg-[#FCE8EF] text-sm font-semibold text-[#D84D7C]">{c.patient?.fullName?.[0]||"P"}</div><div className="min-w-0 flex-1"><p className="text-sm font-medium text-[#49343D]">{c.patient?.fullName||"Patient"} <span className="font-normal text-[#A18D95]"><LocalizedText text={"with"} leading={""} trailing={""} /></span> {c.doctor?.fullName||"Doctor"}</p><p className="mt-0.5 text-xs text-[#A18D95]">{c.createdAt?new Date(c.createdAt).toLocaleString():"Date unavailable"}</p></div><span className={`rounded-full px-3 py-1 text-xs font-semibold capitalize ${c.status==="active"?"bg-green-50 text-green-700":c.status==="pending"?"bg-amber-50 text-amber-700":c.status==="rejected"?"bg-red-50 text-red-700":"bg-[#F5EEF1] text-[#806A74]"}`}>{c.status}</span></div>)}</div>}
+      </section>
+      <section className="rounded-2xl bg-white p-5 shadow-sm ring-1 ring-[#F0DCE4]"><h2 className="font-semibold text-[#49343D]"><LocalizedText text={"Status breakdown"} leading={""} trailing={""} /></h2><p className="mt-1 text-xs text-[#A18D95]"><LocalizedText text={"Current consultation records"} leading={""} trailing={""} /></p><div className="mt-6 space-y-5">{[{label:"Pending",value:data?.pending,color:"bg-amber-400"},{label:"Active",value:data?.active,color:"bg-emerald-500"},{label:"Closed",value:data?.closed,color:"bg-violet-400"},{label:"Rejected",value:data?.rejected,color:"bg-rose-400"}].map(x=><div key={x.label}><div className="mb-2 flex justify-between text-sm"><span className="text-[#806A74]">{x.label}</span><b className="text-[#49343D]">{loading?"—":x.value}</b></div><div className="h-2 overflow-hidden rounded-full bg-[#F8EDF1]"><div className={`h-full rounded-full ${x.color}`} style={{width:`${data?.total?Math.min(100,(x.value/data.total)*100):0}%`}}/></div></div>)}</div><div className="mt-6 rounded-xl bg-[#FFF6F9] p-3 text-xs leading-5 text-[#8F7180]"><LocalizedText text={"This area reports consultation metadata only. Private patient–doctor conversations are not monitored."} leading={""} trailing={""} /></div></section>
+    </div>
+  </AdminLayout>;
 }

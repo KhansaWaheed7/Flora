@@ -1,3 +1,4 @@
+import LocalizedText from "../../components/common/LocalizedText";
 import { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import {
@@ -66,7 +67,7 @@ export default function PregnancyDashboard() {
   if (loading) {
     return (
       <PageLayout title="Pregnancy" subtitle="Track your pregnancy journey and stay healthy.">
-        <p className="text-sm text-[#8F8C8C]">Loading...</p>
+        <p className="text-sm text-[#8F8C8C]"><LocalizedText text={"Loading..."} leading={""} trailing={""} /></p>
       </PageLayout>
     );
   }
@@ -75,8 +76,8 @@ export default function PregnancyDashboard() {
     return (
       <PageLayout title="Pregnancy" subtitle="Track your pregnancy journey and stay healthy.">
         <div className="rounded-2xl bg-white p-8 text-center shadow-[0_4px_14px_rgba(0,0,0,0.04)] ring-1 ring-black/5">
-          <p className="text-sm font-semibold text-red-600">Couldn't load your pregnancy dashboard.</p>
-          <p className="mt-1 text-xs text-[#8F8C8C]">Try refreshing the page.</p>
+          <p className="text-sm font-semibold text-red-600"><LocalizedText text={"Couldn't load your pregnancy dashboard."} leading={""} trailing={""} /></p>
+          <p className="mt-1 text-xs text-[#8F8C8C]"><LocalizedText text={"Try refreshing the page."} leading={""} trailing={""} /></p>
         </div>
       </PageLayout>
     );
@@ -164,19 +165,16 @@ export default function PregnancyDashboard() {
             />
           </div>
           <h2 className="font-display text-xl font-semibold text-[#0D0D0D]">
-            No Active Pregnancy Tracked
-          </h2>
+            <LocalizedText text={"No Active Pregnancy Tracked"} leading={""} trailing={" "} /></h2>
           <p className="mx-auto mt-1 max-w-sm text-sm text-[#8F8C8C]">
-            Start tracking your pregnancy journey to calculate your due date, receive weekly baby updates, and manage health reminders.
-          </p>
+            <LocalizedText text={"Start tracking your pregnancy journey to calculate your due date, receive weekly baby updates, and manage health reminders."} leading={""} trailing={" "} /></p>
           <div className="mt-6 flex justify-center">
             <button
-              onClick={() => navigate("/pregnancy/update")}
+              onClick={() => navigate("/pregnancy/register")}
               className="inline-flex items-center gap-2 rounded-full bg-[#F33B7D] px-6 py-3 text-sm font-semibold text-white shadow-[0_14px_28px_-6px_rgba(243,59,125,0.5)] transition hover:-translate-y-0.5"
             >
               <Plus className="h-4 w-4" strokeWidth={2.5} />
-              Register Pregnancy
-            </button>
+              <LocalizedText text={"Register Pregnancy"} leading={""} trailing={" "} /></button>
           </div>
         </div>
       ) : (
@@ -223,9 +221,9 @@ export default function PregnancyDashboard() {
           <div className="mt-4 rounded-2xl bg-white p-5 shadow-[0_6px_20px_-6px_rgba(243,59,125,0.10)] ring-1 ring-[#F5E4EC]">
             <div className="grid grid-cols-1 items-center gap-6 sm:grid-cols-3">
               <div>
-                <p className="text-xs font-semibold text-[#F33B7D]">Current Week</p>
+                <p className="text-xs font-semibold text-[#F33B7D]"><LocalizedText text={"Current Week"} leading={""} trailing={""} /></p>
                 <p className="mt-1 font-display text-3xl font-semibold text-[#3D2A33]">
-                  {currentWeek} <span className="text-sm font-normal text-[#A8849A]">of 40 Weeks</span>
+                  {currentWeek} <span className="text-sm font-normal text-[#A8849A]"><LocalizedText text={"of 40 Weeks"} leading={""} trailing={""} /></span>
                 </p>
               </div>
 
@@ -257,14 +255,13 @@ export default function PregnancyDashboard() {
               </div>
 
               <div className="text-right">
-                <p className="text-xs font-semibold text-[#F33B7D]">Trimester</p>
+                <p className="text-xs font-semibold text-[#F33B7D]"><LocalizedText text={"Trimester"} leading={""} trailing={""} /></p>
                 <p className="mt-1 font-display text-xl font-semibold text-[#3D2A33]">
                   {trimesterLabel[pregnancy?.trimester] || "-"}
                 </p>
                 {pregnancy?.trimester && (
                   <p className="text-xs text-[#A8849A]">
-                    {pregnancy.trimester === 1 ? "1 - 13" : pregnancy.trimester === 2 ? "14 - 27" : "28 - 40"} Weeks
-                  </p>
+                    {pregnancy.trimester === 1 ? "1 - 13" : pregnancy.trimester === 2 ? "14 - 27" : "28 - 40"} <LocalizedText text={"Weeks"} leading={""} trailing={" "} /></p>
                 )}
               </div>
             </div>
@@ -274,8 +271,8 @@ export default function PregnancyDashboard() {
                 <div className="h-full rounded-full bg-[#F33B7D]" style={{ width: `${pct}%` }} />
               </div>
               <div className="mt-1.5 flex justify-between text-xs text-[#A8849A]">
-                <span>{pct}% complete</span>
-                {weeksRemaining != null && <span>{weeksRemaining} Weeks to go</span>}
+                <span>{pct}<LocalizedText text={"% complete"} leading={""} trailing={""} /></span>
+                {weeksRemaining != null && <span>{weeksRemaining} <LocalizedText text={"Weeks to go"} leading={""} trailing={""} /></span>}
               </div>
             </div>
           </div>
@@ -300,12 +297,12 @@ export default function PregnancyDashboard() {
             <div className="rounded-2xl bg-[#FEE4EB] p-4 shadow-[0_4px_14px_rgba(243,59,125,0.10)] ring-1 ring-[#FBCFE8]">
               <div className="flex items-center gap-2">
                 <CalendarClock className="h-4 w-4 text-[#F33B7D]" />
-                <p className="text-xs font-semibold text-[#F33B7D]">Next Reminder</p>
+                <p className="text-xs font-semibold text-[#F33B7D]"><LocalizedText text={"Next Reminder"} leading={""} trailing={""} /></p>
               </div>
               {upcomingReminder ? (
                 <>
                   <p className="mt-2 font-display text-sm font-semibold text-[#3D2A33]">
-                    Week {upcomingReminder.week} – {upcomingReminder.title}
+                    <LocalizedText text={"Week"} leading={""} trailing={" "} />{upcomingReminder.week} – {upcomingReminder.title}
                   </p>
                   <div className="mt-1 flex items-center justify-between text-xs text-[#A8849A]">
                     <span>
@@ -314,18 +311,17 @@ export default function PregnancyDashboard() {
                         : ""}
                     </span>
                     <Link to="/pregnancy/reminders" className="font-semibold text-[#F33B7D]">
-                      View
-                    </Link>
+                      <LocalizedText text={"View"} leading={""} trailing={" "} /></Link>
                   </div>
                 </>
               ) : (
-                <p className="mt-2 text-xs text-[#A8849A]">No upcoming reminders.</p>
+                <p className="mt-2 text-xs text-[#A8849A]"><LocalizedText text={"No upcoming reminders."} leading={""} trailing={""} /></p>
               )}
             </div>
 
             {/* Today's Tip — now matches Stop Tracking pink */}
             <div className="rounded-2xl bg-[#F33B7D] p-4 shadow-[0_14px_28px_-6px_rgba(243,59,125,0.5)] transition hover:-translate-y-0.5 hover:bg-[#E02E6D]">
-              <p className="text-xs font-semibold text-white/90">Today's Tip</p>
+              <p className="text-xs font-semibold text-white/90"><LocalizedText text={"Today's Tip"} leading={""} trailing={""} /></p>
               <p className="mt-1 text-xs text-white">{todaysTip}</p>
             </div>
           </div>
@@ -349,14 +345,10 @@ export default function PregnancyDashboard() {
             </div>
 
             <h3 className="text-center font-display text-lg font-semibold text-[#0D0D0D]">
-              Stop Pregnancy Tracking?
-            </h3>
+              <LocalizedText text={"Stop Pregnancy Tracking?"} leading={""} trailing={" "} /></h3>
 
             <p className="mt-2 text-center text-sm leading-6 text-[#8F8C8C]">
-              This will end your active pregnancy tracker. Your pregnancy record will
-              be preserved. You will need to enter your latest period details before
-              menstrual cycle tracking can resume.
-            </p>
+              <LocalizedText text={"This will end your active pregnancy tracker. Your pregnancy record will\n              be preserved. You will need to enter your latest period details before\n              menstrual cycle tracking can resume."} leading={""} trailing={" "} /></p>
 
             <div className="mt-6 flex flex-col-reverse gap-2 sm:flex-row sm:justify-end">
               <button
@@ -365,8 +357,7 @@ export default function PregnancyDashboard() {
                 disabled={stopping}
                 className="rounded-full border border-[#E5E5E5] px-5 py-2.5 text-sm font-semibold text-[#3D3939] transition hover:bg-[#F7F7F7] disabled:cursor-not-allowed disabled:opacity-60"
               >
-                Cancel
-              </button>
+                <LocalizedText text={"Cancel"} leading={""} trailing={" "} /></button>
               <button
                 type="button"
                 onClick={confirmStopTracking}

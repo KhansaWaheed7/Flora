@@ -6,6 +6,7 @@ import { Toaster } from "react-hot-toast";
 import "./index.css";
 import App from "./App.jsx";
 import { AuthProvider } from "./context/AuthContext.jsx";
+import { LanguageProvider } from "./context/LanguageContext.jsx";
 import { SocketProvider } from "./context/SocketContext";
 import { GoogleOAuthProvider } from "@react-oauth/google";
 
@@ -15,6 +16,7 @@ createRoot(document.getElementById("root")).render(
       <GoogleOAuthProvider
         clientId={import.meta.env.VITE_GOOGLE_CLIENT_ID}
       >
+        <LanguageProvider>
         <AuthProvider>
           <SocketProvider>
             <App />
@@ -49,6 +51,7 @@ createRoot(document.getElementById("root")).render(
             />
           </SocketProvider>
         </AuthProvider>
+        </LanguageProvider>
       </GoogleOAuthProvider>
     </BrowserRouter>
   </StrictMode>

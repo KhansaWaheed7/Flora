@@ -1,3 +1,4 @@
+import LocalizedText from "../../components/common/LocalizedText";
 import { useEffect, useMemo, useState } from "react";
 import {
   BarChart,
@@ -155,7 +156,7 @@ const avgPeriod =
       backTo="/cycle-tracker"
     >
       <div className="mx-auto max-w-4xl space-y-4">
-        {loading && <p className="text-sm text-[#8F8C8C]">Loading...</p>}
+        {loading && <p className="text-sm text-[#8F8C8C]"><LocalizedText text={"Loading..."} leading={""} trailing={""} /></p>}
         {error && (
           <div className="rounded-xl bg-red-50 px-4 py-3 text-sm text-red-600">
             {error}
@@ -184,15 +185,13 @@ const avgPeriod =
 
             {cycles.length === 0 ? (
               <div className="rounded-2xl bg-white p-8 text-center text-sm text-[#8F8C8C] shadow-[0_4px_14px_rgba(0,0,0,0.04)] ring-1 ring-black/5">
-                Log a few cycles to see your trends here.
-              </div>
+                <LocalizedText text={"Log a few cycles to see your trends here."} leading={""} trailing={" "} /></div>
             ) : (
               <>
                 {/* Cycle Length chart */}
                 <div className="rounded-2xl bg-white p-5 shadow-[0_4px_14px_rgba(0,0,0,0.04)] ring-1 ring-black/5">
                   <h2 className="mb-3 font-display text-sm font-semibold text-[#0D0D0D]">
-                    Cycle Length (Days)
-                  </h2>
+                    <LocalizedText text={"Cycle Length (Days)"} leading={""} trailing={" "} /></h2>
                   <div className="h-48">
                     <ResponsiveContainer width="100%" height="100%">
                       <BarChart data={cycleLengthData}>
@@ -223,8 +222,7 @@ const avgPeriod =
                   {/* Period Length chart */}
                   <div className="rounded-2xl bg-white p-5 shadow-[0_4px_14px_rgba(0,0,0,0.04)] ring-1 ring-black/5">
                     <h2 className="mb-3 font-display text-sm font-semibold text-[#0D0D0D]">
-                      Period Length (Days)
-                    </h2>
+                      <LocalizedText text={"Period Length (Days)"} leading={""} trailing={" "} /></h2>
                     <div className="h-40">
                       <ResponsiveContainer width="100%" height="100%">
                         <LineChart data={periodLengthData}>
@@ -255,12 +253,10 @@ const avgPeriod =
                   {/* Most Common Symptoms */}
                   <div className="rounded-2xl bg-white p-5 shadow-[0_4px_14px_rgba(0,0,0,0.04)] ring-1 ring-black/5">
                     <h2 className="mb-3 font-display text-sm font-semibold text-[#0D0D0D]">
-                      Most Common Symptoms
-                    </h2>
+                      <LocalizedText text={"Most Common Symptoms"} leading={""} trailing={" "} /></h2>
                     {commonSymptoms.length === 0 ? (
                       <p className="text-sm text-[#8F8C8C]">
-                        No symptoms logged yet.
-                      </p>
+                        <LocalizedText text={"No symptoms logged yet."} leading={""} trailing={" "} /></p>
                     ) : (
                       <div className="space-y-3">
                         {commonSymptoms.map(({ label, pct }) => (

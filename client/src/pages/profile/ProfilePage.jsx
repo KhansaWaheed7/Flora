@@ -1,3 +1,4 @@
+import LocalizedText from "../../components/common/LocalizedText";
 import React, { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import DashboardLayout from "../../layouts/DashboardLayout";
@@ -144,7 +145,7 @@ export default function ProfilePage() {
         subtitle="Loading profile..."
       >
         <div className="flex items-center justify-center h-96">
-          <p className="text-gray-500">Loading...</p>
+          <p className="text-gray-500"><LocalizedText text={"Loading..."} leading={""} trailing={""} /></p>
         </div>
       </DashboardLayout>
     );
@@ -158,12 +159,11 @@ export default function ProfilePage() {
       {/* Breadcrumb */}
       <div className="mb-6">
         <p className="text-xs text-[#9E9E9E]">
-          Home <span className="mx-2">›</span>
-          <span className="font-medium text-[#F33B7D]">Profile</span>
+          <LocalizedText text={"Home"} leading={""} trailing={" "} /><span className="mx-2">›</span>
+          <span className="font-medium text-[#F33B7D]"><LocalizedText text={"Profile"} leading={""} trailing={""} /></span>
         </p>
         <h1 className="mt-1 text-2xl font-semibold text-[#1A1A1A]">
-          My Profile
-        </h1>
+          <LocalizedText text={"My Profile"} leading={""} trailing={" "} /></h1>
       </div>
 
       {/* Profile summary + completion */}
@@ -190,7 +190,7 @@ export default function ProfilePage() {
                 to="/profile/details"
                 className="mt-2 inline-flex items-center gap-1.5 text-xs font-medium text-[#F33B7D] hover:underline"
               >
-                View Full Profile <ChevronRight className="h-3 w-3" />
+                <LocalizedText text={"View Full Profile"} leading={""} trailing={" "} /><ChevronRight className="h-3 w-3" />
               </Link>
             </div>
           </div>
@@ -211,7 +211,7 @@ export default function ProfilePage() {
         </div>
 
         <div className="flex flex-col items-center rounded-2xl bg-white p-6 text-center shadow-[0_4px_14px_rgba(0,0,0,0.04)] ring-1 ring-black/5">
-          <p className="text-xs font-semibold text-[#F33B7D]">Profile Completion</p>
+          <p className="text-xs font-semibold text-[#F33B7D]"><LocalizedText text={"Profile Completion"} leading={""} trailing={""} /></p>
           <div className="relative mt-4 h-28 w-28">
             <svg viewBox="0 0 100 100" className="h-full w-full -rotate-90">
               <circle cx="50" cy="50" r="42" fill="none" stroke="#FEE4EB" strokeWidth="9" />
@@ -232,14 +232,12 @@ export default function ProfilePage() {
             </div>
           </div>
           <p className="mt-4 text-xs text-[#8F8C8C]">
-            Complete your profile to get more personalized insights.
-          </p>
+            <LocalizedText text={"Complete your profile to get more personalized insights."} leading={""} trailing={" "} /></p>
           <Link
             to="/profile/edit"
             className="mt-4 w-full rounded-full bg-[#F33B7D] px-4 py-2.5 text-xs font-semibold text-white shadow-[0_8px_16px_-4px_rgba(243,59,125,0.4)] transition hover:-translate-y-0.5"
           >
-            Complete Now
-          </Link>
+            <LocalizedText text={"Complete Now"} leading={""} trailing={" "} /></Link>
         </div>
       </div>
 
@@ -247,13 +245,12 @@ export default function ProfilePage() {
       <div className="mt-4 grid grid-cols-1 gap-4 lg:grid-cols-3">
         <div className="rounded-2xl bg-white p-5 shadow-[0_4px_14px_rgba(0,0,0,0.04)] ring-1 ring-black/5 lg:col-span-2">
           <div className="mb-4 flex items-center justify-between">
-            <h2 className="font-display text-base font-semibold text-[#0D0D0D]">Health Summary</h2>
+            <h2 className="font-display text-base font-semibold text-[#0D0D0D]"><LocalizedText text={"Health Summary"} leading={""} trailing={""} /></h2>
             <Link 
               to="/profile/details" 
               className="text-xs font-semibold text-[#F33B7D] hover:underline"
             >
-              View All
-            </Link>
+              <LocalizedText text={"View All"} leading={""} trailing={" "} /></Link>
           </div>
           <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
             {healthSummary.map(({ label, value, sub }) => (
@@ -267,7 +264,7 @@ export default function ProfilePage() {
         </div>
 
         <div className="rounded-2xl bg-white p-5 shadow-[0_4px_14px_rgba(0,0,0,0.04)] ring-1 ring-black/5">
-          <h2 className="mb-3 font-display text-base font-semibold text-[#0D0D0D]">Quick Actions</h2>
+          <h2 className="mb-3 font-display text-base font-semibold text-[#0D0D0D]"><LocalizedText text={"Quick Actions"} leading={""} trailing={""} /></h2>
           <div className="space-y-1">
             {quickActions.map(({ icon: Icon, label, to }) => (
               <Link

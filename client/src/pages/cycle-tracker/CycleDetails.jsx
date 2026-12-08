@@ -1,3 +1,4 @@
+import LocalizedText from "../../components/common/LocalizedText";
 import { useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import { CalendarDays, Clock, AlertTriangle, X } from "lucide-react";
@@ -91,16 +92,13 @@ function ConfirmDeleteModal({ open, cycleLabel, onCancel, onConfirm, deleting })
           id="delete-cycle-title"
           className="mt-4 text-center font-display text-lg font-semibold text-[#3D2A33]"
         >
-          Delete this cycle?
-        </h3>
+          <LocalizedText text={"Delete this cycle?"} leading={""} trailing={" "} /></h3>
 
         <p className="mt-2 text-center text-sm text-[#A8849A]">
           {cycleLabel ? (
             <>
-              You're about to delete the cycle entry for{" "}
-              <span className="font-semibold text-[#3D2A33]">{cycleLabel}</span>.
-              This action can't be undone.
-            </>
+              <LocalizedText text={"You're about to delete the cycle entry for"} leading={""} trailing={""} />{" "}
+              <span className="font-semibold text-[#3D2A33]">{cycleLabel}</span><LocalizedText text={".\r\n              This action can't be undone."} leading={""} trailing={" "} /></>
           ) : (
             "This action can't be undone."
           )}
@@ -112,8 +110,7 @@ function ConfirmDeleteModal({ open, cycleLabel, onCancel, onConfirm, deleting })
             disabled={deleting}
             className="flex-1 rounded-full border border-[#F5E4EC] bg-white px-4 py-2.5 text-sm font-semibold text-[#3D2A33] transition hover:bg-[#FEF4F4] disabled:cursor-not-allowed disabled:opacity-60"
           >
-            Cancel
-          </button>
+            <LocalizedText text={"Cancel"} leading={""} trailing={" "} /></button>
           <button
             onClick={onConfirm}
             disabled={deleting}
@@ -187,7 +184,7 @@ export default function CycleDetails() {
         subtitle="Detailed information about this cycle."
         backTo="/cycle-tracker/history"
       >
-        <p className="text-sm text-[#A8849A]">Loading...</p>
+        <p className="text-sm text-[#A8849A]"><LocalizedText text={"Loading..."} leading={""} trailing={""} /></p>
       </PageLayout>
     );
   }
@@ -229,32 +226,30 @@ export default function CycleDetails() {
                 {formatDate(cycle.periodStart)} - {formatDate(cycle.periodEnd)}
               </p>
               <p className="text-xs text-[#A8849A]">
-                Logged on {formatDateTime(cycle.createdAt)}
+                <LocalizedText text={"Logged on"} leading={""} trailing={" "} />{formatDateTime(cycle.createdAt)}
               </p>
             </div>
           </div>
 
           <div className="mt-5 grid grid-cols-2 gap-4 border-t border-[#F5E4EC] pt-5 text-sm">
             <div>
-              <p className="text-xs text-[#A8849A]">Cycle Length</p>
+              <p className="text-xs text-[#A8849A]"><LocalizedText text={"Cycle Length"} leading={""} trailing={""} /></p>
               <p className="mt-0.5 font-semibold text-[#3D2A33]">
-                {cycle.cycleLength ?? "-"} Days
-              </p>
+                {cycle.cycleLength ?? "-"} <LocalizedText text={"Days"} leading={""} trailing={" "} /></p>
             </div>
             <div>
-              <p className="text-xs text-[#A8849A]">Period Length</p>
+              <p className="text-xs text-[#A8849A]"><LocalizedText text={"Period Length"} leading={""} trailing={""} /></p>
               <p className="mt-0.5 font-semibold text-[#3D2A33]">
-                {cycle.periodLength ?? "-"} Days
-              </p>
+                {cycle.periodLength ?? "-"} <LocalizedText text={"Days"} leading={""} trailing={" "} /></p>
             </div>
             <div>
-              <p className="text-xs text-[#A8849A]">Period Start</p>
+              <p className="text-xs text-[#A8849A]"><LocalizedText text={"Period Start"} leading={""} trailing={""} /></p>
               <p className="mt-0.5 font-semibold text-[#3D2A33]">
                 {formatDate(cycle.periodStart)}
               </p>
             </div>
             <div>
-              <p className="text-xs text-[#A8849A]">Period End</p>
+              <p className="text-xs text-[#A8849A]"><LocalizedText text={"Period End"} leading={""} trailing={""} /></p>
               <p className="mt-0.5 font-semibold text-[#3D2A33]">
                 {formatDate(cycle.periodEnd)}
               </p>
@@ -264,8 +259,7 @@ export default function CycleDetails() {
           {symptoms.length > 0 && (
             <div className="mt-5 border-t border-[#F5E4EC] pt-5">
               <p className="mb-2 text-xs font-semibold text-[#3D2A33]">
-                Symptoms
-              </p>
+                <LocalizedText text={"Symptoms"} leading={""} trailing={" "} /></p>
               <div className="flex flex-wrap gap-2">
                 {symptoms.map((s) => (
                   <span
@@ -282,20 +276,19 @@ export default function CycleDetails() {
           {cycle.notes && (
             <div className="mt-5 border-t border-[#F5E4EC] pt-5">
               <p className="mb-2 text-xs font-semibold text-[#3D2A33]">
-                Notes
-              </p>
+                <LocalizedText text={"Notes"} leading={""} trailing={" "} /></p>
               <p className="text-sm text-[#A8849A]">{cycle.notes}</p>
             </div>
           )}
 
           <div className="mt-5 space-y-2 border-t border-[#F5E4EC] pt-5">
             <div className="flex items-center gap-2 text-xs text-[#A8849A]">
-              <Clock className="h-3.5 w-3.5" /> Created{" "}
+              <Clock className="h-3.5 w-3.5" /> <LocalizedText text={"Created"} leading={""} trailing={""} />{" "}
               {formatDateTime(cycle.createdAt)}
             </div>
             {cycle.updatedAt && cycle.updatedAt !== cycle.createdAt && (
               <div className="flex items-center gap-2 text-xs text-[#A8849A]">
-                <Clock className="h-3.5 w-3.5" /> Updated{" "}
+                <Clock className="h-3.5 w-3.5" /> <LocalizedText text={"Updated"} leading={""} trailing={""} />{" "}
                 {formatDateTime(cycle.updatedAt)}
               </div>
             )}
@@ -307,14 +300,12 @@ export default function CycleDetails() {
             onClick={() => navigate(`/cycle-tracker/${id}/edit`)}
             className="flex-1 rounded-full bg-[#F33B7D] px-6 py-3 text-sm font-semibold text-white shadow-[0_14px_28px_-6px_rgba(243,59,125,0.5)] transition hover:-translate-y-0.5"
           >
-            Edit Cycle
-          </button>
+            <LocalizedText text={"Edit Cycle"} leading={""} trailing={" "} /></button>
           <button
             onClick={handleDelete}
             className="flex-1 rounded-full border border-[#F0DCE4] bg-white px-6 py-3 text-sm font-semibold text-[#3D2A33] transition hover:bg-[#FEF4F4]"
           >
-            Delete Cycle
-          </button>
+            <LocalizedText text={"Delete Cycle"} leading={""} trailing={" "} /></button>
         </div>
       </div>
 

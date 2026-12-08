@@ -1,3 +1,4 @@
+import LocalizedText from "../../components/common/LocalizedText";
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 
@@ -66,7 +67,7 @@ export default function FindDoctor() {
   }, []);
 
   const openDoctorProfile = (doctor) => {
-    navigate(`/chat/doctors/${doctor._id}`, {
+    navigate(`/chat/doctor/${doctor._id}`, {
       state: { doctor },
     });
   };
@@ -107,8 +108,7 @@ export default function FindDoctor() {
               <div className="mx-auto h-9 w-9 animate-spin rounded-full border-4 border-[#FEE4EB] border-t-[#F33B7D]" />
 
               <p className="mt-3 text-sm text-[#8F8C8C]">
-                Loading doctors...
-              </p>
+                <LocalizedText text={"Loading doctors..."} leading={""} trailing={" "} /></p>
             </div>
           </div>
         )}
@@ -123,8 +123,7 @@ export default function FindDoctor() {
         {/* No Doctors */}
         {!loading && !error && filtered.length === 0 && (
           <div className="rounded-2xl bg-white p-8 text-center text-sm text-[#8F8C8C] shadow-[0_4px_14px_rgba(0,0,0,0.04)] ring-1 ring-black/5">
-            No doctors found.
-          </div>
+            <LocalizedText text={"No doctors found."} leading={""} trailing={" "} /></div>
         )}
 
         {/* Doctor Cards */}
@@ -167,8 +166,7 @@ export default function FindDoctor() {
                       {doctor.hasActiveChat && (
                         <span className="inline-flex flex-shrink-0 items-center gap-1 rounded-full bg-green-50 px-2 py-1 text-[10px] font-semibold text-green-600 ring-1 ring-green-100">
                           <CircleCheck className="h-3 w-3" />
-                          Active
-                        </span>
+                          <LocalizedText text={"Active"} leading={""} trailing={" "} /></span>
                       )}
                     </div>
                   </div>
@@ -188,8 +186,7 @@ export default function FindDoctor() {
                     doctor.yearsOfExperience !== null && (
                       <p className="flex items-center gap-1.5 text-xs text-[#8F8C8C]">
                         <Briefcase className="h-3.5 w-3.5" />
-                        {doctor.yearsOfExperience} years experience
-                      </p>
+                        {doctor.yearsOfExperience} <LocalizedText text={"years experience"} leading={""} trailing={" "} /></p>
                     )}
 
                 </div>
@@ -197,8 +194,7 @@ export default function FindDoctor() {
                 {doctor.weeklySchedule?.some((day) => day.enabled && day.slots?.length > 0) && (
                   <div className="mt-3 rounded-xl bg-[#FEF4F4] px-3 py-2">
                     <p className="text-[10px] font-semibold uppercase tracking-wide text-[#B8AEB2]">
-                      Weekly availability
-                    </p>
+                      <LocalizedText text={"Weekly availability"} leading={""} trailing={" "} /></p>
                     <p className="mt-1 text-xs text-[#5F5A5D]">
                       {doctor.weeklySchedule
                         .filter((day) => day.enabled && day.slots?.length)
@@ -215,8 +211,7 @@ export default function FindDoctor() {
                   onClick={() => openDoctorProfile(doctor)}
                   className="mt-4 w-full rounded-full bg-[#F33B7D] px-4 py-2.5 text-xs font-semibold text-white shadow-[0_10px_24px_-4px_rgba(243,59,125,0.4)] transition hover:-translate-y-0.5 hover:bg-[#e82f70]"
                 >
-                  View Profile
-                </button>
+                  <LocalizedText text={"View Profile"} leading={""} trailing={" "} /></button>
               </div>
             ))}
           </div>

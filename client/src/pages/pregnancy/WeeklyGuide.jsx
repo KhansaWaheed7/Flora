@@ -1,3 +1,4 @@
+import LocalizedText from "../../components/common/LocalizedText";
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import PageLayout from "../../layouts/PageLayout";
@@ -46,7 +47,7 @@ export default function WeeklyGuide() {
       subtitle="Explore week-by-week information."
       backTo="/pregnancy"
     >
-      {loading && <p className="text-sm text-[#8F8C8C]">Loading...</p>}
+      {loading && <p className="text-sm text-[#8F8C8C]"><LocalizedText text={"Loading..."} leading={""} trailing={""} /></p>}
       {error && (
         <div className="rounded-xl bg-red-50 px-4 py-3 text-sm text-red-600">
           {error}
@@ -58,7 +59,7 @@ export default function WeeklyGuide() {
           {/* Current Week summary card with progress ring + baby illustration — made pink */}
           <div className="mb-5 flex items-center justify-between gap-4 rounded-2xl bg-[#FEE4EB] p-5 ring-1 ring-[#FBCFE8] shadow-[0_4px_14px_rgba(243,59,125,0.10)]">
             <div>
-              <p className="text-xs font-semibold text-[#F33B7D]">Current Week</p>
+              <p className="text-xs font-semibold text-[#F33B7D]"><LocalizedText text={"Current Week"} leading={""} trailing={""} /></p>
               <p className="font-display text-3xl font-semibold text-[#3D2A33]">
                 {currentWeek}
               </p>
@@ -94,8 +95,7 @@ export default function WeeklyGuide() {
           </div>
 
           <p className="mb-3 text-xs text-[#8F8C8C]">
-            Explore your pregnancy week by week.
-          </p>
+            <LocalizedText text={"Explore your pregnancy week by week."} leading={""} trailing={" "} /></p>
           <div className="grid grid-cols-6 gap-2 sm:grid-cols-8">
             {ALL_WEEKS.map((week) => {
               const isCurrent = week === currentWeek;
@@ -116,9 +116,7 @@ export default function WeeklyGuide() {
           </div>
 
           <div className="mt-4 rounded-xl bg-[#FEF4F4] p-3 text-xs text-[#8F8C8C]">
-            Tap on any week to view detailed information about your baby's
-            development and body changes.
-          </div>
+            <LocalizedText text={"Tap on any week to view detailed information about your baby's\r\n            development and body changes."} leading={""} trailing={" "} /></div>
         </div>
       )}
     </PageLayout>

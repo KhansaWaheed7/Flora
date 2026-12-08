@@ -1,3 +1,4 @@
+import LocalizedText from "../../components/common/LocalizedText";
 import React, { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import DoctorLayout from "../../layouts/DoctorLayout";
@@ -161,13 +162,11 @@ function TagInput({
           }`}
         >
           <Plus className="h-3.5 w-3.5" />
-          Add
-        </button>
+          <LocalizedText text={"Add"} leading={""} trailing={" "} /></button>
       </div>
 
       <p className="mt-1.5 text-[10px] text-[#B8AEB2]">
-        Press Enter or comma to add. Backspace on empty input removes the last.
-      </p>
+        <LocalizedText text={"Press Enter or comma to add. Backspace on empty input removes the last."} leading={""} trailing={" "} /></p>
     </div>
   );
 }
@@ -479,8 +478,7 @@ export default function DoctorEditProfile() {
             <div className="mx-auto h-10 w-10 animate-spin rounded-full border-4 border-[#FEE4EB] border-t-[#F33B7D]" />
 
             <p className="mt-4 text-sm text-[#8F8C8C]">
-              Loading your profile...
-            </p>
+              <LocalizedText text={"Loading your profile..."} leading={""} trailing={" "} /></p>
           </div>
         </div>
       </DoctorLayout>
@@ -500,13 +498,10 @@ export default function DoctorEditProfile() {
       {/* Breadcrumb */}
       <div className="mb-6">
         <p className="text-xs text-[#9E9E9E]">
-          Home
-          <span className="mx-2">›</span>
-          Profile
-          <span className="mx-2">›</span>
+          <LocalizedText text={"Home"} leading={""} trailing={" "} /><span className="mx-2">›</span>
+          <LocalizedText text={"Profile"} leading={""} trailing={" "} /><span className="mx-2">›</span>
           <span className="font-medium text-[#F33B7D]">
-            Edit Profile
-          </span>
+            <LocalizedText text={"Edit Profile"} leading={""} trailing={" "} /></span>
         </p>
       </div>
 
@@ -514,12 +509,10 @@ export default function DoctorEditProfile() {
       <div className="mb-6 flex flex-wrap items-center justify-between gap-4">
         <div>
           <h1 className="text-2xl font-semibold text-[#1A1A1A]">
-            Edit Profile
-          </h1>
+            <LocalizedText text={"Edit Profile"} leading={""} trailing={" "} /></h1>
 
           <p className="mt-1 text-sm text-[#8F8C8C]">
-            Manage your personal and professional information.
-          </p>
+            <LocalizedText text={"Manage your personal and professional information."} leading={""} trailing={" "} /></p>
         </div>
 
         <Link
@@ -527,8 +520,7 @@ export default function DoctorEditProfile() {
           className="inline-flex items-center gap-1.5 text-xs font-medium text-[#8F8C8C] transition hover:text-[#F33B7D]"
         >
           <ArrowLeft className="h-3.5 w-3.5" />
-          Back to Profile
-        </Link>
+          <LocalizedText text={"Back to Profile"} leading={""} trailing={" "} /></Link>
       </div>
 
       {/* Error */}
@@ -547,8 +539,7 @@ export default function DoctorEditProfile() {
           <div className="lg:col-span-1">
             <div className="flex flex-col items-center rounded-2xl bg-white p-5 text-center shadow-[0_4px_14px_rgba(0,0,0,0.04)] ring-1 ring-black/5">
               <h2 className="mb-4 self-start font-display text-base font-semibold text-[#0D0D0D]">
-                Profile Picture
-              </h2>
+                <LocalizedText text={"Profile Picture"} leading={""} trailing={" "} /></h2>
 
               <div className="relative">
                 <Avatar
@@ -583,8 +574,7 @@ export default function DoctorEditProfile() {
               )}
 
               <p className="mt-4 text-[10px] text-[#B8AEB2]">
-                JPG, PNG or WEBP. Max size 5MB.
-              </p>
+                <LocalizedText text={"JPG, PNG or WEBP. Max size 5MB."} leading={""} trailing={" "} /></p>
 
               <input
                 type="file"
@@ -644,12 +634,10 @@ export default function DoctorEditProfile() {
 
                 <div>
                   <h2 className="font-display text-base font-semibold text-[#0D0D0D]">
-                    Personal Information
-                  </h2>
+                    <LocalizedText text={"Personal Information"} leading={""} trailing={" "} /></h2>
 
                   <p className="text-xs text-[#B8AEB2]">
-                    Your basic account information
-                  </p>
+                    <LocalizedText text={"Your basic account information"} leading={""} trailing={" "} /></p>
                 </div>
               </div>
 
@@ -693,27 +681,22 @@ export default function DoctorEditProfile() {
                 </span>
 
                 <h2 className="font-display text-base font-semibold text-[#0D0D0D]">
-                  Verification
-                </h2>
+                  <LocalizedText text={"Verification"} leading={""} trailing={" "} /></h2>
               </div>
 
               <div className="rounded-xl bg-[#FEF4F4] p-4">
                 <p className="text-[10px] font-medium uppercase tracking-wide text-[#B8AEB2]">
-                  Account Status
-                </p>
+                  <LocalizedText text={"Account Status"} leading={""} trailing={" "} /></p>
 
                 <div className="mt-2 flex items-center gap-2">
                   <BadgeCheck className="h-5 w-5 text-green-500" />
 
                   <span className="text-sm font-semibold capitalize text-[#0D0D0D]">
-                    Verified
-                  </span>
+                    <LocalizedText text={"Verified"} leading={""} trailing={" "} /></span>
                 </div>
 
                 <p className="mt-2 text-[11px] leading-5 text-[#8F8C8C]">
-                  Your professional verification details are managed
-                  through the verification process.
-                </p>
+                  <LocalizedText text={"Your professional verification details are managed\n                  through the verification process."} leading={""} trailing={" "} /></p>
               </div>
             </div>
 
@@ -729,13 +712,10 @@ export default function DoctorEditProfile() {
 
                 <div>
                   <h2 className="font-display text-base font-semibold text-[#0D0D0D]">
-                    Professional Information
-                  </h2>
+                    <LocalizedText text={"Professional Information"} leading={""} trailing={" "} /></h2>
 
                   <p className="text-xs text-[#B8AEB2]">
-                    Information patients can use to understand your
-                    professional background
-                  </p>
+                    <LocalizedText text={"Information patients can use to understand your\n                    professional background"} leading={""} trailing={" "} /></p>
                 </div>
               </div>
 
@@ -795,11 +775,9 @@ export default function DoctorEditProfile() {
 
                   <div>
                     <p className="text-xs font-semibold text-[#0D0D0D]">
-                      Specialization
-                    </p>
+                      <LocalizedText text={"Specialization"} leading={""} trailing={" "} /></p>
                     <p className="text-[10px] text-[#B8AEB2]">
-                      Your medical specialty
-                    </p>
+                      <LocalizedText text={"Your medical specialty"} leading={""} trailing={" "} /></p>
                   </div>
                 </div>
 
@@ -810,11 +788,9 @@ export default function DoctorEditProfile() {
 
                   <div>
                     <p className="text-xs font-semibold text-[#0D0D0D]">
-                      Hospital
-                    </p>
+                      <LocalizedText text={"Hospital"} leading={""} trailing={" "} /></p>
                     <p className="text-[10px] text-[#B8AEB2]">
-                      Your workplace
-                    </p>
+                      <LocalizedText text={"Your workplace"} leading={""} trailing={" "} /></p>
                   </div>
                 </div>
 
@@ -825,11 +801,9 @@ export default function DoctorEditProfile() {
 
                   <div>
                     <p className="text-xs font-semibold text-[#0D0D0D]">
-                      Experience
-                    </p>
+                      <LocalizedText text={"Experience"} leading={""} trailing={" "} /></p>
                     <p className="text-[10px] text-[#B8AEB2]">
-                      Years of practice
-                    </p>
+                      <LocalizedText text={"Years of practice"} leading={""} trailing={" "} /></p>
                   </div>
                 </div>
 
@@ -840,11 +814,9 @@ export default function DoctorEditProfile() {
 
                   <div>
                     <p className="text-xs font-semibold text-[#0D0D0D]">
-                      Consultation Fee
-                    </p>
+                      <LocalizedText text={"Consultation Fee"} leading={""} trailing={" "} /></p>
                     <p className="text-[10px] text-[#B8AEB2]">
-                      Per appointment
-                    </p>
+                      <LocalizedText text={"Per appointment"} leading={""} trailing={" "} /></p>
                   </div>
                 </div>
 
@@ -855,11 +827,9 @@ export default function DoctorEditProfile() {
 
                   <div>
                     <p className="text-xs font-semibold text-[#0D0D0D]">
-                      Location
-                    </p>
+                      <LocalizedText text={"Location"} leading={""} trailing={" "} /></p>
                     <p className="text-[10px] text-[#B8AEB2]">
-                      Your city
-                    </p>
+                      <LocalizedText text={"Your city"} leading={""} trailing={" "} /></p>
                   </div>
                 </div>
               </div>
@@ -877,12 +847,10 @@ export default function DoctorEditProfile() {
 
                 <div>
                   <h2 className="font-display text-base font-semibold text-[#0D0D0D]">
-                    Areas of Expertise
-                  </h2>
+                    <LocalizedText text={"Areas of Expertise"} leading={""} trailing={" "} /></h2>
 
                   <p className="text-xs text-[#B8AEB2]">
-                    Add the areas you specialize in (e.g. PCOS, Fertility, High-Risk Pregnancy)
-                  </p>
+                    <LocalizedText text={"Add the areas you specialize in (e.g. PCOS, Fertility, High-Risk Pregnancy)"} leading={""} trailing={" "} /></p>
                 </div>
               </div>
 
@@ -908,12 +876,10 @@ export default function DoctorEditProfile() {
 
                 <div>
                   <h2 className="font-display text-base font-semibold text-[#0D0D0D]">
-                    Languages
-                  </h2>
+                    <LocalizedText text={"Languages"} leading={""} trailing={" "} /></h2>
 
                   <p className="text-xs text-[#B8AEB2]">
-                    Add the languages you can consult in (e.g. English, Urdu)
-                  </p>
+                    <LocalizedText text={"Add the languages you can consult in (e.g. English, Urdu)"} leading={""} trailing={" "} /></p>
                 </div>
               </div>
 
@@ -939,13 +905,10 @@ export default function DoctorEditProfile() {
 
                 <div>
                   <h2 className="font-display text-base font-semibold text-[#0D0D0D]">
-                    About Me
-                  </h2>
+                    <LocalizedText text={"About Me"} leading={""} trailing={" "} /></h2>
 
                   <p className="text-xs text-[#B8AEB2]">
-                    A short professional introduction patients will see
-                    on your profile
-                  </p>
+                    <LocalizedText text={"A short professional introduction patients will see\n                    on your profile"} leading={""} trailing={" "} /></p>
                 </div>
               </div>
 
@@ -971,8 +934,7 @@ export default function DoctorEditProfile() {
             to="/doctor/profile"
             className="rounded-full border border-[#F0DCE4] bg-white px-5 py-2.5 text-sm font-semibold text-[#8F8C8C] transition hover:bg-[#FFF5F8] hover:text-[#F33B7D]"
           >
-            Cancel
-          </Link>
+            <LocalizedText text={"Cancel"} leading={""} trailing={" "} /></Link>
 
           <button
             type="submit"

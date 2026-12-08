@@ -1,3 +1,4 @@
+import LocalizedText from "../../../components/common/LocalizedText";
 import { useEffect, useRef, useState } from "react";
 
 import toast from "react-hot-toast";
@@ -84,14 +85,12 @@ export default function VerifyEmailPage() {
       {success && (
         <div className="mt-6 text-center">
           <p className="text-sm text-[#8F8C8C] mb-3">
-            Your email has been successfully verified. You can now log in to your account.
-          </p>
+            <LocalizedText text={"Your email has been successfully verified. You can now log in to your account."} leading={""} trailing={" "} /></p>
           <button
             onClick={handleLoginRedirect}
             className="rounded-xl bg-[#F33B7D] px-8 py-3 font-medium text-white transition hover:opacity-90 hover:shadow-lg"
           >
-            Login Now
-          </button>
+            <LocalizedText text={"Login Now"} leading={""} trailing={" "} /></button>
         </div>
       )}
 
@@ -101,15 +100,13 @@ export default function VerifyEmailPage() {
             onClick={() => navigate("/login")}
             className="rounded-xl bg-[#F33B7D] px-6 py-3 font-medium text-white transition hover:opacity-90"
           >
-            Back to Login
-          </button>
+            <LocalizedText text={"Back to Login"} leading={""} trailing={" "} /></button>
           <div>
             <button
               onClick={() => navigate("/resend-verification")}
               className="text-sm text-[#F33B7D] hover:underline"
             >
-              Resend verification email
-            </button>
+              <LocalizedText text={"Resend verification email"} leading={""} trailing={" "} /></button>
           </div>
         </div>
       )}

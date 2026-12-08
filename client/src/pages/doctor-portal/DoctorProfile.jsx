@@ -1,3 +1,4 @@
+import LocalizedText from "../../components/common/LocalizedText";
 import React, { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import DoctorLayout from "../../layouts/DoctorLayout";
@@ -49,8 +50,7 @@ export default function DoctorProfile() {
           <div className="text-center">
             <div className="mx-auto h-10 w-10 animate-spin rounded-full border-4 border-[#FEE4EB] border-t-[#F33B7D]" />
             <p className="mt-4 text-sm text-[#8F8C8C]">
-              Loading profile...
-            </p>
+              <LocalizedText text={"Loading profile..."} leading={""} trailing={" "} /></p>
           </div>
         </div>
       </DoctorLayout>
@@ -152,15 +152,13 @@ export default function DoctorProfile() {
       {/* Breadcrumb */}
       <div className="mb-6">
         <p className="text-xs text-[#9E9E9E]">
-          Home <span className="mx-2">›</span>
+          <LocalizedText text={"Home"} leading={""} trailing={" "} /><span className="mx-2">›</span>
           <span className="font-medium text-[#F33B7D]">
-            Profile
-          </span>
+            <LocalizedText text={"Profile"} leading={""} trailing={" "} /></span>
         </p>
 
         <h1 className="mt-1 text-2xl font-semibold text-[#1A1A1A]">
-          My Profile
-        </h1>
+          <LocalizedText text={"My Profile"} leading={""} trailing={" "} /></h1>
       </div>
 
       {/* Profile Summary */}
@@ -212,8 +210,7 @@ export default function DoctorProfile() {
                 to="/doctor/profile/details"
                 className="mt-2 inline-flex items-center gap-1.5 text-xs font-medium text-[#F33B7D] hover:underline"
               >
-                View Full Profile
-                <ChevronRight className="h-3 w-3" />
+                <LocalizedText text={"View Full Profile"} leading={""} trailing={" "} /><ChevronRight className="h-3 w-3" />
               </Link>
             </div>
           </div>
@@ -246,8 +243,7 @@ export default function DoctorProfile() {
         {/* Verification Card */}
         <div className="flex flex-col items-center rounded-2xl bg-white p-6 text-center shadow-[0_4px_14px_rgba(0,0,0,0.04)] ring-1 ring-black/5">
           <p className="text-xs font-semibold text-[#F33B7D]">
-            Verification Status
-          </p>
+            <LocalizedText text={"Verification Status"} leading={""} trailing={" "} /></p>
 
           <div className="mt-5 flex h-24 w-24 items-center justify-center rounded-full bg-[#FCE4EB]">
             <ShieldCheck className="h-12 w-12 text-[#F33B7D]" />
@@ -260,16 +256,13 @@ export default function DoctorProfile() {
           </span>
 
           <p className="mt-4 text-xs leading-5 text-[#8F8C8C]">
-            Your verification status is based on the professional
-            documents submitted during registration.
-          </p>
+            <LocalizedText text={"Your verification status is based on the professional\n            documents submitted during registration."} leading={""} trailing={" "} /></p>
 
           <Link
             to="/doctor/verification"
             className="mt-4 w-full rounded-full bg-[#F33B7D] px-4 py-2.5 text-xs font-semibold text-white shadow-[0_8px_16px_-4px_rgba(243,59,125,0.4)] transition hover:-translate-y-0.5"
           >
-            View Verification
-          </Link>
+            <LocalizedText text={"View Verification"} leading={""} trailing={" "} /></Link>
         </div>
       </div>
 
@@ -279,15 +272,13 @@ export default function DoctorProfile() {
         <div className="rounded-2xl bg-white p-5 shadow-[0_4px_14px_rgba(0,0,0,0.04)] ring-1 ring-black/5 lg:col-span-2">
           <div className="mb-4 flex items-center justify-between">
             <h2 className="font-display text-base font-semibold text-[#0D0D0D]">
-              Professional Summary
-            </h2>
+              <LocalizedText text={"Professional Summary"} leading={""} trailing={" "} /></h2>
 
             <Link
               to="/doctor/profile/details"
               className="text-xs font-semibold text-[#F33B7D] hover:underline"
             >
-              View All
-            </Link>
+              <LocalizedText text={"View All"} leading={""} trailing={" "} /></Link>
           </div>
 
           <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
@@ -311,8 +302,7 @@ export default function DoctorProfile() {
         {/* Quick Actions */}
         <div className="rounded-2xl bg-white p-5 shadow-[0_4px_14px_rgba(0,0,0,0.04)] ring-1 ring-black/5">
           <h2 className="mb-3 font-display text-base font-semibold text-[#0D0D0D]">
-            Quick Actions
-          </h2>
+            <LocalizedText text={"Quick Actions"} leading={""} trailing={" "} /></h2>
 
           <div className="space-y-1">
             {quickActions.map(({ icon: Icon, label, to }) => (
@@ -340,15 +330,13 @@ export default function DoctorProfile() {
       <div className="mt-4 rounded-2xl bg-white p-5 shadow-[0_4px_14px_rgba(0,0,0,0.04)] ring-1 ring-black/5">
         <div className="mb-3 flex items-center justify-between">
           <h2 className="font-display text-base font-semibold text-[#0D0D0D]">
-            About Me
-          </h2>
+            <LocalizedText text={"About Me"} leading={""} trailing={" "} /></h2>
 
           <Link
             to="/doctor/profile/edit"
             className="text-xs font-semibold text-[#F33B7D] hover:underline"
           >
-            Edit
-          </Link>
+            <LocalizedText text={"Edit"} leading={""} trailing={" "} /></Link>
         </div>
 
         <p className="text-sm leading-6 text-[#3D3939]">
@@ -363,8 +351,7 @@ export default function DoctorProfile() {
         <div className="rounded-2xl bg-white p-5 shadow-[0_4px_14px_rgba(0,0,0,0.04)] ring-1 ring-black/5">
           <div className="mb-4 flex items-center justify-between">
             <h2 className="font-display text-base font-semibold text-[#0D0D0D]">
-              Areas of Expertise
-            </h2>
+              <LocalizedText text={"Areas of Expertise"} leading={""} trailing={" "} /></h2>
 
             <Stethoscope className="h-5 w-5 text-[#F33B7D]" />
           </div>
@@ -382,8 +369,7 @@ export default function DoctorProfile() {
             </div>
           ) : (
             <p className="text-sm text-[#8F8C8C]">
-              No areas of expertise added yet.
-            </p>
+              <LocalizedText text={"No areas of expertise added yet."} leading={""} trailing={" "} /></p>
           )}
         </div>
 
@@ -391,8 +377,7 @@ export default function DoctorProfile() {
         <div className="rounded-2xl bg-white p-5 shadow-[0_4px_14px_rgba(0,0,0,0.04)] ring-1 ring-black/5">
           <div className="mb-4 flex items-center justify-between">
             <h2 className="font-display text-base font-semibold text-[#0D0D0D]">
-              Languages
-            </h2>
+              <LocalizedText text={"Languages"} leading={""} trailing={" "} /></h2>
 
             <Speech className="h-5 w-5 text-[#F33B7D]" />
           </div>
@@ -410,8 +395,7 @@ export default function DoctorProfile() {
             </div>
           ) : (
             <p className="text-sm text-[#8F8C8C]">
-              No languages added yet.
-            </p>
+              <LocalizedText text={"No languages added yet."} leading={""} trailing={" "} /></p>
           )}
         </div>
       </div>
@@ -423,8 +407,7 @@ export default function DoctorProfile() {
           className="flex items-center gap-2 rounded-full border-2 border-[#F33B7D] px-6 py-3 text-sm font-semibold text-[#F33B7D] transition hover:bg-[#F33B7D] hover:text-white hover:shadow-[0_8px_16px_-4px_rgba(243,59,125,0.4)]"
         >
           <UserCog className="h-4 w-4" />
-          Edit Profile
-          <ChevronRight className="h-4 w-4" />
+          <LocalizedText text={"Edit Profile"} leading={""} trailing={" "} /><ChevronRight className="h-4 w-4" />
         </Link>
       </div>
     </DoctorLayout>

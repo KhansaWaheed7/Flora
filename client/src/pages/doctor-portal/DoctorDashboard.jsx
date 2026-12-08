@@ -1,3 +1,4 @@
+import LocalizedText from "../../components/common/LocalizedText";
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import {
@@ -287,19 +288,16 @@ export default function DoctorDashboard() {
           <div className="relative mb-3 flex items-center justify-between">
             <div>
               <h2 className="font-display text-sm font-semibold text-[#3D2A33]">
-                Weekly Schedule
-              </h2>
+                <LocalizedText text={"Weekly Schedule"} leading={""} trailing={" "} /></h2>
               <p className="text-[11px] text-[#A8849A]">
-                Your availability
-              </p>
+                <LocalizedText text={"Your availability"} leading={""} trailing={" "} /></p>
             </div>
 
             <Link
               to="/doctor/schedule"
               className="text-[11px] font-semibold text-[#F33B7D] transition-colors hover:text-[#d92b6b]"
             >
-              Manage
-            </Link>
+              <LocalizedText text={"Manage"} leading={""} trailing={" "} /></Link>
           </div>
 
           {Array.isArray(data?.schedule) && data.schedule.length > 0 ? (
@@ -348,14 +346,12 @@ export default function DoctorDashboard() {
                         ))}
                         {day.slots.length > 2 && (
                           <span className="text-[9px] font-semibold text-[#F33B7D]/70">
-                            +{day.slots.length - 2} more
-                          </span>
+                            +{day.slots.length - 2} <LocalizedText text={"more"} leading={""} trailing={" "} /></span>
                         )}
                       </div>
                     ) : (
                       <p className="mt-auto text-[9px] font-medium text-[#C9A8B8]">
-                        Off
-                      </p>
+                        <LocalizedText text={"Off"} leading={""} trailing={" "} /></p>
                     )}
                   </div>
                 );
@@ -368,15 +364,13 @@ export default function DoctorDashboard() {
               </span>
 
               <p className="mt-2 text-xs font-medium text-[#3D2A33]">
-                No weekly schedule set
-              </p>
+                <LocalizedText text={"No weekly schedule set"} leading={""} trailing={" "} /></p>
 
               <Link
                 to="/doctor/schedule"
                 className="mt-2 inline-flex items-center gap-1 rounded-full bg-gradient-to-r from-[#F33B7D] to-[#d92b6b] px-3 py-1 text-[11px] font-semibold text-white shadow-[0_6px_16px_-4px_rgba(243,59,125,0.5)] transition-transform hover:scale-[1.03]"
               >
-                Set Schedule
-              </Link>
+                <LocalizedText text={"Set Schedule"} leading={""} trailing={" "} /></Link>
             </div>
           )}
         </div>
@@ -386,17 +380,15 @@ export default function DoctorDashboard() {
           <div className="relative mb-3 flex items-center justify-between">
             <div>
               <h2 className="font-display text-sm font-semibold text-[#3D2A33]">
-                Latest Notifications
-              </h2>
+                <LocalizedText text={"Latest Notifications"} leading={""} trailing={" "} /></h2>
               <p className="text-[11px] text-[#A8849A]">
-                Recent updates
-              </p>
+                <LocalizedText text={"Recent updates"} leading={""} trailing={" "} /></p>
             </div>
             <Link
               to="/doctor/notifications"
               className="inline-flex items-center gap-0.5 text-[11px] font-semibold text-[#F33B7D] transition-colors hover:text-[#d92b6b]"
             >
-              View all <ChevronRight className="h-3 w-3" />
+              <LocalizedText text={"View all"} leading={""} trailing={" "} /><ChevronRight className="h-3 w-3" />
             </Link>
           </div>
 
@@ -406,8 +398,7 @@ export default function DoctorDashboard() {
                 <Bell className="h-5 w-5 text-[#D8D3D5]" strokeWidth={1.75} />
               </span>
               <p className="mt-2 text-xs font-medium text-[#3D2A33]">
-                No notifications yet
-              </p>
+                <LocalizedText text={"No notifications yet"} leading={""} trailing={" "} /></p>
             </div>
           ) : (
             <div className="relative divide-y divide-[#F5E4EC]">
@@ -486,11 +477,9 @@ export default function DoctorDashboard() {
 
         <div className="relative mb-5">
           <h2 className="font-display text-lg font-semibold text-[#3D2A33]">
-            Quick Actions
-          </h2>
+            <LocalizedText text={"Quick Actions"} leading={""} trailing={" "} /></h2>
           <p className="text-sm text-[#A8849A]">
-            Manage your practice with one tap
-          </p>
+            <LocalizedText text={"Manage your practice with one tap"} leading={""} trailing={" "} /></p>
         </div>
 
         <div className="relative grid grid-cols-2 gap-4 sm:grid-cols-4">

@@ -1,3 +1,4 @@
+import LocalizedText from "../../components/common/LocalizedText";
 import { useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import {
@@ -147,20 +148,16 @@ export default function UploadMedicalReportPage() {
           </div>
 
           <h2 className="mt-5 text-lg font-semibold text-[#2F2B2B]">
-            Upload your report
-          </h2>
+            <LocalizedText text={"Upload your report"} leading={""} trailing={" "} /></h2>
 
           <p className="mt-2 text-sm text-[#8F8C8C]">
-            Drag and drop your file here
-          </p>
+            <LocalizedText text={"Drag and drop your file here"} leading={""} trailing={" "} /></p>
 
           <p className="mt-2 text-xs text-[#A5A1A1]">
-            PDF · JPG · PNG · WEBP · TXT
-          </p>
+            <LocalizedText text={"PDF · JPG · PNG · WEBP · TXT"} leading={""} trailing={" "} /></p>
 
           <p className="mt-1 text-xs text-[#A5A1A1]">
-            Maximum size: 50 MB
-          </p>
+            <LocalizedText text={"Maximum size: 50 MB"} leading={""} trailing={" "} /></p>
 
           <input
             ref={fileInputRef}
@@ -176,8 +173,7 @@ export default function UploadMedicalReportPage() {
             disabled={uploading}
             className="mt-6 rounded-xl border border-[#F33B7D] px-6 py-2.5 text-sm font-semibold text-[#F33B7D] transition hover:bg-[#FFF0F5] disabled:cursor-not-allowed disabled:opacity-50"
           >
-            Choose File
-          </button>
+            <LocalizedText text={"Choose File"} leading={""} trailing={" "} /></button>
         </div>
 
         {selectedFile && (
@@ -198,8 +194,7 @@ export default function UploadMedicalReportPage() {
 
               <p className="mt-1 flex items-center gap-1 text-xs font-medium text-green-600">
                 <CheckCircle2 className="h-3.5 w-3.5" />
-                File ready
-              </p>
+                <LocalizedText text={"File ready"} leading={""} trailing={" "} /></p>
             </div>
 
             <button
@@ -231,8 +226,7 @@ export default function UploadMedicalReportPage() {
 
         <p className="mt-5 flex items-center justify-center gap-2 text-xs text-[#8F8C8C]">
           <ShieldCheck className="h-4 w-4" />
-          Your information is private and securely processed.
-        </p>
+          <LocalizedText text={"Your information is private and securely processed."} leading={""} trailing={" "} /></p>
       </section>
     </PageLayout>
   );

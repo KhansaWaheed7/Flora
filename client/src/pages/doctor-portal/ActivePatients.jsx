@@ -1,6 +1,8 @@
+import LocalizedText from "../../components/common/LocalizedText";
 import { useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import DoctorLayout from "../../layouts/DoctorLayout";
+import { useSocket } from "../../context/SocketContext";
 import { getConversations, getDoctorDashboard } from "../../services/doctorPortal.service";
 
 function timeAgo(dateStr) {
@@ -27,13 +29,14 @@ function Donut({ value, total }) {
     >
       <div className="flex h-24 w-24 flex-col items-center justify-center rounded-full bg-white">
         <span className="text-xl font-bold text-[#0D0D0D]">{value}</span>
-        <span className="text-[10px] text-[#8F8C8C]">Active</span>
+        <span className="text-[10px] text-[#8F8C8C]"><LocalizedText text={"Active"} leading={""} trailing={""} /></span>
       </div>
     </div>
   );
 }
 
 export default function ActivePatients() {
+  const { socket, connected } = useSocket();
   const [conversations, setConversations] = useState([]);
   const [stats, setStats] = useState(null);
   const [loading, setLoading] = useState(true);
@@ -60,6 +63,48 @@ export default function ActivePatients() {
 
     load();
   }, []);
+
+  useEffect(() => {
+    if (!socket || !connected) return;
+
+    const handleConversationMessage = ({ chatId, message, unreadCount }) => {
+      setConversations((current) =>
+        current.map((chat) =>
+          chat._id?.toString() === chatId?.toString()
+            ? {
+                ...chat,
+                lastMessage: message ? {
+                  _id: message._id,
+                  message: message.message || (message.attachment ? "Attachment" : ""),
+                  sender: message.sender,
+                  createdAt: message.createdAt,
+                } : chat.lastMessage,
+                lastMessageAt: message?.createdAt || new Date().toISOString(),
+                unreadCount: Number.isFinite(unreadCount)
+                  ? unreadCount
+                  : (chat.unreadCount || 0) + 1,
+              }
+            : chat
+        )
+      );
+    };
+    const handleConversationRead = ({ chatId, unreadCount = 0 }) => {
+      setConversations((current) =>
+        current.map((chat) =>
+          chat._id?.toString() === chatId?.toString()
+            ? { ...chat, unreadCount }
+            : chat
+        )
+      );
+    };
+
+    socket.on("conversation:new-message", handleConversationMessage);
+    socket.on("conversation:read", handleConversationRead);
+    return () => {
+      socket.off("conversation:new-message", handleConversationMessage);
+      socket.off("conversation:read", handleConversationRead);
+    };
+  }, [socket, connected]);
 
   const patients = useMemo(() => {
     let list = [...conversations];
@@ -106,19 +151,19 @@ export default function ActivePatients() {
               onChange={(e) => setSortBy(e.target.value)}
               className="rounded-xl border border-[#F0DCE4] bg-white px-3 py-2.5 text-sm text-[#3D3939] focus:border-[#F33B7D] focus:outline-none"
             >
-              <option value="recent">Sort by: Recent</option>
-              <option value="name">Sort by: Name</option>
-              <option value="unread">Sort by: Unread</option>
+              <option value="recent"><LocalizedText text={"Sort by: Recent"} leading={""} trailing={""} /></option>
+              <option value="name"><LocalizedText text={"Sort by: Name"} leading={""} trailing={""} /></option>
+              <option value="unread"><LocalizedText text={"Sort by: Unread"} leading={""} trailing={""} /></option>
             </select>
           </div>
 
           {loading ? (
             <div className="flex justify-center py-12">
-              <p className="text-sm text-[#8F8C8C]">Loading patients...</p>
+              <p className="text-sm text-[#8F8C8C]"><LocalizedText text={"Loading patients..."} leading={""} trailing={""} /></p>
             </div>
           ) : patients.length === 0 ? (
             <div className="flex justify-center py-12">
-              <p className="text-sm text-[#8F8C8C]">No active patients yet</p>
+              <p className="text-sm text-[#8F8C8C]"><LocalizedText text={"No active patients yet"} leading={""} trailing={""} /></p>
             </div>
           ) : (
             <div className="divide-y divide-[#F0DCE4]">
@@ -142,7 +187,7 @@ export default function ActivePatients() {
                         {timeAgo(c.lastMessage?.createdAt || c.lastMessageAt)}
                       </span>
                     </div>
-                    <p className="truncate text-xs text-[#8F8C8C]">
+                    <p data-no-translate className="truncate text-xs text-[#8F8C8C]">
                       {c.lastMessage?.message || "No messages yet"}
                     </p>
                   </div>
@@ -160,33 +205,32 @@ export default function ActivePatients() {
         {/* Side panel */}
         <div className="space-y-5">
           <div className="rounded-2xl bg-white p-5 text-center shadow-[0_4px_14px_rgba(0,0,0,0.04)] ring-1 ring-black/5">
-            <h2 className="mb-4 text-left text-sm font-semibold text-[#0D0D0D]">Patient Overview</h2>
+            <h2 className="mb-4 text-left text-sm font-semibold text-[#0D0D0D]"><LocalizedText text={"Patient Overview"} leading={""} trailing={""} /></h2>
             <Donut value={stats?.activePatients ?? 0} total={stats?.activePatients ?? 0} />
           </div>
 
           <div className="rounded-2xl bg-white p-5 shadow-[0_4px_14px_rgba(0,0,0,0.04)] ring-1 ring-black/5">
-            <h2 className="mb-3 text-sm font-semibold text-[#0D0D0D]">Today's Stats</h2>
+            <h2 className="mb-3 text-sm font-semibold text-[#0D0D0D]"><LocalizedText text={"Today's Stats"} leading={""} trailing={""} /></h2>
             <div className="space-y-3 text-sm">
               <div className="flex items-center justify-between">
-                <span className="text-[#8F8C8C]">Messages</span>
+                <span className="text-[#8F8C8C]"><LocalizedText text={"Messages"} leading={""} trailing={""} /></span>
                 <span className="font-semibold text-[#0D0D0D]">{stats?.todaysMessages ?? 0}</span>
               </div>
               <div className="flex items-center justify-between">
-                <span className="text-[#8F8C8C]">New Messages</span>
+                <span className="text-[#8F8C8C]"><LocalizedText text={"New Messages"} leading={""} trailing={""} /></span>
                 <span className="font-semibold text-[#0D0D0D]">{totalUnread}</span>
               </div>
               <div className="flex items-center justify-between">
-                <span className="text-[#8F8C8C]">Avg. Response Time</span>
+                <span className="text-[#8F8C8C]"><LocalizedText text={"Avg. Response Time"} leading={""} trailing={""} /></span>
                 <span className="text-[#B8B4B4]">—</span>
               </div>
               <div className="flex items-center justify-between">
-                <span className="text-[#8F8C8C]">Appointments Today</span>
+                <span className="text-[#8F8C8C]"><LocalizedText text={"Appointments Today"} leading={""} trailing={""} /></span>
                 <span className="text-[#B8B4B4]">—</span>
               </div>
             </div>
             <p className="mt-3 text-[10px] text-[#B8B4B4]">
-              Response time and appointments will populate once scheduling is live.
-            </p>
+              <LocalizedText text={"Response time and appointments will populate once scheduling is live."} leading={""} trailing={" "} /></p>
           </div>
         </div>
       </div>

@@ -51,6 +51,7 @@ class MedicalReportController {
       metadata: {
         uploadedFrom: req.body.uploadedFrom || "web",
         userAgent: req.get("user-agent"),
+        language: (req.body.language || req.get("accept-language") || "en").toLowerCase().startsWith("ur") ? "ur" : "en",
       },
     });
 
@@ -59,7 +60,7 @@ class MedicalReportController {
    
 
     // Process asynchronously
-    this.processReportAsync(report._id, file.buffer, fileType);
+    this.processReportAsync(report._id, file.buffer, fileType, report.metadata.language);
 
     return res.status(201).json({
       success: true,
@@ -85,7 +86,7 @@ class MedicalReportController {
   
   //Process report asynchronously
    
-  static async processReportAsync(reportId, fileBuffer, fileType) {
+  static async processReportAsync(reportId, fileBuffer, fileType, language = "en") {
     try {
       const report = await MedicalReport.findById(reportId);
 
@@ -121,7 +122,8 @@ report.processingStatus = "parsing_done";
 await report.save();
 
 const aiAnalysis = await MedicalAIUtil.analyzeReport(
-  extractedText
+  extractedText,
+  language
 );
 
 // Store AI analysis

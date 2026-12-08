@@ -1,3 +1,4 @@
+import LocalizedText from "../../components/common/LocalizedText";
 import { useNavigate } from "react-router-dom";
 import { useEffect, useState } from "react";
 import { getProfile } from "../../services/profile.service";
@@ -156,8 +157,7 @@ const handleDeleteAccount = async () => {
         {/* Account Settings */}
         <div className="rounded-2xl bg-white p-5 shadow-[0_4px_14px_rgba(0,0,0,0.04)] ring-1 ring-black/5">
           <h2 className="mb-2 font-display text-base font-semibold text-[#0D0D0D]">
-            Account Settings
-          </h2>
+            <LocalizedText text={"Account Settings"} leading={""} trailing={" "} /></h2>
           <div className="divide-y divide-[#F5EAEF]">
             {accountRows.map((row) => (
               <Row key={row.label} {...row} />
@@ -169,8 +169,7 @@ const handleDeleteAccount = async () => {
         <div className="flex flex-col gap-4">
           <div className="rounded-2xl bg-white p-5 shadow-[0_4px_14px_rgba(0,0,0,0.04)] ring-1 ring-black/5">
             <h2 className="mb-2 font-display text-base font-semibold text-[#0D0D0D]">
-              Data & Privacy
-            </h2>
+              <LocalizedText text={"Data & Privacy"} leading={""} trailing={" "} /></h2>
             <div className="divide-y divide-[#F5EAEF]">
               <Row
                 icon={Download}
@@ -210,12 +209,9 @@ const handleDeleteAccount = async () => {
                 <Lock className="h-7 w-7 text-[#F33B7D]" />
               </div>
               <h3 className="mb-2 font-display text-xl font-semibold text-[#0D0D0D]">
-                Change Password?
-              </h3>
+                <LocalizedText text={"Change Password?"} leading={""} trailing={" "} /></h3>
               <p className="mb-6 text-sm text-[#8F8C8C]">
-                You'll be redirected to the password reset page where you can
-                update your password securely.
-              </p>
+                <LocalizedText text={"You'll be redirected to the password reset page where you can\r\n                update your password securely."} leading={""} trailing={" "} /></p>
             </div>
 
             {/* Action buttons */}
@@ -224,14 +220,12 @@ const handleDeleteAccount = async () => {
                 onClick={handleCancelPasswordChange}
                 className="flex-1 rounded-xl border border-[#F5EAEF] py-2.5 text-sm font-semibold text-[#0D0D0D] transition hover:bg-[#FEF4F4]"
               >
-                Cancel
-              </button>
+                <LocalizedText text={"Cancel"} leading={""} trailing={" "} /></button>
               <button
                 onClick={handleConfirmPasswordChange}
                 className="flex-1 rounded-xl bg-[#F33B7D] py-2.5 text-sm font-semibold text-white transition hover:bg-[#E02A6B]"
               >
-                Yes, Change Password
-              </button>
+                <LocalizedText text={"Yes, Change Password"} leading={""} trailing={" "} /></button>
             </div>
           </div>
         </div>
@@ -260,13 +254,10 @@ const handleDeleteAccount = async () => {
         </div>
 
         <h3 className="mb-2 font-display text-xl font-semibold text-[#0D0D0D]">
-          Delete Account?
-        </h3>
+          <LocalizedText text={"Delete Account?"} leading={""} trailing={" "} /></h3>
 
         <p className="mb-6 text-sm leading-6 text-[#8F8C8C]">
-          Are you sure you want to permanently delete your Flora account?
-          This action cannot be undone and your account data will be removed.
-        </p>
+          <LocalizedText text={"Are you sure you want to permanently delete your Flora account?\r\n          This action cannot be undone and your account data will be removed."} leading={""} trailing={" "} /></p>
 
       </div>
 
@@ -279,8 +270,7 @@ const handleDeleteAccount = async () => {
           disabled={isDeleting}
           className="flex-1 rounded-xl border border-[#F5EAEF] py-2.5 text-sm font-semibold text-[#0D0D0D] transition hover:bg-[#FEF4F4] disabled:opacity-50"
         >
-          Cancel
-        </button>
+          <LocalizedText text={"Cancel"} leading={""} trailing={" "} /></button>
 
         <button
           type="button"

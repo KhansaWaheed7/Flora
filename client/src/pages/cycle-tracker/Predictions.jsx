@@ -1,3 +1,4 @@
+import LocalizedText from "../../components/common/LocalizedText";
 import { useEffect, useState } from "react";
 import { CalendarHeart, Sparkles, Droplet, TrendingUp, ShieldCheck, AlertTriangle } from "lucide-react";
 import PageLayout from "../../layouts/PageLayout";
@@ -45,7 +46,7 @@ export default function Predictions() {
         subtitle="Your upcoming cycle predictions."
         backTo="/cycle-tracker"
       >
-        <p className="text-sm text-[#8F8C8C]">Loading...</p>
+        <p className="text-sm text-[#8F8C8C]"><LocalizedText text={"Loading..."} leading={""} trailing={""} /></p>
       </PageLayout>
     );
   }
@@ -62,12 +63,9 @@ export default function Predictions() {
             <CalendarHeart className="h-8 w-8 text-[#F33B7D]" />
           </div>
           <h2 className="mt-5 font-display text-xl font-semibold text-[#0D0D0D]">
-            No Cycle Tracking Yet
-          </h2>
+            <LocalizedText text={"No Cycle Tracking Yet"} leading={""} trailing={" "} /></h2>
           <p className="mx-auto mt-2 max-w-md text-sm leading-6 text-[#8F8C8C]">
-            Log your first period to start receiving cycle predictions,
-            ovulation estimates and fertile-window information.
-          </p>
+            <LocalizedText text={"Log your first period to start receiving cycle predictions,\n            ovulation estimates and fertile-window information."} leading={""} trailing={" "} /></p>
         </div>
       </PageLayout>
     );
@@ -85,12 +83,9 @@ export default function Predictions() {
             <span className="text-2xl">♥</span>
           </div>
           <h2 className="mt-5 font-display text-xl font-semibold text-[#0D0D0D]">
-            Cycle Predictions Paused
-          </h2>
+            <LocalizedText text={"Cycle Predictions Paused"} leading={""} trailing={" "} /></h2>
           <p className="mx-auto mt-2 max-w-md text-sm leading-6 text-[#8F8C8C]">
-            Menstrual-cycle predictions, ovulation dates and fertile-window
-            estimates are paused while your pregnancy is active.
-          </p>
+            <LocalizedText text={"Menstrual-cycle predictions, ovulation dates and fertile-window\n            estimates are paused while your pregnancy is active."} leading={""} trailing={" "} /></p>
         </div>
       </PageLayout>
     );
@@ -126,7 +121,7 @@ export default function Predictions() {
           <div className="pointer-events-none absolute -right-6 -top-6 h-32 w-32 rounded-full bg-white/10" />
           <div className="flex items-center justify-between">
             <div>
-              <p className="text-sm text-white/85">Next Period</p>
+              <p className="text-sm text-white/85"><LocalizedText text={"Next Period"} leading={""} trailing={""} /></p>
               <p className="mt-1 font-display text-3xl font-semibold">
                 {formatDate(data.nextPeriod)}
               </p>
@@ -148,7 +143,7 @@ export default function Predictions() {
             <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#F3E8FF] text-[#A855F7]">
               <Sparkles className="h-4 w-4" />
             </span>
-            <p className="mt-2 text-xs text-[#8F8C8C]">Ovulation</p>
+            <p className="mt-2 text-xs text-[#8F8C8C]"><LocalizedText text={"Ovulation"} leading={""} trailing={""} /></p>
             <p className="font-display text-sm font-semibold text-[#0D0D0D]">
               {formatDate(data.ovulation)}
             </p>
@@ -157,7 +152,7 @@ export default function Predictions() {
             <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#FEE4EB] text-[#F33B7D]">
               <Droplet className="h-4 w-4" />
             </span>
-            <p className="mt-2 text-xs text-[#8F8C8C]">Fertile Window</p>
+            <p className="mt-2 text-xs text-[#8F8C8C]"><LocalizedText text={"Fertile Window"} leading={""} trailing={""} /></p>
             <p className="font-display text-sm font-semibold text-[#0D0D0D]">
               {formatDate(data.fertileWindow?.start)} -{" "}
               {formatDate(data.fertileWindow?.end)}
@@ -167,7 +162,7 @@ export default function Predictions() {
             <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-blue-50 text-blue-500">
               <TrendingUp className="h-4 w-4" />
             </span>
-            <p className="mt-2 text-xs text-[#8F8C8C]">Avg Cycle Length</p>
+            <p className="mt-2 text-xs text-[#8F8C8C]"><LocalizedText text={"Avg Cycle Length"} leading={""} trailing={""} /></p>
             <p className="font-display text-sm font-semibold text-[#0D0D0D]">
               {data.averageCycleLength ?? "Not available"} {data.averageCycleLength ? "Days" : ""}
             </p>
@@ -178,13 +173,13 @@ export default function Predictions() {
         <div className="rounded-2xl bg-white p-5 shadow-[0_4px_14px_rgba(0,0,0,0.04)] ring-1 ring-black/5">
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
             <div>
-              <p className="text-xs text-[#8F8C8C]">Period Length</p>
+              <p className="text-xs text-[#8F8C8C]"><LocalizedText text={"Period Length"} leading={""} trailing={""} /></p>
               <p className="mt-0.5 text-sm font-semibold text-[#0D0D0D]">
                 {data.periodLength ?? "Not available"} {data.periodLength ? "Days" : ""}
               </p>
             </div>
             <div>
-              <p className="text-xs text-[#8F8C8C]">Irregular Cycle</p>
+              <p className="text-xs text-[#8F8C8C]"><LocalizedText text={"Irregular Cycle"} leading={""} trailing={""} /></p>
               <p
                 className={`mt-0.5 flex items-center gap-1 text-sm font-semibold ${
                   data.irregularCycle ? "text-amber-600" : "text-green-600"
@@ -199,7 +194,7 @@ export default function Predictions() {
               </p>
             </div>
             <div>
-              <p className="text-xs text-[#8F8C8C]">Cycle Health</p>
+              <p className="text-xs text-[#8F8C8C]"><LocalizedText text={"Cycle Health"} leading={""} trailing={""} /></p>
               <p className="mt-0.5 text-sm font-semibold text-[#0D0D0D]">
                 {data.health?.status || "Not available"}
               </p>
@@ -211,8 +206,7 @@ export default function Predictions() {
         {data.health?.insights?.length > 0 && (
           <div className="rounded-2xl bg-white p-5 shadow-[0_4px_14px_rgba(0,0,0,0.04)] ring-1 ring-black/5">
             <h2 className="mb-3 font-display text-sm font-semibold text-[#0D0D0D]">
-              Insights
-            </h2>
+              <LocalizedText text={"Insights"} leading={""} trailing={" "} /></h2>
             <ul className="space-y-2">
               {data.health.insights.map((insight, i) => (
                 <li

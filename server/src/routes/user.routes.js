@@ -11,11 +11,16 @@ const {
   changePassword,
   deleteAccount,
   uploadAvatar,
+  getAIConsent,
+  acceptAIConsent,
 } = require("../controllers/user.controller");
 
 router.use(protect);
 
 router.get("/me", getMe);
+
+router.get("/ai-consent", getAIConsent);
+router.put("/ai-consent", acceptAIConsent);
 
 router.put("/profile", updateProfile);
 

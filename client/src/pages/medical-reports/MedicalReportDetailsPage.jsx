@@ -1,3 +1,4 @@
+import LocalizedText from "../../components/common/LocalizedText";
 import { useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import {
@@ -111,8 +112,7 @@ export default function MedicalReportDetailsPage() {
         backTo="/medical-reports"
       >
         <div className="mt-8 rounded-2xl bg-white p-10 text-center text-sm text-[#8F8C8C]">
-          Loading report...
-        </div>
+          <LocalizedText text={"Loading report..."} leading={""} trailing={" "} /></div>
       </PageLayout>
     );
   }
@@ -346,11 +346,9 @@ function OverviewTab({
                 <HeartPulse className="h-4 w-4" />
               </span>
               <h2 className="text-sm font-semibold text-[#2F2B2B]">
-                Flora's Insights
-              </h2>
+                <LocalizedText text={"Flora's Insights"} leading={""} trailing={" "} /></h2>
               <span className="ml-auto animate-pulse rounded-full bg-[#F33B7D] px-2.5 py-1 text-[10px] font-bold uppercase tracking-wide text-white">
-                AI
-              </span>
+                <LocalizedText text={"AI"} leading={""} trailing={" "} /></span>
             </div>
 
             <p className="text-sm leading-6 text-[#3D3939]">
@@ -376,8 +374,7 @@ function OverviewTab({
               <Stethoscope className="h-5 w-5 flex-shrink-0 text-orange-500" />
               <div>
                 <h3 className="text-sm font-semibold text-[#2F2B2B]">
-                  When to see a doctor
-                </h3>
+                  <LocalizedText text={"When to see a doctor"} leading={""} trailing={" "} /></h3>
                 <p className="mt-2 text-sm leading-6 text-[#6F6A6B]">
                   {whenToSeeDoctor}
                 </p>
@@ -405,11 +402,11 @@ function ResultsTab({ results }) {
         <table className="w-full min-w-[650px] text-left">
           <thead>
             <tr className="border-b border-[#F0DCE4] text-xs text-[#8F8C8C]">
-              <th className="px-3 py-3 font-medium">Test</th>
-              <th className="px-3 py-3 font-medium">Value</th>
-              <th className="px-3 py-3 font-medium">Reference Range</th>
-              <th className="px-3 py-3 font-medium">Explanation</th>
-              <th className="px-3 py-3 font-medium">Status</th>
+              <th className="px-3 py-3 font-medium"><LocalizedText text={"Test"} leading={""} trailing={""} /></th>
+              <th className="px-3 py-3 font-medium"><LocalizedText text={"Value"} leading={""} trailing={""} /></th>
+              <th className="px-3 py-3 font-medium"><LocalizedText text={"Reference Range"} leading={""} trailing={""} /></th>
+              <th className="px-3 py-3 font-medium"><LocalizedText text={"Explanation"} leading={""} trailing={""} /></th>
+              <th className="px-3 py-3 font-medium"><LocalizedText text={"Status"} leading={""} trailing={""} /></th>
             </tr>
           </thead>
           <tbody>
@@ -432,8 +429,7 @@ function ResultsTab({ results }) {
                   </div>
                   {result.referenceSource === "knowledge_base" && (
                     <p className="mt-1 text-xs text-[#A19B9D]">
-                      Reference from Flora medical knowledge base
-                    </p>
+                      <LocalizedText text={"Reference from Flora medical knowledge base"} leading={""} trailing={" "} /></p>
                   )}
                 </td>
                 <td className="px-3 py-4 text-[#6F6A6B]">
@@ -482,13 +478,10 @@ function InsightsTab({
         <ShieldCheck className="h-6 w-6 text-[#F33B7D]" />
 
         <h2 className="mt-4 font-semibold text-[#2F2B2B]">
-          Flora AI Analysis
-        </h2>
+          <LocalizedText text={"Flora AI Analysis"} leading={""} trailing={" "} /></h2>
 
         <p className="mt-2 text-sm leading-6 text-[#6F6A6B]">
-          This report was analyzed using Flora's medical report
-          analysis system.
-        </p>
+          <LocalizedText text={"This report was analyzed using Flora's medical report\r\n          analysis system."} leading={""} trailing={" "} /></p>
 
         <div className="mt-4">
           <span
@@ -506,10 +499,7 @@ function InsightsTab({
 
         {ragUsed && (
           <p className="mt-3 text-xs leading-5 text-[#8F8C8C]">
-            Reference information from Flora's medical knowledge base
-            was used when interpreting results without a report-provided
-            reference range.
-          </p>
+            <LocalizedText text={"Reference information from Flora's medical knowledge base\r\n            was used when interpreting results without a report-provided\r\n            reference range."} leading={""} trailing={" "} /></p>
         )}
       </div>
     </div>
@@ -579,7 +569,7 @@ function ResultRow({ result }) {
           {result.test}
         </p>
         <p className="mt-1 text-xs text-[#8F8C8C]">
-          Reference:{" "}
+          <LocalizedText text={"Reference:"} leading={""} trailing={""} />{" "}
           {result.reportReferenceRange ||
             result.knowledgeReferenceRange ||
             "N/A"}
@@ -695,8 +685,7 @@ function ListCard({ icon: Icon, title, items = [], green = false }) {
         </ul>
       ) : (
         <p className="mt-3 text-sm text-[#8F8C8C]">
-          No information is available.
-        </p>
+          <LocalizedText text={"No information is available."} leading={""} trailing={" "} /></p>
       )}
     </div>
   );

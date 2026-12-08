@@ -1,3 +1,4 @@
+import LocalizedText from "../../components/common/LocalizedText";
 import { useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import {
@@ -131,16 +132,14 @@ export default function GynaeConversationDetailPage() {
           className="inline-flex items-center gap-2 text-xs font-semibold text-[#8F8C8C] transition hover:text-[#F33B7D]"
         >
           <ArrowLeft className="h-4 w-4" />
-          Back to Conversation History
-        </button>
+          <LocalizedText text={"Back to Conversation History"} leading={""} trailing={" "} /></button>
       </div>
 
       {loading && (
         <div className="flex min-h-[500px] items-center justify-center rounded-2xl bg-white shadow-[0_4px_14px_rgba(0,0,0,0.04)] ring-1 ring-black/5">
           <div className="flex items-center gap-3 text-sm text-[#8F8C8C]">
             <Sparkles className="h-5 w-5 text-[#F33B7D]" />
-            Loading conversation...
-          </div>
+            <LocalizedText text={"Loading conversation..."} leading={""} trailing={" "} /></div>
         </div>
       )}
 
@@ -230,7 +229,7 @@ export default function GynaeConversationDetailPage() {
                             : "Flora Assistant"}
                         </p>
 
-                        <p className="whitespace-pre-line text-sm leading-6 text-[#3D3939]">
+                        <p data-translate-dynamic className="whitespace-pre-line text-sm leading-6 text-[#3D3939]">
                           {message.content}
                         </p>
                       </div>
@@ -240,8 +239,7 @@ export default function GynaeConversationDetailPage() {
                 )
               ) : (
                 <div className="flex min-h-[350px] items-center justify-center text-sm text-[#8F8C8C]">
-                  No messages in this conversation.
-                </div>
+                  <LocalizedText text={"No messages in this conversation."} leading={""} trailing={" "} /></div>
               )}
 
             </div>
@@ -257,13 +255,11 @@ export default function GynaeConversationDetailPage() {
             <div className="rounded-2xl bg-white p-5 shadow-[0_4px_14px_rgba(0,0,0,0.04)] ring-1 ring-black/5">
 
               <h2 className="text-sm font-semibold text-[#0D0D0D]">
-                Conversation Details
-              </h2>
+                <LocalizedText text={"Conversation Details"} leading={""} trailing={" "} /></h2>
 
               <div className="mt-5">
                 <p className="text-[11px] text-[#8F8C8C]">
-                  Category
-                </p>
+                  <LocalizedText text={"Category"} leading={""} trailing={" "} /></p>
 
                 <p className="mt-1 text-sm font-semibold text-[#0D0D0D]">
                   {title}
@@ -272,8 +268,7 @@ export default function GynaeConversationDetailPage() {
 
               <div className="mt-4">
                 <p className="text-[11px] text-[#8F8C8C]">
-                  Status
-                </p>
+                  <LocalizedText text={"Status"} leading={""} trailing={" "} /></p>
 
                 <p className="mt-1 text-sm font-medium text-[#3D3939]">
                   {conversation.status ===
@@ -286,8 +281,7 @@ export default function GynaeConversationDetailPage() {
               {risk && (
                 <div className="mt-4">
                   <p className="text-[11px] text-[#8F8C8C]">
-                    Risk Level
-                  </p>
+                    <LocalizedText text={"Risk Level"} leading={""} trailing={" "} /></p>
 
                   <span
                     className={`mt-2 inline-flex rounded-full px-3 py-1.5 text-xs font-semibold ${risk.className}`}
@@ -313,8 +307,7 @@ export default function GynaeConversationDetailPage() {
                     </div>
 
                     <h2 className="text-sm font-semibold text-[#0D0D0D]">
-                      Assessment Result
-                    </h2>
+                      <LocalizedText text={"Assessment Result"} leading={""} trailing={" "} /></h2>
 
                   </div>
 
@@ -335,8 +328,7 @@ export default function GynaeConversationDetailPage() {
                   <div className="mt-4 rounded-xl bg-[#FEF4F4] p-4">
 
                     <p className="text-xs font-semibold text-[#0D0D0D]">
-                      Recommendation
-                    </p>
+                      <LocalizedText text={"Recommendation"} leading={""} trailing={" "} /></p>
 
                     <p className="mt-1 text-xs leading-5 text-[#8F8C8C]">
                       {
@@ -355,8 +347,7 @@ export default function GynaeConversationDetailPage() {
                         <ShieldAlert className="h-4 w-4" />
 
                         <p className="text-xs font-semibold">
-                          Red flags
-                        </p>
+                          <LocalizedText text={"Red flags"} leading={""} trailing={" "} /></p>
                       </div>
 
                       <ul className="mt-2 space-y-2">

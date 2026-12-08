@@ -12,6 +12,8 @@ import {
   LifeBuoy,
 } from "lucide-react";
 import Logo from "../common/Logo";
+import LanguageSwitcher from "../common/LanguageSwitcher";
+import { useLanguage } from "../../context/LanguageContext";
 
 function NavItem({ icon: Icon, label, path, active, badge, onClick }) {
   return (
@@ -46,38 +48,39 @@ export default function DoctorSidebar({
   counts = {},
 }) {
   const location = useLocation();
+  const { t } = useLanguage();
   const isActive = (path) => location.pathname.startsWith(path);
 
   const navItems = [
-    { icon: LayoutDashboard, label: "Dashboard", path: "/doctor/dashboard" },
+    { icon: LayoutDashboard, label: t("common.dashboard"), path: "/doctor/dashboard" },
     {
       icon: ClipboardList,
-      label: "Consultation Requests",
+      label: t("doctor.consultationRequests"),
       path: "/doctor/consultation-requests",
       badge: counts.pendingRequests,
     },
     {
       icon: Users,
-      label: "Active Patients",
+      label: t("doctor.activePatients"),
       path: "/doctor/active-patients",
       badge: counts.activePatients,
     },
     {
       icon: CheckCircle2,
-      label: "Closed Consultations",
+      label: t("doctor.closedConsultations"),
       path: "/doctor/closed-consultations",
       badge: counts.closedConsultations,
     },
     {
       icon: MessageCircle,
-      label: "Messages",
+      label: t("doctor.messages"),
       path: "/doctor/messages",
       badge: counts.unreadMessages,
     },
-    { icon: CalendarDays, label: "Schedule", path: "/doctor/schedule" },
-    { icon: Bell, label: "Notifications", path: "/doctor/notifications", badge: counts.notificationCount },
-    { icon: User, label: "Profile", path: "/doctor/profile" },
-    { icon: Settings, label: "Settings", path: "/doctor/settings" },
+    { icon: CalendarDays, label: t("doctor.schedule"), path: "/doctor/schedule" },
+    { icon: Bell, label: t("common.notifications"), path: "/doctor/notifications", badge: counts.notificationCount },
+    { icon: User, label: t("common.profile"), path: "/doctor/profile" },
+    { icon: Settings, label: t("common.settings"), path: "/doctor/settings" },
   ];
 
   const handleContactAdmin = () => {
@@ -122,7 +125,7 @@ export default function DoctorSidebar({
         <div className="flex flex-col px-4 py-6 border-b border-[#F0DCE4] flex-shrink-0">
           <Logo />
           <span className="mt-1 inline-block rounded-full bg-[#F33B7D] px-2.5 py-0.5 text-[10px] font-semibold text-white w-fit">
-            Doctor Portal
+            {t("doctor.portal")}
           </span>
         </div>
 
@@ -140,19 +143,20 @@ export default function DoctorSidebar({
         </div>
 
         <div className="flex-shrink-0 p-4">
+          <div className="mb-3 flex justify-end"><LanguageSwitcher /></div>
           <div className="rounded-2xl bg-white p-4 text-center shadow-sm ring-1 ring-black/5">
             <div className="mx-auto mb-2 flex h-10 w-10 items-center justify-center rounded-full bg-[#FEE4EB]">
               <LifeBuoy className="h-5 w-5 text-[#F33B7D]" />
             </div>
-            <p className="text-xs font-semibold text-[#0D0D0D]">Need Help?</p>
+            <p className="text-xs font-semibold text-[#0D0D0D]">{t("common.needHelp")}</p>
             <p className="mt-0.5 text-[11px] text-[#8F8C8C]">
-              We're here to support you.
+              {t("common.supportText")}
             </p>
             <button
               onClick={handleContactAdmin}
               className="mt-3 inline-block w-full rounded-lg bg-[#F33B7D] px-3 py-2 text-xs font-semibold text-white hover:bg-[#d92b6b] transition-colors"
             >
-              Contact Admin
+              {t("common.contactAdmin")}
             </button>
           </div>
         </div>

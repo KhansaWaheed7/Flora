@@ -3,6 +3,7 @@ const asyncHandler = require("../utils/asyncHandler");
 const ApiResponse = require("../utils/ApiResponse");
 
 const pregnancyService = require("../services/pregnancy.service");
+const { languageFromRequest } = require("../utils/localization");
 
 
 // Create Pregnancy
@@ -51,7 +52,8 @@ exports.getPregnancy = asyncHandler(async (req, res) => {
 exports.getPregnancyDashboard = asyncHandler(async (req, res) => {
   const dashboard =
     await pregnancyService.getPregnancyDashboard(
-      req.user._id
+      req.user._id,
+      languageFromRequest(req)
     );
 
   return res.status(200).json(

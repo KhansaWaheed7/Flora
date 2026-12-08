@@ -1,3 +1,4 @@
+import LocalizedText from "../../components/common/LocalizedText";
 import { useEffect, useState } from "react";
 import AdminLayout from "../../layouts/AdminLayout";
 import { getPatients, updatePatientStatus } from "../../services/admin.service";
@@ -83,11 +84,11 @@ export default function UsersManagement() {
       <div className="rounded-2xl bg-white shadow-[0_4px_14px_rgba(0,0,0,0.04)] ring-1 ring-black/5 overflow-hidden">
         {loading ? (
           <div className="flex justify-center py-12">
-            <p className="text-sm text-[#8F8C8C]">Loading users...</p>
+            <p className="text-sm text-[#8F8C8C]"><LocalizedText text={"Loading users..."} leading={""} trailing={""} /></p>
           </div>
         ) : users.length === 0 ? (
           <div className="flex justify-center py-12">
-            <p className="text-sm text-[#8F8C8C]">No users found</p>
+            <p className="text-sm text-[#8F8C8C]"><LocalizedText text={"No users found"} leading={""} trailing={""} /></p>
           </div>
         ) : (
           <>
@@ -95,11 +96,11 @@ export default function UsersManagement() {
               <table className="w-full">
                 <thead>
                   <tr className="border-b border-[#F0DCE4]">
-                    <th className="px-6 py-4 text-left text-xs font-semibold text-[#0D0D0D]">Name</th>
-                    <th className="px-6 py-4 text-left text-xs font-semibold text-[#0D0D0D]">Email</th>
-                    <th className="px-6 py-4 text-left text-xs font-semibold text-[#0D0D0D]">Status</th>
-                    <th className="px-6 py-4 text-left text-xs font-semibold text-[#0D0D0D]">Joined</th>
-                    <th className="px-6 py-4 text-center text-xs font-semibold text-[#0D0D0D]">Action</th>
+                    <th className="px-6 py-4 text-left text-xs font-semibold text-[#0D0D0D]"><LocalizedText text={"Name"} leading={""} trailing={""} /></th>
+                    <th className="px-6 py-4 text-left text-xs font-semibold text-[#0D0D0D]"><LocalizedText text={"Email"} leading={""} trailing={""} /></th>
+                    <th className="px-6 py-4 text-left text-xs font-semibold text-[#0D0D0D]"><LocalizedText text={"Status"} leading={""} trailing={""} /></th>
+                    <th className="px-6 py-4 text-left text-xs font-semibold text-[#0D0D0D]"><LocalizedText text={"Joined"} leading={""} trailing={""} /></th>
+                    <th className="px-6 py-4 text-center text-xs font-semibold text-[#0D0D0D]"><LocalizedText text={"Action"} leading={""} trailing={""} /></th>
                   </tr>
                 </thead>
                 <tbody>
@@ -157,7 +158,7 @@ export default function UsersManagement() {
             {pagination && (
               <div className="border-t border-[#F0DCE4] px-6 py-4 flex items-center justify-between">
                 <p className="text-xs text-[#8F8C8C]">
-                  Page {pagination.page} of {pagination.totalPages}
+                  <LocalizedText text={"Page"} leading={""} trailing={" "} />{pagination.page} <LocalizedText text={"of"} leading={""} trailing={" "} />{pagination.totalPages}
                 </p>
                 <div className="flex gap-2">
                   <button
@@ -165,14 +166,13 @@ export default function UsersManagement() {
                     disabled={!pagination.hasPreviousPage}
                     className="flex items-center gap-1 rounded-lg border border-[#F0DCE4] px-3 py-2 text-xs font-semibold text-[#3D3939] hover:bg-[#FEF4F4] disabled:opacity-50 transition-colors"
                   >
-                    <ChevronLeft className="h-4 w-4" /> Previous
-                  </button>
+                    <ChevronLeft className="h-4 w-4" /> <LocalizedText text={"Previous"} leading={""} trailing={" "} /></button>
                   <button
                     onClick={() => setPage(page + 1)}
                     disabled={!pagination.hasNextPage}
                     className="flex items-center gap-1 rounded-lg border border-[#F0DCE4] px-3 py-2 text-xs font-semibold text-[#3D3939] hover:bg-[#FEF4F4] disabled:opacity-50 transition-colors"
                   >
-                    Next <ChevronRight className="h-4 w-4" />
+                    <LocalizedText text={"Next"} leading={""} trailing={" "} /><ChevronRight className="h-4 w-4" />
                   </button>
                 </div>
               </div>

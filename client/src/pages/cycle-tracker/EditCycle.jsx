@@ -1,3 +1,4 @@
+import LocalizedText from "../../components/common/LocalizedText";
 import { useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import PageLayout from "../../layouts/PageLayout";
@@ -100,7 +101,7 @@ export default function EditCycle() {
         subtitle="Update your period details."
         backTo="/cycle-tracker/history"
       >
-        <p className="text-sm text-[#8F8C8C]">Loading...</p>
+        <p className="text-sm text-[#8F8C8C]"><LocalizedText text={"Loading..."} leading={""} trailing={""} /></p>
       </PageLayout>
     );
   }
@@ -121,13 +122,11 @@ export default function EditCycle() {
         {/* Period Dates */}
         <div className="rounded-2xl bg-white p-5 shadow-[0_4px_14px_rgba(0,0,0,0.04)] ring-1 ring-black/5">
           <h2 className="mb-4 font-display text-sm font-semibold text-[#0D0D0D]">
-            1. Period Dates
-          </h2>
+            <LocalizedText text={"1. Period Dates"} leading={""} trailing={" "} /></h2>
           <div className="grid grid-cols-2 gap-4">
             <div>
               <label className="mb-1.5 block text-xs font-semibold text-[#3D3939]">
-                Start Date
-              </label>
+                <LocalizedText text={"Start Date"} leading={""} trailing={" "} /></label>
               <input
                 type="date"
                 value={periodStart}
@@ -137,10 +136,9 @@ export default function EditCycle() {
             </div>
             <div>
               <label className="mb-1.5 block text-xs font-semibold text-[#3D3939]">
-  End Date{" "}
+  <LocalizedText text={"End Date"} leading={""} trailing={""} />{" "}
   <span className="font-normal text-[#B8AEB2]">
-    (Add when period finishes)
-  </span>
+    <LocalizedText text={"(Add when period finishes)"} leading={""} trailing={" "} /></span>
 </label>
               <input
                 type="date"
@@ -152,8 +150,7 @@ export default function EditCycle() {
           </div>
           {periodLength && (
             <p className="mt-3 text-xs font-semibold text-[#F33B7D]">
-              Period Length: {periodLength} Days
-            </p>
+              <LocalizedText text={"Period Length:"} leading={""} trailing={" "} />{periodLength} <LocalizedText text={"Days"} leading={""} trailing={" "} /></p>
           )}
         </div>
 
@@ -161,15 +158,13 @@ export default function EditCycle() {
         <div className="rounded-2xl bg-white p-5 shadow-[0_4px_14px_rgba(0,0,0,0.04)] ring-1 ring-black/5">
           <div className="mb-4 flex items-center justify-between">
             <h2 className="font-display text-sm font-semibold text-[#0D0D0D]">
-              2. Symptoms
-            </h2>
+              <LocalizedText text={"2. Symptoms"} leading={""} trailing={" "} /></h2>
             <button
               type="button"
               onClick={() => setSymptoms([])}
               className="text-xs font-semibold text-[#F33B7D]"
             >
-              Clear All
-            </button>
+              <LocalizedText text={"Clear All"} leading={""} trailing={" "} /></button>
           </div>
           <div className="flex flex-wrap gap-2">
             {symptomOptions.map((symptom) => {
@@ -195,8 +190,8 @@ export default function EditCycle() {
         {/* Notes */}
         <div className="rounded-2xl bg-white p-5 shadow-[0_4px_14px_rgba(0,0,0,0.04)] ring-1 ring-black/5">
           <h2 className="mb-4 font-display text-sm font-semibold text-[#0D0D0D]">
-            3. Notes{" "}
-            <span className="font-normal text-[#B8AEB2]">(Optional)</span>
+            <LocalizedText text={"3. Notes"} leading={""} trailing={""} />{" "}
+            <span className="font-normal text-[#B8AEB2]"><LocalizedText text={"(Optional)"} leading={""} trailing={""} /></span>
           </h2>
           <textarea
             value={notes}

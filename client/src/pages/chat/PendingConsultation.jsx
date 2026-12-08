@@ -1,3 +1,4 @@
+import LocalizedText from "../../components/common/LocalizedText";
 import { useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import { Clock } from "lucide-react";
@@ -66,7 +67,7 @@ export default function PendingConsultation() {
   if (loading) {
     return (
       <PageLayout title="Pending Consultation" backTo="/chat/my-consultations">
-        <p className="text-sm text-[#8F8C8C]">Loading...</p>
+        <p className="text-sm text-[#8F8C8C]"><LocalizedText text={"Loading..."} leading={""} trailing={""} /></p>
       </PageLayout>
     );
   }
@@ -91,12 +92,9 @@ export default function PendingConsultation() {
             <Clock className="h-8 w-8 text-amber-500" />
           </div>
           <h2 className="mt-4 font-display text-lg font-semibold text-[#0D0D0D]">
-            Waiting for doctor approval
-          </h2>
+            <LocalizedText text={"Waiting for doctor approval"} leading={""} trailing={" "} /></h2>
           <p className="mt-2 text-sm text-[#8F8C8C]">
-            Your consultation request is pending. You'll be notified as soon
-            as the doctor responds.
-          </p>
+            <LocalizedText text={"Your consultation request is pending. You'll be notified as soon\r\n            as the doctor responds."} leading={""} trailing={" "} /></p>
 
           <div className="mt-6 flex flex-col items-center gap-2 rounded-xl bg-[#FEF4F4] p-4">
             <Avatar name={doctor?.fullName} image={doctor?.profilePicture} />
@@ -109,7 +107,7 @@ export default function PendingConsultation() {
           </div>
 
           <p className="mt-4 text-xs text-[#B8AEB2]">
-            Requested on {formatDateTime(consultation.createdAt)}
+            <LocalizedText text={"Requested on"} leading={""} trailing={" "} />{formatDateTime(consultation.createdAt)}
           </p>
 
           <div className="mt-6 flex gap-3">
@@ -117,14 +115,12 @@ export default function PendingConsultation() {
               onClick={() => navigate("/dashboard")}
               className="flex-1 rounded-full border border-[#F0DCE4] bg-white px-4 py-3 text-sm font-semibold text-[#3D3939] transition hover:bg-[#FEF4F4]"
             >
-              Go Home
-            </button>
+              <LocalizedText text={"Go Home"} leading={""} trailing={" "} /></button>
             <button
-              onClick={() => navigate("/chat/doctors")}
+              onClick={() => navigate("/chat/find-doctor")}
               className="flex-1 rounded-full bg-[#F33B7D] px-4 py-3 text-sm font-semibold text-white shadow-[0_14px_28px_-6px_rgba(243,59,125,0.5)] transition hover:-translate-y-0.5"
             >
-              View Other Doctors
-            </button>
+              <LocalizedText text={"View Other Doctors"} leading={""} trailing={" "} /></button>
           </div>
         </div>
       </div>

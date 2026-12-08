@@ -1,3 +1,4 @@
+import LocalizedText from "../../components/common/LocalizedText";
 import { useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import DoctorLayout from "../../layouts/DoctorLayout";
@@ -86,18 +87,18 @@ export default function ClosedConsultations() {
             onChange={(e) => setSortBy(e.target.value)}
             className="rounded-xl border border-[#F0DCE4] bg-white px-3 py-2.5 text-sm text-[#3D3939] focus:border-[#F33B7D] focus:outline-none"
           >
-            <option value="recent">Sort by: Recently Closed</option>
-            <option value="name">Sort by: Name</option>
+            <option value="recent"><LocalizedText text={"Sort by: Recently Closed"} leading={""} trailing={""} /></option>
+            <option value="name"><LocalizedText text={"Sort by: Name"} leading={""} trailing={""} /></option>
           </select>
         </div>
 
         {loading ? (
           <div className="flex justify-center py-12">
-            <p className="text-sm text-[#8F8C8C]">Loading closed consultations...</p>
+            <p className="text-sm text-[#8F8C8C]"><LocalizedText text={"Loading closed consultations..."} leading={""} trailing={""} /></p>
           </div>
         ) : pageItems.length === 0 ? (
           <div className="flex justify-center py-12">
-            <p className="text-sm text-[#8F8C8C]">No closed consultations yet</p>
+            <p className="text-sm text-[#8F8C8C]"><LocalizedText text={"No closed consultations yet"} leading={""} trailing={""} /></p>
           </div>
         ) : (
           <div className="divide-y divide-[#F0DCE4]">
@@ -110,7 +111,7 @@ export default function ClosedConsultations() {
                   <div>
                     <p className="text-sm font-semibold text-[#0D0D0D]">{c.patient?.fullName || "Unknown"}</p>
                     <p className="text-xs text-[#8F8C8C]">
-                      Consultation closed · {formatDate(c.closedAt)}
+                      <LocalizedText text={"Consultation closed ·"} leading={""} trailing={" "} />{formatDate(c.closedAt)}
                     </p>
                   </div>
                 </div>
@@ -118,8 +119,7 @@ export default function ClosedConsultations() {
                   to={`/doctor/messages/${c._id}`}
                   className="flex-shrink-0 rounded-lg bg-[#FEE4EB] px-4 py-2 text-xs font-semibold text-[#F33B7D] hover:bg-[#F9CBDA] transition-colors"
                 >
-                  View Chat
-                </Link>
+                  <LocalizedText text={"View Chat"} leading={""} trailing={" "} /></Link>
               </div>
             ))}
           </div>
@@ -128,9 +128,8 @@ export default function ClosedConsultations() {
         {filtered.length > 0 && (
           <div className="flex items-center justify-between border-t border-[#F0DCE4] px-5 py-4">
             <p className="text-xs text-[#8F8C8C]">
-              Showing {(page - 1) * PAGE_SIZE + 1} to {Math.min(page * PAGE_SIZE, filtered.length)} of{" "}
-              {filtered.length} results
-            </p>
+              <LocalizedText text={"Showing"} leading={""} trailing={" "} />{(page - 1) * PAGE_SIZE + 1} <LocalizedText text={"to"} leading={""} trailing={" "} />{Math.min(page * PAGE_SIZE, filtered.length)} <LocalizedText text={"of"} leading={""} trailing={""} />{" "}
+              {filtered.length} <LocalizedText text={"results"} leading={""} trailing={" "} /></p>
             <div className="flex items-center gap-1">
               <button
                 disabled={page === 1}

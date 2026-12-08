@@ -1,3 +1,4 @@
+import LocalizedText from "../../components/common/LocalizedText";
 import { useEffect, useRef, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import {
@@ -19,6 +20,19 @@ import {
   sendChatAttachment,
   getChatAttachment,
 } from "../../services/chat.service";
+
+const getBrowserPreviewMimeType = (attachment, blob) => {
+  const extension = attachment?.originalName?.split(".").pop()?.toLowerCase();
+  const mimeTypes = {
+    pdf: "application/pdf", png: "image/png", jpg: "image/jpeg",
+    jpeg: "image/jpeg", gif: "image/gif", webp: "image/webp",
+    txt: "text/plain", html: "text/html", htm: "text/html",
+    csv: "text/csv", json: "application/json",
+  };
+  const reportedType = attachment?.mimeType || blob?.type;
+  if (reportedType && reportedType !== "application/octet-stream") return reportedType;
+  return mimeTypes[extension] || reportedType || "application/octet-stream";
+};
 
 function Avatar({ name, image, size = "h-11 w-11" }) {
   const [imageError, setImageError] = useState(false);
@@ -323,7 +337,20 @@ export default function DoctorChat() {
       handleStopTyping
     );
 
+    const handleMessageError = (errorMessage) => {
+      console.error("Message error:", errorMessage);
+      setError(
+        typeof errorMessage === "string"
+          ? errorMessage
+          : "Message could not be sent."
+      );
+    };
+
+    socket.on("message-error", handleMessageError);
+
     return () => {
+      socket.off("message-error", handleMessageError);
+
       socket.off(
         "new-message",
         handleNewMessage
@@ -387,141 +414,47 @@ export default function DoctorChat() {
   };
 
   const handleOpenAttachment = async (message) => {
-    // Open tab immediately from the user's click
-    const newTab = window.open("", "_blank");
+    if (!message?._id || !id) return;
+
+    // Open immediately from the click to avoid browser popup blocking.
+    const newTab = window.open("about:blank", "_blank");
 
     if (!newTab) {
-      setError(
-        "The attachment could not be opened. Please allow pop-ups for this site."
-      );
+      setError("Please allow pop-ups to open chat attachments.");
       return;
     }
 
-    // Show loading UI immediately in the new tab
-    newTab.document.write(`
-      <!DOCTYPE html>
-      <html>
-        <head>
-          <title>Opening attachment...</title>
-          <style>
-            body {
-              margin: 0;
-              min-height: 100vh;
-              display: flex;
-              align-items: center;
-              justify-content: center;
-              background: #fffbfc;
-              font-family: Arial, sans-serif;
-            }
-
-            .container {
-              text-align: center;
-              color: #3d3939;
-            }
-
-            .spinner {
-              width: 42px;
-              height: 42px;
-              margin: 0 auto 18px;
-              border: 4px solid #f7d9e5;
-              border-top-color: #f33b7d;
-              border-radius: 50%;
-              animation: spin 0.8s linear infinite;
-            }
-
-            .title {
-              font-size: 15px;
-              font-weight: 600;
-              margin-bottom: 6px;
-            }
-
-            .subtitle {
-              font-size: 12px;
-              color: #8f8c8c;
-            }
-
-            @keyframes spin {
-              to {
-                transform: rotate(360deg);
-              }
-            }
-          </style>
-        </head>
-
-        <body>
-          <div class="container">
-            <div class="spinner"></div>
-            <div class="title">Opening attachment...</div>
-            <div class="subtitle">
-              Please wait while your file is being prepared.
-            </div>
-          </div>
-        </body>
-      </html>
-    `);
-
-    newTab.document.close();
+    newTab.document.title = "Opening attachment...";
+    newTab.document.body.innerHTML =
+      '<p style="font-family:Arial,sans-serif;padding:24px">Opening attachment...</p>';
 
     try {
       setOpeningAttachment(message._id);
       setError("");
 
-      const blob = await getChatAttachment(
-        id,
-        message._id
+      const downloadedBlob = await getChatAttachment(id, message._id);
+      const previewType = getBrowserPreviewMimeType(
+        message.attachment,
+        downloadedBlob
       );
-
+      // Give the browser the correct inline MIME type instead of a generic
+      // binary type that can trigger an automatic download.
+      const blob = new Blob([downloadedBlob], { type: previewType });
       const blobUrl = URL.createObjectURL(blob);
+      newTab.location.replace(blobUrl);
 
-      // Replace loading page with the actual file
-      newTab.location.href = blobUrl;
-
-      // Keep blob alive while browser loads it
-      setTimeout(() => {
-        URL.revokeObjectURL(blobUrl);
-      }, 60000);
+      // Do not revoke too early; the new tab still needs to load the file.
+      setTimeout(() => URL.revokeObjectURL(blobUrl), 5 * 60 * 1000);
     } catch (err) {
-      console.error(
-        "Failed to open attachment:",
-        err
-      );
+      console.error("Failed to open attachment:", err);
 
-      // Show error inside the already-open tab
-      newTab.document.body.innerHTML = `
-        <div style="
-          min-height:100vh;
-          display:flex;
-          align-items:center;
-          justify-content:center;
-          font-family:Arial,sans-serif;
-          background:#fffbfc;
-        ">
-          <div style="
-            text-align:center;
-            padding:30px;
-          ">
-            <div style="
-              font-size:16px;
-              font-weight:600;
-              color:#dc2626;
-              margin-bottom:8px;
-            ">
-              Failed to open attachment
-            </div>
-
-            <div style="
-              font-size:13px;
-              color:#8f8c8c;
-            ">
-              Please close this tab and try again.
-            </div>
-          </div>
-        </div>
-      `;
+      if (!newTab.closed) {
+        newTab.document.body.innerHTML =
+          '<p style="font-family:Arial,sans-serif;color:#dc2626;padding:24px">Failed to open attachment. Please close this tab and try again.</p>';
+      }
 
       setError(
-        err?.response?.data?.message ||
-          "Failed to open attachment."
+        err?.response?.data?.message || "Failed to open attachment."
       );
     } finally {
       setOpeningAttachment(null);
@@ -578,10 +511,15 @@ export default function DoctorChat() {
           draft.trim()
         );
 
-        setMessages((prev) => [
-          ...prev,
-          newMessage,
-        ]);
+        setMessages((prev) => {
+          if (
+            newMessage?._id &&
+            prev.some((item) => item?._id?.toString() === newMessage._id.toString())
+          ) {
+            return prev;
+          }
+          return [...prev, newMessage];
+        });
 
         setSelectedFile(null);
         setDraft("");
@@ -641,8 +579,7 @@ export default function DoctorChat() {
       >
         <div className="flex min-h-[60vh] items-center justify-center">
           <p className="text-sm text-[#8F8C8C]">
-            Loading conversation...
-          </p>
+            <LocalizedText text={"Loading conversation..."} leading={""} trailing={" "} /></p>
         </div>
       </DoctorLayout>
     );
@@ -670,8 +607,7 @@ export default function DoctorChat() {
             }
             className="mt-5 rounded-full bg-[#F33B7D] px-5 py-2.5 text-sm font-semibold text-white"
           >
-            Back to Active Patients
-          </button>
+            <LocalizedText text={"Back to Active Patients"} leading={""} trailing={" "} /></button>
         </div>
       </DoctorLayout>
     );
@@ -726,8 +662,7 @@ export default function DoctorChat() {
           </div>
 
           <span className="rounded-full bg-[#FFF1F6] px-3 py-1 text-[10px] font-semibold text-[#F33B7D]">
-            Patient
-          </span>
+            <LocalizedText text={"Patient"} leading={""} trailing={" "} /></span>
 
         </div>
 
@@ -740,8 +675,7 @@ export default function DoctorChat() {
           {messages.length === 0 && (
             <div className="flex h-full items-center justify-center">
               <p className="text-xs text-[#B8AEB2]">
-                No messages yet.
-              </p>
+                <LocalizedText text={"No messages yet."} leading={""} trailing={" "} /></p>
             </div>
           )}
 
@@ -761,6 +695,7 @@ export default function DoctorChat() {
                 }`}
               >
                 <div
+                  data-no-translate
                   className={`max-w-[75%] rounded-2xl px-4 py-3 shadow-sm ${
                     isMine
                       ? "rounded-br-md bg-[#F33B7D] text-white"
@@ -829,7 +764,7 @@ export default function DoctorChat() {
                   )}
 
                   {message.message && (
-                    <p className="whitespace-pre-wrap break-words text-sm">
+                    <p data-translate-dynamic className="whitespace-pre-wrap break-words text-sm">
                       {message.message}
                     </p>
                   )}
@@ -845,15 +780,7 @@ export default function DoctorChat() {
                       {formatTime(message.createdAt)}
                     </span>
 
-                    {isMine && (
-                      <span className="font-semibold">
-                        {message.isRead
-                          ? "✓✓"
-                          : message.isDelivered
-                          ? "✓✓"
-                          : "✓"}
-                      </span>
-                    )}
+
                   </div>
                 </div>
               </div>
@@ -863,8 +790,7 @@ export default function DoctorChat() {
           {otherTyping && (
             <div className="flex justify-start">
               <div className="rounded-2xl rounded-bl-md bg-white px-4 py-3 text-xs text-[#8F8C8C] ring-1 ring-[#F0DCE4]">
-                Patient is typing...
-              </div>
+                <LocalizedText text={"Patient is typing..."} leading={""} trailing={" "} /></div>
             </div>
           )}
 

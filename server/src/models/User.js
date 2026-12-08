@@ -205,6 +205,18 @@ const userSchema = new mongoose.Schema(
     },
 
 
+    // Explicit consent for AI-powered features (versioned for future re-consent).
+    aiConsents: {
+      type: [
+        {
+          module: { type: String, required: true },
+          version: { type: String, required: true },
+          acceptedAt: { type: Date, default: Date.now },
+        },
+      ],
+      default: [],
+    },
+
     // Authentication
     refreshToken: {
       type: String,

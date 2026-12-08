@@ -1,3 +1,4 @@
+import LocalizedText from "../../components/common/LocalizedText";
 import { useEffect, useMemo, useState } from "react";
 import { Clock, Plus, Save, Trash2, CalendarDays } from "lucide-react";
 import DoctorLayout from "../../layouts/DoctorLayout";
@@ -115,8 +116,7 @@ export default function DoctorSchedule() {
     return (
       <DoctorLayout title="Schedule" subtitle="Manage your availability and consultation schedule." showSearch={false}>
         <div className="flex min-h-[50vh] items-center justify-center text-sm text-[#A8849A]">
-          Loading your schedule...
-        </div>
+          <LocalizedText text={"Loading your schedule..."} leading={""} trailing={" "} /></div>
       </DoctorLayout>
     );
   }
@@ -131,10 +131,9 @@ export default function DoctorSchedule() {
                 <CalendarDays className="h-5 w-5 text-[#F33B7D]" />
               </span>
               <div>
-                <h2 className="font-display text-base font-semibold text-[#3D2A33]">Weekly Availability</h2>
+                <h2 className="font-display text-base font-semibold text-[#3D2A33]"><LocalizedText text={"Weekly Availability"} leading={""} trailing={""} /></h2>
                 <p className="mt-1 text-xs text-[#A8849A]">
-                  {activeDays} {activeDays === 1 ? "day" : "days"} currently available
-                </p>
+                  {activeDays} {activeDays === 1 ? "day" : "days"} <LocalizedText text={"currently available"} leading={""} trailing={" "} /></p>
               </div>
             </div>
 
@@ -143,7 +142,7 @@ export default function DoctorSchedule() {
               onChange={(e) => setTimezone(e.target.value)}
               className="rounded-xl border border-[#F0DCE4] bg-white px-3 py-2 text-xs text-[#3D2A33] outline-none focus:border-[#F33B7D]"
             >
-              <option value="Asia/Karachi">Pakistan Standard Time (Asia/Karachi)</option>
+              <option value="Asia/Karachi"><LocalizedText text={"Pakistan Standard Time (Asia/Karachi)"} leading={""} trailing={""} /></option>
             </select>
           </div>
         </div>
@@ -173,7 +172,7 @@ export default function DoctorSchedule() {
 
                 <div className="flex-1">
                   {!day.enabled ? (
-                    <p className="py-1 text-xs text-[#A8849A]">Unavailable</p>
+                    <p className="py-1 text-xs text-[#A8849A]"><LocalizedText text={"Unavailable"} leading={""} trailing={""} /></p>
                   ) : (
                     <div className="space-y-2">
                       {day.slots.map((slot, index) => (
@@ -185,7 +184,7 @@ export default function DoctorSchedule() {
                             onChange={(e) => updateSlot(day.day, index, "start", e.target.value)}
                             className="rounded-xl border border-[#F0DCE4] px-3 py-2 text-sm text-[#3D2A33] outline-none focus:border-[#F33B7D]"
                           />
-                          <span className="text-xs text-[#A8849A]">to</span>
+                          <span className="text-xs text-[#A8849A]"><LocalizedText text={"to"} leading={""} trailing={""} /></span>
                           <input
                             type="time"
                             value={slot.end}
@@ -209,8 +208,7 @@ export default function DoctorSchedule() {
                         className="inline-flex items-center gap-1.5 rounded-full bg-[#FEE4EB] px-3 py-1.5 text-xs font-semibold text-[#F33B7D] hover:bg-[#FCE0E9]"
                       >
                         <Plus className="h-3.5 w-3.5" />
-                        Add time
-                      </button>
+                        <LocalizedText text={"Add time"} leading={""} trailing={" "} /></button>
                     </div>
                   )}
                 </div>

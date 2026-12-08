@@ -1,6 +1,7 @@
 const {
   generateGynaeResponse,
 } = require("../services/gynaeAssistant.service");
+const { localizeStaticContent } = require("../utils/localization");
 
 const GynaeConversation = require("../models/GynaeConversation");
 const { createNotification } = require("../services/notification.service");
@@ -224,6 +225,14 @@ const getAssessmentQuestionPayload = (
   };
 };
 
+// Translate only display text. Stable IDs, option values, risk levels and types
+// remain unchanged so the existing assessment validation continues to work.
+const localizeGynaePayload = (payload, language) => {
+  // Assessment prompts and structured labels use Flora's local, curated Urdu
+  // dictionary. They are never sent to Gemini for translation.
+  return localizeStaticContent(payload, language);
+};
+
 
 
 // PROCESS VALID ASSESSMENT ANSWER
@@ -231,7 +240,8 @@ const getAssessmentQuestionPayload = (
 const processAssessmentAnswer = async (
   conversation,
   currentQuestion,
-  message
+  message,
+  language = "en"
 ) => {
   const answer = normalizeAnswer(
     currentQuestion,
@@ -305,22 +315,23 @@ const processAssessmentAnswer = async (
     conversation.currentQuestion =
       nextQuestion.id;
 
-    const assistantResponse =
-      `${answerFeedback} ${nextQuestion.question}`;
+    const assistantResponse = `${answerFeedback} ${nextQuestion.question}`;
+    const localized = localizeGynaePayload({
+      response: assistantResponse,
+      question: getAssessmentQuestionPayload(nextQuestion),
+    }, language);
 
     conversation.messages.push({
       role: "assistant",
-      content: assistantResponse,
+      content: localized.response,
     });
 
     await conversation.save();
 
     return {
       completed: false,
-      response: assistantResponse,
-      question: getAssessmentQuestionPayload(
-        nextQuestion
-      ),
+      response: localized.response,
+      question: localized.question,
     };
   }
 
@@ -350,13 +361,6 @@ const processAssessmentAnswer = async (
       conversation.assessment.answers
     );
 
-  conversation.assessment.result = {
-    title: assessmentResult.title,
-    summary: assessmentResult.summary,
-    recommendation:
-      assessmentResult.recommendation,
-  };
-
   const finalResponse =
     `Thank you for completing the assessment. ` +
     `This assessment does not provide a medical diagnosis.` +
@@ -379,9 +383,24 @@ const processAssessmentAnswer = async (
         : `\n\nNo immediate red flags were identified from your answers.`
     );
 
+  const localizedFinal = localizeGynaePayload({
+    response: finalResponse,
+    assessment: {
+      riskLevel: conversation.assessment.riskLevel,
+      result: {
+        title: assessmentResult.title,
+        summary: assessmentResult.summary,
+        recommendation: assessmentResult.recommendation,
+      },
+      redFlags,
+      summary,
+    },
+  }, language);
+
+  conversation.assessment.result = localizedFinal.assessment.result;
   conversation.messages.push({
     role: "assistant",
-    content: finalResponse,
+    content: localizedFinal.response,
   });
 
   await conversation.save();
@@ -389,8 +408,8 @@ const processAssessmentAnswer = async (
   await createNotification({
     userId: conversation.user,
     type: "gynae",
-    title: "Gynae Assistant assessment completed",
-    message: "Your guided gynae health assessment is complete. Review the result and recommendations.",
+    title: language === "ur" ? "امراضِ نسواں کی جانچ مکمل ہو گئی" : "Gynae Assistant assessment completed",
+    message: language === "ur" ? "آپ کی رہنمائی پر مبنی صحت کی جانچ مکمل ہو گئی ہے۔ نتائج اور سفارشات دیکھیں۔" : "Your guided gynae health assessment is complete. Review the result and recommendations.",
     link: `/gynae-assistant/history/${conversation._id}`,
     priority: redFlags.length > 0 ? "high" : "normal",
     uniqueKey: `gynae-assessment-${conversation._id}`,
@@ -402,24 +421,9 @@ const processAssessmentAnswer = async (
 
   return {
     completed: true,
-    response: finalResponse,
+    response: localizedFinal.response,
     question: null,
-
-    assessment: {
-      riskLevel:
-        conversation.assessment.riskLevel,
-
-      result: {
-        title: assessmentResult.title,
-        summary: assessmentResult.summary,
-        recommendation:
-          assessmentResult.recommendation,
-      },
-
-      redFlags,
-
-      summary,
-    },
+    assessment: localizedFinal.assessment,
   };
 };
 
@@ -436,6 +440,7 @@ const sendMessage = async (
       conversationId,
       message,
     } = req.body;
+    const language = (req.body.language || req.get("x-flora-language") || req.get("accept-language") || "en").toLowerCase().startsWith("ur") ? "ur" : "en";
 
     
     // Validate message
@@ -520,34 +525,20 @@ const sendMessage = async (
           await processAssessmentAnswer(
             conversation,
             currentQuestion,
-            cleanMessage
+            cleanMessage,
+            language
           );
 
         return res.status(200).json({
           success: true,
-
           data: {
-            conversationId:
-              conversation._id,
-
-            category:
-              conversation.category,
-
-            completed:
-              result.completed,
-
-            riskLevel:
-              conversation.assessment
-                .riskLevel,
-
-            question:
-              result.question,
-
-            assessment:
-              result.assessment || null,
-
-            response:
-              result.response,
+            conversationId: conversation._id,
+            category: conversation.category,
+            completed: result.completed,
+            riskLevel: conversation.assessment.riskLevel,
+            question: result.question,
+            assessment: result.assessment || null,
+            response: result.response,
           },
         });
       } catch (error) {
@@ -675,6 +666,9 @@ health, use:
 RESPONSE RULES:
 
 - Understand the user's LATEST message.
+- The selected response language is ${language === "ur" ? "Urdu (اردو)" : "English"}. Write the response naturally and completely in that language. Keep the JSON keys and category values in English.
+- Do not mix English words into Urdu sentences unless a medical term is clearer in English; when needed, explain the term in Urdu.
+
 - Give a short natural response.
 - Do not diagnose.
 - Do not prescribe medication.
@@ -786,13 +780,8 @@ Return ONLY valid JSON:
           confidence:
             result.confidence,
 
-          question:
-            getAssessmentQuestionPayload(
-              currentQuestion
-            ),
-
-          response:
-            assistantResponse,
+          question: localizeGynaePayload(getAssessmentQuestionPayload(currentQuestion), language),
+          response: assistantResponse,
         },
       });
     }
@@ -829,6 +818,7 @@ Return ONLY valid JSON:
       result.response;
 
     let nextQuestion = null;
+    let nextQuestionPayload = null;
 
     if (
       questionFlow &&
@@ -842,11 +832,9 @@ Return ONLY valid JSON:
         );
 
       if (nextQuestion) {
-        conversation.currentQuestion =
-          nextQuestion.id;
-
-        assistantResponse =
-          `${result.response} ${nextQuestion.question}`;
+        conversation.currentQuestion = nextQuestion.id;
+        nextQuestionPayload = localizeGynaePayload(getAssessmentQuestionPayload(nextQuestion), language);
+        assistantResponse = `${result.response} ${nextQuestionPayload?.text || nextQuestion.question}`;
       }
     }
 
@@ -876,10 +864,7 @@ Return ONLY valid JSON:
         confidence:
           result.confidence,
 
-        question:
-          getAssessmentQuestionPayload(
-            nextQuestion
-          ),
+        question: nextQuestionPayload || getAssessmentQuestionPayload(nextQuestion),
 
         response:
           assistantResponse,

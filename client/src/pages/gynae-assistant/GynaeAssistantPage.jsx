@@ -1,3 +1,4 @@
+import LocalizedText from "../../components/common/LocalizedText";
 import { useCallback, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import {
@@ -407,20 +408,13 @@ export default function GynaeAssistantPage() {
 
           <div>
             <p className="text-sm font-semibold text-white">
-              Important: Flora is an AI Health Assistant
-            </p>
+              <LocalizedText text={"Important: Flora is an AI Health Assistant"} leading={""} trailing={" "} /></p>
 
             <p className="mt-1 text-xs leading-5 text-white/90">
-              Flora provides AI-generated general health
-              information and guided assessments. Responses may
-              not always be accurate and are not a medical
-              diagnosis or a substitute for professional care.
-            </p>
+              <LocalizedText text={"Flora provides AI-generated general health\n              information and guided assessments. Responses may\n              not always be accurate and are not a medical\n              diagnosis or a substitute for professional care."} leading={""} trailing={" "} /></p>
 
             <p className="mt-1.5 text-xs font-semibold leading-5 text-white">
-              For severe, worsening, or urgent symptoms, seek
-              professional medical care.
-            </p>
+              <LocalizedText text={"For severe, worsening, or urgent symptoms, seek\n              professional medical care."} leading={""} trailing={" "} /></p>
           </div>
         </div>
       </div>
@@ -438,8 +432,7 @@ export default function GynaeAssistantPage() {
           className="inline-flex items-center gap-2 rounded-xl border border-[#E7DDE0] bg-white px-4 py-2.5 text-xs font-semibold text-[#3D3939] transition hover:border-[#F33B7D] hover:bg-[#FEE4EB] hover:text-[#F33B7D]"
         >
           <History className="h-4 w-4" />
-          Conversation History
-        </button>
+          <LocalizedText text={"Conversation History"} leading={""} trailing={" "} /></button>
 
         <button
           type="button"
@@ -448,8 +441,7 @@ export default function GynaeAssistantPage() {
           className="inline-flex items-center gap-2 rounded-xl border border-[#F33B7D] bg-white px-4 py-2.5 text-xs font-semibold text-[#F33B7D] transition hover:bg-[#FEE4EB] disabled:cursor-not-allowed disabled:opacity-50"
         >
           <span className="text-lg leading-none">+</span>
-          New Conversation
-        </button>
+          <LocalizedText text={"New Conversation"} leading={""} trailing={" "} /></button>
       </div>
 
       {/* ==================================================
@@ -472,13 +464,10 @@ export default function GynaeAssistantPage() {
 
               <div>
                 <p className="font-display text-sm font-semibold text-[#0D0D0D]">
-                  Flora Assistant
-                </p>
+                  <LocalizedText text={"Flora Assistant"} leading={""} trailing={" "} /></p>
 
                 <p className="text-xs text-[#8F8C8C]">
-                  General health information and guided
-                  assessments
-                </p>
+                  <LocalizedText text={"General health information and guided\n                  assessments"} leading={""} trailing={" "} /></p>
               </div>
             </div>
 
@@ -506,17 +495,14 @@ export default function GynaeAssistantPage() {
                   </div>
 
                   <h2 className="mt-5 font-display text-2xl font-semibold text-[#0D0D0D]">
-                    Assessment Complete!
-                  </h2>
+                    <LocalizedText text={"Assessment Complete!"} leading={""} trailing={" "} /></h2>
 
                   <p className="mt-2 text-xs text-[#8F8C8C]">
-                    Thank you for answering all the questions.
-                  </p>
+                    <LocalizedText text={"Thank you for answering all the questions."} leading={""} trailing={" "} /></p>
 
                   <div className="mt-5 flex items-center justify-center gap-3">
                     <span className="text-sm font-semibold text-[#3D3939]">
-                      Risk Level
-                    </span>
+                      <LocalizedText text={"Risk Level"} leading={""} trailing={" "} /></span>
 
                     <span
                       className={`rounded-lg px-4 py-2 text-sm font-semibold ring-1 ${assessmentRiskClasses}`}
@@ -534,19 +520,13 @@ export default function GynaeAssistantPage() {
                       </div>
 
                       <p className="text-xs leading-5 text-[#3D3939]">
-                        Your assessment is complete. Review the
-                        summary and recommendation below, and seek
-                        professional care if your symptoms are
-                        severe, worsening, persistent, or
-                        concerning.
-                      </p>
+                        <LocalizedText text={"Your assessment is complete. Review the\n                        summary and recommendation below, and seek\n                        professional care if your symptoms are\n                        severe, worsening, persistent, or\n                        concerning."} leading={""} trailing={" "} /></p>
                     </div>
                   </div>
 
                   <div className="rounded-xl border border-[#F1E8EA] bg-white p-5">
                     <p className="text-xs font-semibold text-[#0D0D0D]">
-                      Summary
-                    </p>
+                      <LocalizedText text={"Summary"} leading={""} trailing={" "} /></p>
 
                     <p className="mt-2 text-sm leading-6 text-[#3D3939]">
                       {assessment.result.summary}
@@ -555,8 +535,7 @@ export default function GynaeAssistantPage() {
 
                   <div className="rounded-xl border border-[#F1E8EA] bg-white p-5">
                     <p className="text-xs font-semibold text-[#0D0D0D]">
-                      Recommendation
-                    </p>
+                      <LocalizedText text={"Recommendation"} leading={""} trailing={" "} /></p>
 
                     <p className="mt-2 text-sm leading-6 text-[#3D3939]">
                       {assessment.result.recommendation}
@@ -566,8 +545,7 @@ export default function GynaeAssistantPage() {
                   {assessment.redFlags?.length > 0 && (
                     <div className="rounded-xl border border-red-100 bg-red-50 p-5">
                       <p className="text-xs font-semibold text-red-700">
-                        Red flags
-                      </p>
+                        <LocalizedText text={"Red flags"} leading={""} trailing={" "} /></p>
 
                       <ul className="mt-2 space-y-2">
                         {assessment.redFlags.map(
@@ -587,10 +565,7 @@ export default function GynaeAssistantPage() {
 
                   <div className="rounded-xl border border-[#FEE4EB] bg-[#FEF4F4] p-4">
                     <p className="text-xs leading-5 text-[#8F8C8C]">
-                      Please remember that this assessment does
-                      not provide a medical diagnosis. It is for
-                      informational purposes only.
-                    </p>
+                      <LocalizedText text={"Please remember that this assessment does\n                      not provide a medical diagnosis. It is for\n                      informational purposes only."} leading={""} trailing={" "} /></p>
                   </div>
 
                   <button
@@ -601,8 +576,7 @@ export default function GynaeAssistantPage() {
                     className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#F33B7D] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#E72F70]"
                   >
                     <Sparkles className="h-4 w-4" />
-                    Back to Chat
-                  </button>
+                    <LocalizedText text={"Back to Chat"} leading={""} trailing={" "} /></button>
                 </div>
               </div>
             </div>
@@ -643,7 +617,7 @@ export default function GynaeAssistantPage() {
                         </span>
                       </div>
 
-                      <p className="whitespace-pre-line text-sm leading-6 text-[#3D3939]">
+                      <p data-translate-dynamic className="whitespace-pre-line text-sm leading-6 text-[#3D3939]">
                         {message.content}
                       </p>
 
@@ -665,7 +639,7 @@ export default function GynaeAssistantPage() {
                     <div className="mb-4">
                       <div className="mb-2 flex items-center gap-2">
                         <span className="rounded-full bg-[#FEE4EB] px-2.5 py-1 text-[10px] font-semibold text-[#F33B7D]">
-                          Question {currentQuestionNumber} of{" "}
+                          <LocalizedText text={"Question"} leading={""} trailing={" "} />{currentQuestionNumber} <LocalizedText text={"of"} leading={""} trailing={""} />{" "}
                           {totalQuestions}
                         </span>
                       </div>
@@ -734,8 +708,7 @@ export default function GynaeAssistantPage() {
                         }
                         className="mt-4 rounded-xl bg-[#F33B7D] px-5 py-2.5 text-xs font-semibold text-white transition hover:bg-[#E72F70] disabled:cursor-not-allowed disabled:opacity-50"
                       >
-                        Continue
-                      </button>
+                        <LocalizedText text={"Continue"} leading={""} trailing={" "} /></button>
                     )}
                   </div>
                 )}
@@ -762,8 +735,7 @@ export default function GynaeAssistantPage() {
 
                     <div className="mt-4 rounded-xl bg-white p-4">
                       <p className="text-xs font-semibold text-[#0D0D0D]">
-                        Recommendation
-                      </p>
+                        <LocalizedText text={"Recommendation"} leading={""} trailing={" "} /></p>
 
                       <p className="mt-1 text-xs leading-5 text-[#8F8C8C]">
                         {assessment.result.recommendation}
@@ -773,8 +745,7 @@ export default function GynaeAssistantPage() {
                     {assessment.redFlags?.length > 0 && (
                       <div className="mt-4 rounded-xl border border-red-100 bg-red-50 p-4">
                         <p className="text-xs font-semibold text-red-700">
-                          Red flags
-                        </p>
+                          <LocalizedText text={"Red flags"} leading={""} trailing={" "} /></p>
 
                         <ul className="mt-2 space-y-1.5">
                           {assessment.redFlags.map(
@@ -803,8 +774,7 @@ export default function GynaeAssistantPage() {
                     </div>
 
                     <div className="rounded-2xl bg-[#FEF4F4] px-4 py-3 text-xs text-[#8F8C8C]">
-                      Flora is thinking...
-                    </div>
+                      <LocalizedText text={"Flora is thinking..."} leading={""} trailing={" "} /></div>
                   </div>
                 )}
               </div>
@@ -873,13 +843,10 @@ export default function GynaeAssistantPage() {
 
           <div className="rounded-2xl bg-white p-5 shadow-[0_4px_14px_rgba(0,0,0,0.04)] ring-1 ring-black/5">
             <h2 className="font-display text-sm font-semibold text-[#0D0D0D]">
-              About Flora
-            </h2>
+              <LocalizedText text={"About Flora"} leading={""} trailing={" "} /></h2>
 
             <p className="mt-2 text-xs leading-5 text-[#8F8C8C]">
-              Flora provides general information about women's
-              gynecological and reproductive health.
-            </p>
+              <LocalizedText text={"Flora provides general information about women's\n              gynecological and reproductive health."} leading={""} trailing={" "} /></p>
 
             <div className="mt-4 space-y-3">
               {[
@@ -920,8 +887,7 @@ export default function GynaeAssistantPage() {
               </div>
 
               <h2 className="font-display text-sm font-semibold text-[#0D0D0D]">
-                Current Assessment
-              </h2>
+                <LocalizedText text={"Current Assessment"} leading={""} trailing={" "} /></h2>
             </div>
 
             {/* ==================================================
@@ -933,16 +899,13 @@ export default function GynaeAssistantPage() {
               !assessment?.result && (
                 <div className="mt-5">
                   <p className="text-[11px] text-[#8F8C8C]">
-                    Status
-                  </p>
+                    <LocalizedText text={"Status"} leading={""} trailing={" "} /></p>
 
                   <p className="mt-1 text-sm font-semibold text-[#0D0D0D]">
-                    No assessment started
-                  </p>
+                    <LocalizedText text={"No assessment started"} leading={""} trailing={" "} /></p>
 
                   <p className="mt-1 text-xs text-[#8F8C8C]">
-                    Waiting for assessment
-                  </p>
+                    <LocalizedText text={"Waiting for assessment"} leading={""} trailing={" "} /></p>
 
                   <div className="mt-4 h-2 overflow-hidden rounded-full bg-[#FEE4EB]">
                     <div className="h-full w-0 rounded-full bg-[#F33B7D]" />
@@ -959,8 +922,7 @@ export default function GynaeAssistantPage() {
               !assessment?.result && (
                 <div className="mt-5">
                   <p className="text-[11px] text-[#8F8C8C]">
-                    Category
-                  </p>
+                    <LocalizedText text={"Category"} leading={""} trailing={" "} /></p>
 
                   <p className="mt-1 text-sm font-semibold leading-5 text-[#0D0D0D]">
                     {getCategoryTitle()}
@@ -968,8 +930,7 @@ export default function GynaeAssistantPage() {
 
                   <div className="mt-4 flex items-center justify-between">
                     <p className="text-[11px] text-[#8F8C8C]">
-                      Progress
-                    </p>
+                      <LocalizedText text={"Progress"} leading={""} trailing={" "} /></p>
 
                     <p className="text-[11px] font-semibold text-[#F33B7D]">
                       {Math.round(progressPercentage)}%
@@ -986,13 +947,12 @@ export default function GynaeAssistantPage() {
                   </div>
 
                   <p className="mt-2 text-xs font-medium text-[#3D3939]">
-                    Question {currentQuestionNumber} of{" "}
+                    <LocalizedText text={"Question"} leading={""} trailing={" "} />{currentQuestionNumber} <LocalizedText text={"of"} leading={""} trailing={""} />{" "}
                     {totalQuestions}
                   </p>
 
                   <p className="mt-1 text-xs text-[#8F8C8C]">
-                    Assessment in progress
-                  </p>
+                    <LocalizedText text={"Assessment in progress"} leading={""} trailing={" "} /></p>
                 </div>
               )}
 
@@ -1003,8 +963,7 @@ export default function GynaeAssistantPage() {
             {assessment?.result && (
               <div className="mt-5">
                 <p className="text-[11px] text-[#8F8C8C]">
-                  Category
-                </p>
+                  <LocalizedText text={"Category"} leading={""} trailing={" "} /></p>
 
                 <p className="mt-1 text-sm font-semibold leading-5 text-[#0D0D0D]">
                   {getCategoryTitle()}
@@ -1012,8 +971,7 @@ export default function GynaeAssistantPage() {
 
                 <div className="mt-4 flex items-center justify-between">
                   <p className="text-[11px] text-[#8F8C8C]">
-                    Progress
-                  </p>
+                    <LocalizedText text={"Progress"} leading={""} trailing={" "} /></p>
 
                   <p className="text-[11px] font-semibold text-[#F33B7D]">
                     100%
@@ -1028,8 +986,7 @@ export default function GynaeAssistantPage() {
                   <Check className="h-4 w-4 flex-shrink-0 text-green-600" />
 
                   <span className="text-xs font-semibold text-green-700">
-                    Assessment completed
-                  </span>
+                    <LocalizedText text={"Assessment completed"} leading={""} trailing={" "} /></span>
                 </div>
               </div>
             )}

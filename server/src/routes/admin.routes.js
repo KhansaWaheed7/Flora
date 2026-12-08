@@ -10,7 +10,9 @@ const {
   updateDoctorStatus,
   getPatients,
   updatePatientStatus,
-  getAuditLogs
+  getAuditLogs,
+  getConsultationOverview,
+  broadcastNotification
 } = require("../controllers/admin.controller");
 
 const {
@@ -23,6 +25,9 @@ const {
 
 
 // Dashboard
+router.get("/consultations", protect, authorize(ROLES.ADMIN), getConsultationOverview);
+router.post("/notifications/broadcast", protect, authorize(ROLES.ADMIN), broadcastNotification);
+
 router.get(
   "/dashboard",
   protect,

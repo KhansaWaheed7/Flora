@@ -1,3 +1,4 @@
+import LocalizedText from "../../components/common/LocalizedText";
 import { useEffect, useMemo, useState } from "react";
 import DoctorLayout from "../../layouts/DoctorLayout";
 import {
@@ -151,22 +152,22 @@ export default function ConsultationRequests() {
 
         {loading ? (
           <div className="flex justify-center py-12">
-            <p className="text-sm text-[#8F8C8C]">Loading requests...</p>
+            <p className="text-sm text-[#8F8C8C]"><LocalizedText text={"Loading requests..."} leading={""} trailing={""} /></p>
           </div>
         ) : pageItems.length === 0 ? (
           <div className="flex justify-center py-12">
-            <p className="text-sm text-[#8F8C8C]">No consultation requests found</p>
+            <p className="text-sm text-[#8F8C8C]"><LocalizedText text={"No consultation requests found"} leading={""} trailing={""} /></p>
           </div>
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full text-left text-sm">
               <thead>
                 <tr className="border-b border-[#F0DCE4] text-xs font-medium text-[#8F8C8C]">
-                  <th className="px-5 py-3">Patient</th>
-                  <th className="px-5 py-3">Age</th>
-                  <th className="px-5 py-3">Requested On</th>
-                  <th className="px-5 py-3">Reason</th>
-                  <th className="px-5 py-3 text-right">Actions</th>
+                  <th className="px-5 py-3"><LocalizedText text={"Patient"} leading={""} trailing={""} /></th>
+                  <th className="px-5 py-3"><LocalizedText text={"Age"} leading={""} trailing={""} /></th>
+                  <th className="px-5 py-3"><LocalizedText text={"Requested On"} leading={""} trailing={""} /></th>
+                  <th className="px-5 py-3"><LocalizedText text={"Reason"} leading={""} trailing={""} /></th>
+                  <th className="px-5 py-3 text-right"><LocalizedText text={"Actions"} leading={""} trailing={""} /></th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-[#F0DCE4]">
@@ -190,15 +191,13 @@ export default function ConsultationRequests() {
                           onClick={() => handleAction(r._id, "approve")}
                           className="rounded-lg bg-green-50 px-3 py-1.5 text-xs font-semibold text-green-700 ring-1 ring-green-200 hover:bg-green-100 disabled:opacity-50"
                         >
-                          Approve
-                        </button>
+                          <LocalizedText text={"Approve"} leading={""} trailing={" "} /></button>
                         <button
                           disabled={actioningId === r._id}
                           onClick={() => handleAction(r._id, "reject")}
                           className="rounded-lg bg-red-50 px-3 py-1.5 text-xs font-semibold text-red-600 ring-1 ring-red-200 hover:bg-red-100 disabled:opacity-50"
                         >
-                          Reject
-                        </button>
+                          <LocalizedText text={"Reject"} leading={""} trailing={" "} /></button>
                       </div>
                     </td>
                   </tr>
@@ -212,9 +211,8 @@ export default function ConsultationRequests() {
         {filtered.length > 0 && (
           <div className="flex items-center justify-between border-t border-[#F0DCE4] px-5 py-4">
             <p className="text-xs text-[#8F8C8C]">
-              Showing {(page - 1) * PAGE_SIZE + 1} to {Math.min(page * PAGE_SIZE, filtered.length)} of{" "}
-              {filtered.length} results
-            </p>
+              <LocalizedText text={"Showing"} leading={""} trailing={" "} />{(page - 1) * PAGE_SIZE + 1} <LocalizedText text={"to"} leading={""} trailing={" "} />{Math.min(page * PAGE_SIZE, filtered.length)} <LocalizedText text={"of"} leading={""} trailing={""} />{" "}
+              {filtered.length} <LocalizedText text={"results"} leading={""} trailing={" "} /></p>
             <div className="flex items-center gap-1">
               <button
                 disabled={page === 1}

@@ -1,3 +1,4 @@
+import LocalizedText from "../../components/common/LocalizedText";
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { ArrowLeft, ArrowRight, Info, Check, Minus, Plus } from "lucide-react";
@@ -451,7 +452,7 @@ export default function PCOSQuestionnaire() {
         {/* Question card */}
         <div className="rounded-2xl bg-white p-6 shadow-[0_4px_14px_rgba(0,0,0,0.04)] ring-1 ring-black/5">
           <p className="text-xs font-semibold text-[#F33B7D]">
-            Question {step + 1} of {TOTAL_QUESTIONS}
+            <LocalizedText text={"Question"} leading={""} trailing={" "} />{step + 1} <LocalizedText text={"of"} leading={""} trailing={" "} />{TOTAL_QUESTIONS}
           </p>
           <h2 className="mt-1 font-display text-lg font-semibold text-[#0D0D0D]">
             {current.label}
@@ -518,8 +519,7 @@ export default function PCOSQuestionnaire() {
                     unit={current.unit || "days/week"}
                   />
                   <p className="mt-1 text-[10px] text-[#8F8C8C]">
-                    {EXERCISE_RANGES.min}–{EXERCISE_RANGES.max} days/week
-                  </p>
+                    {EXERCISE_RANGES.min}–{EXERCISE_RANGES.max} <LocalizedText text={"days/week"} leading={""} trailing={" "} /></p>
                 </>
               ) : (
                 <StepperInput
@@ -538,8 +538,7 @@ export default function PCOSQuestionnaire() {
               <div className="grid grid-cols-2 gap-4">
                 <div>
                   <label className="mb-1.5 block text-xs font-semibold text-[#3D3939]">
-                    Height
-                  </label>
+                    <LocalizedText text={"Height"} leading={""} trailing={" "} /></label>
                   <div className="flex gap-2">
                     <div className="relative flex-1">
                       <input
@@ -582,9 +581,9 @@ export default function PCOSQuestionnaire() {
                       }}
                       className="w-[70px] rounded-xl border border-[#F0DCE4] bg-[#FEFAFB] px-2 py-3 text-sm font-semibold text-[#0D0D0D] outline-none focus:border-[#F33B7D] focus:ring-2 focus:ring-[#F33B7D]/15"
                     >
-                      <option value="cm">cm</option>
-                      <option value="ft">ft</option>
-                      <option value="in">in</option>
+                      <option value="cm"><LocalizedText text={"cm"} leading={""} trailing={""} /></option>
+                      <option value="ft"><LocalizedText text={"ft"} leading={""} trailing={""} /></option>
+                      <option value="in"><LocalizedText text={"in"} leading={""} trailing={""} /></option>
                     </select>
                   </div>
                   <p className="mt-1 text-[10px] text-[#8F8C8C]">
@@ -593,8 +592,7 @@ export default function PCOSQuestionnaire() {
                 </div>
                 <div>
                   <label className="mb-1.5 block text-xs font-semibold text-[#3D3939]">
-                    Weight
-                  </label>
+                    <LocalizedText text={"Weight"} leading={""} trailing={" "} /></label>
                   <div className="relative">
                     <input
                       type="number"
@@ -605,8 +603,7 @@ export default function PCOSQuestionnaire() {
                       className="w-full rounded-xl border border-[#F0DCE4] bg-[#FEFAFB] px-4 py-3 pr-20 text-sm font-semibold text-[#0D0D0D] outline-none focus:border-[#F33B7D] focus:ring-2 focus:ring-[#F33B7D]/15 [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none"
                     />
                     <span className="absolute right-[4.25rem] top-1/2 -translate-y-1/2 text-xs text-[#8F8C8C]">
-                      kg
-                    </span>
+                      <LocalizedText text={"kg"} leading={""} trailing={" "} /></span>
                     <div className="absolute right-1 top-1/2 flex -translate-y-1/2 items-center gap-0.5">
                       <button
                         type="button"
@@ -627,8 +624,7 @@ export default function PCOSQuestionnaire() {
                     </div>
                   </div>
                   <p className="mt-1 text-[10px] text-[#8F8C8C]">
-                    {weightRange.min}–{weightRange.max} kg
-                  </p>
+                    {weightRange.min}–{weightRange.max} <LocalizedText text={"kg"} leading={""} trailing={" "} /></p>
                 </div>
               </div>
             )}
@@ -686,11 +682,8 @@ export default function PCOSQuestionnaire() {
 
           <div className="mt-5 rounded-xl bg-[#FEF4F4] p-3">
             <p className="text-xs leading-relaxed text-[#6B5F63]">
-              <span className="font-semibold text-[#F33B7D]">Important:</span>{" "}
-              This assessment provides a PCOS risk screening and prediction based on
-              the information you provide. It does not detect or diagnose PCOS and
-              cannot replace evaluation by a qualified healthcare professional.
-            </p>
+              <span className="font-semibold text-[#F33B7D]"><LocalizedText text={"Important:"} leading={""} trailing={""} /></span>{" "}
+              <LocalizedText text={"This assessment provides a PCOS risk screening and prediction based on\r\n              the information you provide. It does not detect or diagnose PCOS and\r\n              cannot replace evaluation by a qualified healthcare professional."} leading={""} trailing={" "} /></p>
           </div>
 
           <div className="mt-6 flex gap-3">
@@ -699,8 +692,7 @@ export default function PCOSQuestionnaire() {
               disabled={step === 0}
               className="flex flex-1 items-center justify-center gap-1.5 rounded-full border border-[#F0DCE4] bg-white px-6 py-3 text-sm font-semibold text-[#3D3939] transition hover:bg-[#FEF4F4] disabled:cursor-not-allowed disabled:opacity-40"
             >
-              <ArrowLeft className="h-4 w-4" /> Previous
-            </button>
+              <ArrowLeft className="h-4 w-4" /> <LocalizedText text={"Previous"} leading={""} trailing={" "} /></button>
             <button
               onClick={handleNext}
               disabled={!isAnswered()}
@@ -715,8 +707,7 @@ export default function PCOSQuestionnaire() {
         {/* Assessment Questions overview */}
         <div className="mt-4 rounded-2xl bg-white p-5 shadow-[0_4px_14px_rgba(0,0,0,0.04)] ring-1 ring-black/5">
           <h3 className="mb-3 font-display text-sm font-semibold text-[#0D0D0D]">
-            Assessment Questions
-          </h3>
+            <LocalizedText text={"Assessment Questions"} leading={""} trailing={" "} /></h3>
           <div className="space-y-2">
             {questions.slice(0, Math.max(step + 2, 5)).map((q, i) => {
               const status =
@@ -772,7 +763,7 @@ export default function PCOSQuestionnaire() {
             })}
           </div>
           <p className="mt-3 text-xs text-[#8F8C8C]">
-            Total Questions: {TOTAL_QUESTIONS}
+            <LocalizedText text={"Total Questions:"} leading={""} trailing={" "} />{TOTAL_QUESTIONS}
           </p>
         </div>
       </div>

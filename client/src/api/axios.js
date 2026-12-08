@@ -16,6 +16,11 @@ api.interceptors.request.use(
       config.headers.Authorization = `Bearer ${token}`;
     }
 
+    // Send the active Flora language to APIs that generate or return localized content.
+    config.headers["Accept-Language"] = localStorage.getItem("flora.language") || "en";
+    // Keep the selected locale on every API request, including AI assistant requests.
+    config.headers["X-Flora-Language"] = config.headers["Accept-Language"];
+
 
     if (!(config.data instanceof FormData)) {
       config.headers["Content-Type"] = "application/json";

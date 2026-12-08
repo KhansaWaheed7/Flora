@@ -1,3 +1,4 @@
+import LocalizedText from "../../../components/common/LocalizedText";
 import React, { useState } from "react";
 import toast from "react-hot-toast";
 import { Link, useNavigate } from "react-router-dom";
@@ -516,31 +517,24 @@ export default function RegisterPage() {
         (t) => (
           <div className="flex flex-col gap-1">
             <span className="font-semibold">
-              Registration Successful!
-            </span>
+              <LocalizedText text={"Registration Successful!"} leading={""} trailing={" "} /></span>
 
             <span className="text-sm">
-              Welcome to Flora! You can now log in to your account.
-            </span>
+              <LocalizedText text={"Welcome to Flora! You can now log in to your account."} leading={""} trailing={" "} /></span>
 
             {isDoctor && (
               <>
                 <span className="text-sm font-medium text-amber-600 mt-1">
-                  Your doctor registration has been submitted
-                  for admin approval.
-                </span>
+                  <LocalizedText text={"Your doctor registration has been submitted\n                  for admin approval."} leading={""} trailing={" "} /></span>
 
                 <span className="text-xs text-gray-500 mt-0.5">
-                  You will be able to login once your account is
-                  verified by an admin.
-                </span>
+                  <LocalizedText text={"You will be able to login once your account is\n                  verified by an admin."} leading={""} trailing={" "} /></span>
               </>
             )}
 
             {response?.data?.requiresEmailVerification && (
               <span className="text-xs text-gray-600 mt-1">
-                Please check your email to verify your account.
-              </span>
+                <LocalizedText text={"Please check your email to verify your account."} leading={""} trailing={" "} /></span>
             )}
           </div>
         ),
@@ -734,12 +728,10 @@ export default function RegisterPage() {
 
       <div className="flex flex-col items-center justify-center mb-6">
         <h2 className="font-display text-lg font-semibold text-[#0D0D0D] text-center">
-          Register
-        </h2>
+          <LocalizedText text={"Register"} leading={""} trailing={" "} /></h2>
 
         <p className="mt-0.5 text-sm text-[#8F8C8C] text-center">
-          Create your account to get started.
-        </p>
+          <LocalizedText text={"Create your account to get started."} leading={""} trailing={" "} /></p>
       </div>
 
       {/* Form */}
@@ -755,8 +747,7 @@ export default function RegisterPage() {
 
         <div>
           <Label className="text-xs">
-            Full Name
-          </Label>
+            <LocalizedText text={"Full Name"} leading={""} trailing={" "} /></Label>
 
           <TextField
             icon={User}
@@ -788,8 +779,7 @@ export default function RegisterPage() {
 
         <div>
           <Label className="text-xs">
-            Email
-          </Label>
+            <LocalizedText text={"Email"} leading={""} trailing={" "} /></Label>
 
           <TextField
             icon={Mail}
@@ -819,8 +809,7 @@ export default function RegisterPage() {
             validateEmail(form.email) && (
               <p className="mt-1 text-xs text-green-500 flex items-center gap-1">
                 <CheckCircle className="w-3 h-3" />
-                Valid email format
-              </p>
+                <LocalizedText text={"Valid email format"} leading={""} trailing={" "} /></p>
             )}
         </div>
 
@@ -830,8 +819,7 @@ export default function RegisterPage() {
 
         <div>
           <Label className="text-xs">
-            Password
-          </Label>
+            <LocalizedText text={"Password"} leading={""} trailing={" "} /></Label>
 
           <PasswordField
             icon={Lock}
@@ -865,15 +853,14 @@ export default function RegisterPage() {
               0 && (
               <p className="mt-1 text-xs text-green-500 flex items-center gap-1">
                 <CheckCircle className="w-3 h-3" />
-                Strong password
-              </p>
+                <LocalizedText text={"Strong password"} leading={""} trailing={" "} /></p>
             )}
 
           {form.password &&
             validatePassword(form.password).length > 0 && (
               <p className="mt-1 text-xs text-amber-500 flex items-center gap-1">
                 <Info className="w-3 h-3" />
-                Password needs:{" "}
+                <LocalizedText text={"Password needs:"} leading={""} trailing={""} />{" "}
                 {validatePassword(form.password).join(
                   ", "
                 )}
@@ -887,8 +874,7 @@ export default function RegisterPage() {
 
         <div>
           <Label className="text-xs">
-            Confirm Password
-          </Label>
+            <LocalizedText text={"Confirm Password"} leading={""} trailing={" "} /></Label>
 
           <PasswordField
             icon={Lock}
@@ -922,8 +908,7 @@ export default function RegisterPage() {
               form.confirmPassword && (
               <p className="mt-1 text-xs text-green-500 flex items-center gap-1">
                 <CheckCircle className="w-3 h-3" />
-                Passwords match
-              </p>
+                <LocalizedText text={"Passwords match"} leading={""} trailing={" "} /></p>
             )}
         </div>
 
@@ -931,8 +916,7 @@ export default function RegisterPage() {
 
         <div>
           <Label className="text-xs">
-            I am a
-          </Label>
+            <LocalizedText text={"I am a"} leading={""} trailing={" "} /></Label>
 
           <div className="grid grid-cols-2 gap-2">
             {/* User */}
@@ -957,8 +941,7 @@ export default function RegisterPage() {
               }`}
               disabled={isLoading}
             >
-              Patient / User
-            </button>
+              <LocalizedText text={"Patient / User"} leading={""} trailing={" "} /></button>
 
             {/* Doctor */}
 
@@ -982,8 +965,7 @@ export default function RegisterPage() {
               }`}
               disabled={isLoading}
             >
-              Doctor
-            </button>
+              <LocalizedText text={"Doctor"} leading={""} trailing={" "} /></button>
           </div>
         </div>
 
@@ -994,15 +976,13 @@ export default function RegisterPage() {
         {form.role === "doctor" && (
           <div className="space-y-3 rounded-xl border border-[#F0DCE4] bg-[#FEFAFB] p-4">
             <p className="text-[11px] font-semibold text-[#8F8C8C] mb-2">
-              Doctor details (required for approval)
-            </p>
+              <LocalizedText text={"Doctor details (required for approval)"} leading={""} trailing={" "} /></p>
 
             {/* Specialization */}
 
             <div>
               <Label className="text-xs">
-                Specialization
-              </Label>
+                <LocalizedText text={"Specialization"} leading={""} trailing={" "} /></Label>
 
               <TextField
                 icon={Stethoscope}
@@ -1030,8 +1010,7 @@ export default function RegisterPage() {
 
             <div>
               <Label className="text-xs">
-                PMDC Registration Number
-              </Label>
+                <LocalizedText text={"PMDC Registration Number"} leading={""} trailing={" "} /></Label>
 
               <TextField
                 icon={IdCard}
@@ -1063,8 +1042,7 @@ export default function RegisterPage() {
 
             <div>
               <Label className="text-xs">
-                Registration Type
-              </Label>
+                <LocalizedText text={"Registration Type"} leading={""} trailing={" "} /></Label>
 
               <select
                 name="registrationType"
@@ -1078,20 +1056,16 @@ export default function RegisterPage() {
                 disabled={isLoading}
               >
                 <option value="">
-                  Select registration type
-                </option>
+                  <LocalizedText text={"Select registration type"} leading={""} trailing={" "} /></option>
 
                 <option value="permanent">
-                  Permanent
-                </option>
+                  <LocalizedText text={"Permanent"} leading={""} trailing={" "} /></option>
 
                 <option value="provisional">
-                  Provisional
-                </option>
+                  <LocalizedText text={"Provisional"} leading={""} trailing={" "} /></option>
 
                 <option value="specialist">
-                  Specialist
-                </option>
+                  <LocalizedText text={"Specialist"} leading={""} trailing={" "} /></option>
               </select>
 
               {fieldErrors.registrationType && (
@@ -1106,8 +1080,7 @@ export default function RegisterPage() {
 
             <div>
               <Label className="text-xs">
-                Medical Qualification
-              </Label>
+                <LocalizedText text={"Medical Qualification"} leading={""} trailing={" "} /></Label>
 
               <div className="space-y-2">
                 {/* Degree */}
@@ -1258,8 +1231,7 @@ export default function RegisterPage() {
 
             <div>
               <Label className="text-xs">
-                Hospital / Clinic
-              </Label>
+                <LocalizedText text={"Hospital / Clinic"} leading={""} trailing={" "} /></Label>
 
               <TextField
                 icon={Building2}
@@ -1287,8 +1259,7 @@ export default function RegisterPage() {
 
             <div>
               <Label className="text-xs">
-                Years of Experience
-              </Label>
+                <LocalizedText text={"Years of Experience"} leading={""} trailing={" "} /></Label>
 
               <TextField
                 icon={BriefcaseMedical}
@@ -1346,20 +1317,18 @@ export default function RegisterPage() {
           />
 
           <span>
-            I agree to{" "}
+            <LocalizedText text={"I agree to"} leading={""} trailing={""} />{" "}
             <Link
               to="/terms"
               className="font-semibold text-[#EB6991] hover:underline"
             >
-              Terms & Conditions
-            </Link>{" "}
-            and{" "}
+              <LocalizedText text={"Terms & Conditions"} leading={""} trailing={" "} /></Link>{" "}
+            <LocalizedText text={"and"} leading={""} trailing={""} />{" "}
             <Link
               to="/privacy"
               className="font-semibold text-[#EB6991] hover:underline"
             >
-              Privacy Policy
-            </Link>
+              <LocalizedText text={"Privacy Policy"} leading={""} trailing={" "} /></Link>
           </span>
         </label>
 
@@ -1390,13 +1359,12 @@ export default function RegisterPage() {
       ========================================= */}
 
       <p className="mt-4 text-center text-xs text-[#8F8C8C]">
-        Already have an account?{" "}
+        <LocalizedText text={"Already have an account?"} leading={""} trailing={""} />{" "}
         <Link
           to="/login"
           className="font-semibold text-[#F33B7D] hover:underline"
         >
-          Login →
-        </Link>
+          <LocalizedText text={"Login →"} leading={""} trailing={" "} /></Link>
       </p>
     </AuthSplitLayout>
   );

@@ -1,3 +1,4 @@
+import LocalizedText from "../../components/common/LocalizedText";
 import { useEffect, useState } from "react";
 import { useParams, Link } from "react-router-dom";
 import { CheckCircle2, AlertTriangle, Apple, Ruler, Scale, Sparkles } from "lucide-react";
@@ -51,7 +52,7 @@ export default function WeekDetails() {
       subtitle="Your baby's development and body changes."
       backTo="/pregnancy/weekly-guide"
     >
-      {loading && <p className="text-sm text-[#8F8C8C]">Loading...</p>}
+      {loading && <p className="text-sm text-[#8F8C8C]"><LocalizedText text={"Loading..."} leading={""} trailing={""} /></p>}
       {error && (
         <div className="rounded-xl bg-red-50 px-4 py-3 text-sm text-red-600">
           {error}
@@ -61,18 +62,16 @@ export default function WeekDetails() {
       {!loading && !error && !isCurrentWeek && (
         <div className="rounded-2xl bg-white p-8 text-center shadow-[0_4px_14px_rgba(0,0,0,0.04)] ring-1 ring-black/5">
           <p className="text-sm font-semibold text-[#0D0D0D]">
-            Week {weekNum} details aren't available yet.
-          </p>
+            <LocalizedText text={"Week"} leading={""} trailing={" "} />{weekNum} <LocalizedText text={"details aren't available yet."} leading={""} trailing={" "} /></p>
           <p className="mt-1 text-xs text-[#8F8C8C]">
-            Right now, detailed info is only available for your current week
-            (Week {currentWeek ?? "-"}). Check back once you reach Week{" "}
+            <LocalizedText text={"Right now, detailed info is only available for your current week\r\n            (Week"} leading={""} trailing={" "} />{currentWeek ?? "-"}<LocalizedText text={"). Check back once you reach Week"} leading={""} trailing={""} />{" "}
             {weekNum}.
           </p>
           <Link
             to={`/pregnancy/weekly-guide/${currentWeek}`}
             className="mt-4 inline-block rounded-full bg-[#F33B7D] px-5 py-2 text-xs font-semibold text-white"
           >
-            View Week {currentWeek}
+            <LocalizedText text={"View Week"} leading={""} trailing={" "} />{currentWeek}
           </Link>
         </div>
       )}
@@ -100,8 +99,7 @@ export default function WeekDetails() {
               {/* Baby Development */}
               <div className="rounded-2xl bg-white p-5 shadow-[0_4px_14px_rgba(0,0,0,0.04)] ring-1 ring-black/5">
                 <h2 className="mb-4 font-display text-sm font-semibold text-[#0D0D0D]">
-                  Baby Development
-                </h2>
+                  <LocalizedText text={"Baby Development"} leading={""} trailing={" "} /></h2>
                 <div className="flex items-center justify-between gap-4">
                   <div className="flex-1 space-y-4">
                     <div className="flex items-center gap-3">
@@ -109,7 +107,7 @@ export default function WeekDetails() {
                         <Ruler className="h-4 w-4 text-[#F33B7D]" strokeWidth={1.5} />
                       </div>
                       <div>
-                        <p className="text-xs text-[#8F8C8C]">Size</p>
+                        <p className="text-xs text-[#8F8C8C]"><LocalizedText text={"Size"} leading={""} trailing={""} /></p>
                         <p className="text-sm font-semibold text-[#0D0D0D]">
                           {weekInfo?.babySize || "-"}
                           {weekInfo?.babyLength ? ` (${weekInfo.babyLength})` : ""}
@@ -122,7 +120,7 @@ export default function WeekDetails() {
                         <Scale className="h-4 w-4 text-[#F33B7D]" strokeWidth={1.5} />
                       </div>
                       <div>
-                        <p className="text-xs text-[#8F8C8C]">Weight</p>
+                        <p className="text-xs text-[#8F8C8C]"><LocalizedText text={"Weight"} leading={""} trailing={""} /></p>
                         <p className="text-sm font-semibold text-[#0D0D0D]">
                           {weekInfo?.babyWeight || "-"}
                         </p>
@@ -135,7 +133,7 @@ export default function WeekDetails() {
                           <Sparkles className="h-4 w-4 text-[#F33B7D]" strokeWidth={1.5} />
                         </div>
                         <div>
-                          <p className="text-xs text-[#8F8C8C]">Development</p>
+                          <p className="text-xs text-[#8F8C8C]"><LocalizedText text={"Development"} leading={""} trailing={""} /></p>
                           <p className="text-sm font-semibold leading-snug text-[#0D0D0D]">
                             {weekInfo.babyDevelopment}
                           </p>
@@ -177,8 +175,7 @@ export default function WeekDetails() {
                 <div className="flex items-center justify-between gap-4">
                   <div className="flex-1">
                     <h2 className="mb-2 font-display text-sm font-semibold text-[#F33B7D]">
-                      Mother's Body Changes
-                    </h2>
+                      <LocalizedText text={"Mother's Body Changes"} leading={""} trailing={" "} /></h2>
                     <p className="text-sm leading-relaxed text-[#3D2A33]">
                       {weekInfo?.motherChanges}
                     </p>
@@ -199,11 +196,9 @@ export default function WeekDetails() {
           {tab === "checklist" && (
             <div className="rounded-2xl bg-white p-6 shadow-[0_4px_14px_rgba(0,0,0,0.04)] ring-1 ring-black/5">
               <h2 className="font-display text-sm font-semibold text-[#0D0D0D]">
-                This Week's Checklist
-              </h2>
+                <LocalizedText text={"This Week's Checklist"} leading={""} trailing={" "} /></h2>
               <p className="mt-1 text-xs text-[#8F8C8C]">
-                Simple steps to stay on track this week.
-              </p>
+                <LocalizedText text={"Simple steps to stay on track this week."} leading={""} trailing={" "} /></p>
 
               {weekInfo?.checklist?.length > 0 ? (
                 <ul className="mt-5 space-y-3">
@@ -224,8 +219,7 @@ export default function WeekDetails() {
                 </ul>
               ) : (
                 <p className="mt-5 text-sm text-[#A8849A]">
-                  No checklist items for this week.
-                </p>
+                  <LocalizedText text={"No checklist items for this week."} leading={""} trailing={" "} /></p>
               )}
             </div>
           )}
@@ -233,11 +227,9 @@ export default function WeekDetails() {
           {tab === "nutrition" && (
             <div className="rounded-2xl bg-white p-6 shadow-[0_4px_14px_rgba(0,0,0,0.04)] ring-1 ring-black/5">
               <h2 className="font-display text-sm font-semibold text-[#0D0D0D]">
-                Nutrition Tips
-              </h2>
+                <LocalizedText text={"Nutrition Tips"} leading={""} trailing={" "} /></h2>
               <p className="mt-1 text-xs text-[#8F8C8C]">
-                What to focus on eating this week.
-              </p>
+                <LocalizedText text={"What to focus on eating this week."} leading={""} trailing={" "} /></p>
 
               {weekInfo?.nutritionTips?.length > 0 ? (
                 <ul className="mt-5 space-y-3">
@@ -258,8 +250,7 @@ export default function WeekDetails() {
                 </ul>
               ) : (
                 <p className="mt-5 text-sm text-[#A8849A]">
-                  No nutrition tips for this week.
-                </p>
+                  <LocalizedText text={"No nutrition tips for this week."} leading={""} trailing={" "} /></p>
               )}
             </div>
           )}
@@ -267,11 +258,9 @@ export default function WeekDetails() {
           {tab === "warning" && (
             <div className="rounded-2xl bg-white p-6 shadow-[0_4px_14px_rgba(0,0,0,0.04)] ring-1 ring-black/5">
               <h2 className="font-display text-sm font-semibold text-[#0D0D0D]">
-                Warning Signs
-              </h2>
+                <LocalizedText text={"Warning Signs"} leading={""} trailing={" "} /></h2>
               <p className="mt-1 text-xs text-[#8F8C8C]">
-                Contact your doctor immediately if you notice any of these.
-              </p>
+                <LocalizedText text={"Contact your doctor immediately if you notice any of these."} leading={""} trailing={" "} /></p>
 
               {weekInfo?.warningSigns?.length > 0 ? (
                 <ul className="mt-5 space-y-3">
@@ -292,8 +281,7 @@ export default function WeekDetails() {
                 </ul>
               ) : (
                 <p className="mt-5 text-sm text-[#A8849A]">
-                  No warning signs listed for this week.
-                </p>
+                  <LocalizedText text={"No warning signs listed for this week."} leading={""} trailing={" "} /></p>
               )}
             </div>
           )}

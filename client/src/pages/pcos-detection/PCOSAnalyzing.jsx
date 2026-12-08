@@ -1,3 +1,4 @@
+import LocalizedText from "../../components/common/LocalizedText";
 import { useEffect, useState, useRef } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import { Check, Loader2 } from "lucide-react";
@@ -69,8 +70,7 @@ export default function PCOSAnalyzing() {
     >
       <div className="mx-auto max-w-md rounded-2xl bg-white p-8 text-center shadow-[0_4px_14px_rgba(0,0,0,0.04)] ring-1 ring-black/5">
         <h2 className="font-display text-base font-semibold text-[#0D0D0D]">
-          Analyzing Your Symptoms
-        </h2>
+          <LocalizedText text={"Analyzing Your Symptoms"} leading={""} trailing={" "} /></h2>
 
         <div className="relative mx-auto my-6 flex h-32 w-32 items-center justify-center">
           <div className="absolute inset-0 animate-spin rounded-full border-4 border-[#FEE4EB] border-t-[#F33B7D]" />
@@ -100,8 +100,7 @@ export default function PCOSAnalyzing() {
 
         <div className="mt-6 rounded-xl bg-[#FEF4F4] p-3">
           <p className="text-xs text-[#8F8C8C]">
-            This will only take a few seconds. Thank you for your patience.
-          </p>
+            <LocalizedText text={"This will only take a few seconds. Thank you for your patience."} leading={""} trailing={" "} /></p>
         </div>
       </div>
     </PageLayout>

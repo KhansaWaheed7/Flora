@@ -1,3 +1,4 @@
+import LocalizedText from "../../components/common/LocalizedText";
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import {
@@ -114,11 +115,9 @@ export default function AdminLogin() {
     >
       <div className="flex flex-col items-center justify-center mb-6">
         <h2 className="font-display text-xl font-semibold text-[#0D0D0D] text-center">
-          Admin Login
-        </h2>
+          <LocalizedText text={"Admin Login"} leading={""} trailing={" "} /></h2>
         <p className="mt-1 text-sm text-[#8F8C8C] text-center">
-          Welcome back! Please login to your admin account.
-        </p>
+          <LocalizedText text={"Welcome back! Please login to your admin account."} leading={""} trailing={" "} /></p>
       </div>
 
       {error && (
@@ -134,8 +133,7 @@ export default function AdminLogin() {
             htmlFor="admin-email"
             className="mb-1.5 block text-[11px] font-semibold text-[#443C48]"
           >
-            Email
-          </label>
+            <LocalizedText text={"Email"} leading={""} trailing={" "} /></label>
           <div className="relative">
             <Mail className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#D95EAE]" />
             <input
@@ -159,8 +157,7 @@ export default function AdminLogin() {
             htmlFor="admin-password"
             className="mb-1.5 block text-[11px] font-semibold text-[#443C48]"
           >
-            Password
-          </label>
+            <LocalizedText text={"Password"} leading={""} trailing={" "} /></label>
           <div className="relative">
             <Lock className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#D95EAE]" />
             <input
@@ -203,8 +200,7 @@ export default function AdminLogin() {
 
       <div className="my-5 flex items-center gap-3 text-xs text-[#B8AEB2]">
         <div className="h-px flex-1 bg-[#F0DCE4]" />
-        Secure Admin Access
-        <div className="h-px flex-1 bg-[#F0DCE4]" />
+        <LocalizedText text={"Secure Admin Access"} leading={""} trailing={" "} /><div className="h-px flex-1 bg-[#F0DCE4]" />
       </div>
 
       <div className="rounded-lg border border-[#F5DDEA] bg-[#FFF1F8] px-3 py-3">
@@ -214,24 +210,20 @@ export default function AdminLogin() {
           </div>
           <div>
             <p className="text-[10px] font-semibold text-[#F33B7D]">
-              Need help?
-            </p>
+              <LocalizedText text={"Need help?"} leading={""} trailing={" "} /></p>
             <p className="mt-0.5 text-[9px] text-[#766B74]">
-              Contact the system administrator for assistance.
-            </p>
+              <LocalizedText text={"Contact the system administrator for assistance."} leading={""} trailing={" "} /></p>
           </div>
         </div>
       </div>
 
       <p className="mt-6 text-center text-[11px] leading-relaxed text-[#B8AEB2]">
-        By continuing, you agree to our{" "}
+        <LocalizedText text={"By continuing, you agree to our"} leading={""} trailing={""} />{" "}
         <a href="/terms" className="font-semibold text-[#F33B7D] hover:underline">
-          Terms & Conditions
-        </a>{" "}
-        and{" "}
+          <LocalizedText text={"Terms & Conditions"} leading={""} trailing={" "} /></a>{" "}
+        <LocalizedText text={"and"} leading={""} trailing={""} />{" "}
         <a href="/privacy" className="font-semibold text-[#F33B7D] hover:underline">
-          Privacy Policy
-        </a>
+          <LocalizedText text={"Privacy Policy"} leading={""} trailing={" "} /></a>
         .
       </p>
     </AuthSplitLayout>

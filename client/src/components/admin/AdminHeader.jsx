@@ -2,16 +2,19 @@ import { Link, useNavigate } from "react-router-dom";
 import { Bell, Settings, LogOut, Menu, Search } from "lucide-react";
 import Avatar from "../common/Avatar";
 import { logout } from "../../utils/auth";
+import LanguageSwitcher from "../common/LanguageSwitcher";
+import { useLanguage } from "../../context/LanguageContext";
 
 export default function AdminHeader({
   title,
   subtitle,
   profileOpen,
   setProfileOpen,
-  sidebarOpen,
   setSidebarOpen,
   user,
 }) {
+  const { language } = useLanguage();
+  const isUrdu = language === "ur";
   const navigate = useNavigate();
 
   const handleLogout = () => {
@@ -38,10 +41,11 @@ export default function AdminHeader({
       </div>
 
       <div className="flex items-center gap-3">
+        <LanguageSwitcher compact />
         <div className="relative hidden sm:block">
           <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#8F8C8C]" />
           <input
-            placeholder="Search..."
+            placeholder={isUrdu ? "تلاش کریں..." : "Search..."}
             className="w-56 rounded-xl border border-[#F0DCE4] bg-white py-2 pl-9 pr-3 text-sm outline-none placeholder:text-[#B8AEB2] focus:border-[#F33B7D]"
           />
         </div>
@@ -77,7 +81,7 @@ export default function AdminHeader({
                 onClick={() => setProfileOpen(false)}
               >
                 <Settings className="h-4 w-4" />
-                Settings
+                {isUrdu ? "ترتیبات" : "Settings"}
               </Link>
 
               <div className="border-t border-[#F0DCE4] mt-1 pt-1">
@@ -86,7 +90,7 @@ export default function AdminHeader({
                   className="flex w-full items-center gap-2 rounded-xl px-3 py-2 text-sm text-[#F33B7D] hover:bg-[#FEF4F4]"
                 >
                   <LogOut className="h-4 w-4" />
-                  Logout
+                  {isUrdu ? "لاگ آؤٹ" : "Logout"}
                 </button>
               </div>
             </div>

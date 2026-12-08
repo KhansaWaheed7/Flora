@@ -1,6 +1,11 @@
 const User = require("../models/User");
 const ApiError = require("../utils/ApiError");
 const AuditLog = require("../models/AuditLog");
+const Chat = require("../models/Chat");
+const Notification = require("../models/Notification");
+const { randomUUID } = require("crypto");
+const { emitToUser } = require("../socket/services/socketEmitter");
+const SOCKET_EVENTS = require("../constants/socketEvents");
 
 
 // Pending Doctors
@@ -330,7 +335,46 @@ const suspendDoctor = async (doctorId, adminId, reason = "") => {
   return doctor;
 };
 
+
+// Consultation overview (metadata only; message content is never exposed to admins).
+const getConsultationOverview = async () => {
+  const [total, pending, active, closed, rejected, recent] = await Promise.all([
+    Chat.countDocuments(),
+    Chat.countDocuments({ status: "pending" }),
+    Chat.countDocuments({ status: "active" }),
+    Chat.countDocuments({ status: "closed" }),
+    Chat.countDocuments({ status: "rejected" }),
+    Chat.find().select("status createdAt updatedAt acceptedAt closedAt").sort({ createdAt: -1 }).limit(8)
+      .populate("patient", "fullName").populate("doctor", "fullName").lean(),
+  ]);
+  return { total, pending, active, closed, rejected, recent };
+};
+
+const broadcastNotification = async ({ title, message, priority = "normal", audience = "all" }) => {
+  const filter = { accountStatus: "active", role: { $in: audience === "patients" ? ["user"] : audience === "doctors" ? ["doctor"] : ["user", "doctor"] } };
+  const recipients = await User.find(filter).select("_id").lean();
+  if (!recipients.length) return { sent: 0 };
+  const campaignId = randomUUID();
+  const docs = recipients.map(({ _id }) => ({
+    user: _id, type: "system", title: title.trim(), message: message.trim(), priority,
+    uniqueKey: `admin-broadcast-${campaignId}-${_id}`, metadata: { campaignId, source: "admin" },
+  }));
+  const created = await Notification.insertMany(docs, { ordered: false });
+  const unreadByUser = await Promise.all(recipients.map(async ({ _id }) => ({
+    id: _id.toString(), count: await Notification.countDocuments({ user: _id, read: false }),
+  })));
+  const countMap = new Map(unreadByUser.map((x) => [x.id, x.count]));
+  created.forEach((notification) => {
+    const userId = notification.user.toString();
+    emitToUser(userId, SOCKET_EVENTS.NOTIFICATION_CREATED, { notification: notification.toObject(), unreadCount: countMap.get(userId) || 0 });
+    emitToUser(userId, SOCKET_EVENTS.NOTIFICATION_COUNT_UPDATED, { unreadCount: countMap.get(userId) || 0 });
+  });
+  return { sent: created.length, campaignId };
+};
+
 module.exports = {
+  getConsultationOverview,
+  broadcastNotification,
   getDashboardStats,
   getPendingDoctors,
   getDoctors,

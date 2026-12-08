@@ -1,3 +1,4 @@
+import LocalizedText from "../common/LocalizedText";
 import React, { useRef, useState } from "react";
 import { Upload, File, X, AlertCircle, CheckCircle } from "lucide-react";
 
@@ -67,12 +68,9 @@ export default function DoctorDocumentUpload({ onDocumentsChange, errors = {} })
     <div className="space-y-3">
       <div>
         <label className="block text-xs font-medium text-[#3D3939] mb-1">
-          Verification Documents
-        </label>
+          <LocalizedText text={"Verification Documents"} leading={""} trailing={" "} /></label>
         <p className="text-[11px] text-[#8F8C8C] mb-3">
-          PMDC Certificate, Medical Degree, and ID/CNIC are required.
-          Specialist Certificate/Document is optional.
-        </p>
+          <LocalizedText text={"PMDC Certificate, Medical Degree, and ID/CNIC are required.\n          Specialist Certificate/Document is optional."} leading={""} trailing={" "} /></p>
 
         <div className="space-y-2">
           {DOCUMENT_FIELDS.map((document) => {
@@ -96,8 +94,7 @@ export default function DoctorDocumentUpload({ onDocumentsChange, errors = {} })
                         <span className="text-red-500">*</span>
                       ) : (
                         <span className="text-[#8F8C8C] font-normal">
-                          (Optional)
-                        </span>
+                          <LocalizedText text={"(Optional)"} leading={""} trailing={" "} /></span>
                       )}
                     </p>
                     <p className="text-[11px] text-[#8F8C8C]">
@@ -119,8 +116,7 @@ export default function DoctorDocumentUpload({ onDocumentsChange, errors = {} })
                     <label className="flex-shrink-0 cursor-pointer">
                       <span className="inline-flex items-center gap-1.5 rounded-lg bg-[#F33B7D] px-3 py-2 text-xs font-semibold text-white hover:bg-[#e52f70] transition-colors">
                         <Upload className="w-3.5 h-3.5" />
-                        Upload
-                      </span>
+                        <LocalizedText text={"Upload"} leading={""} trailing={" "} /></span>
                       <input
                         ref={(el) => {
                           inputRefs.current[document.key] = el;
@@ -144,8 +140,7 @@ export default function DoctorDocumentUpload({ onDocumentsChange, errors = {} })
                         {uploaded.name}
                       </p>
                       <p className="text-[10px] text-[#8F8C8C]">
-                        {(uploaded.size / 1024 / 1024).toFixed(2)} MB
-                      </p>
+                        {(uploaded.size / 1024 / 1024).toFixed(2)} <LocalizedText text={"MB"} leading={""} trailing={" "} /></p>
                     </div>
                     <CheckCircle className="w-4 h-4 flex-shrink-0 text-green-500" />
                   </div>
@@ -163,8 +158,7 @@ export default function DoctorDocumentUpload({ onDocumentsChange, errors = {} })
         </div>
 
         <p className="mt-2 text-[10px] text-[#8F8C8C]">
-          Accepted formats: JPG, PNG, WEBP, PDF. Maximum 5 MB per document.
-        </p>
+          <LocalizedText text={"Accepted formats: JPG, PNG, WEBP, PDF. Maximum 5 MB per document."} leading={""} trailing={" "} /></p>
       </div>
     </div>
   );

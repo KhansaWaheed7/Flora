@@ -1,3 +1,4 @@
+import LocalizedText from "../../components/common/LocalizedText";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import {
@@ -105,8 +106,7 @@ function NotificationCard({ notification, onRead, onDelete }) {
           </p>
           {isUnread && (
             <span className="mt-0.5 flex-shrink-0 rounded-full bg-[#F33B7D]/10 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-[#F33B7D]">
-              New
-            </span>
+              <LocalizedText text={"New"} leading={""} trailing={" "} /></span>
           )}
         </div>
 
@@ -120,14 +120,13 @@ function NotificationCard({ notification, onRead, onDelete }) {
           {isHigh && (
             <span className="inline-flex items-center gap-1 rounded-full bg-[#FEE4EB] px-2 py-0.5 font-semibold text-[#F33B7D] ring-1 ring-[#F8C9DA]">
               <span className="h-1 w-1 rounded-full bg-[#F33B7D]" />
-              Important
-            </span>
+              <LocalizedText text={"Important"} leading={""} trailing={" "} /></span>
           )}
 
           {notification.read && notification.readAt && (
             <>
               <span className="h-1 w-1 rounded-full bg-[#E8D5DD]" />
-              <span className="font-medium">Read</span>
+              <span className="font-medium"><LocalizedText text={"Read"} leading={""} trailing={""} /></span>
             </>
           )}
         </div>
@@ -311,8 +310,7 @@ export default function NotificationsPage() {
               className="flex items-center gap-2 rounded-xl bg-white px-3 py-2 text-xs font-semibold text-[#4A4A4A] ring-1 ring-[#F0DCE4] transition-all duration-200 hover:bg-[#FEF4F4] hover:text-[#F33B7D] hover:ring-[#F8C9DA] disabled:opacity-60"
             >
               <RefreshCw className={`h-4 w-4 ${loading ? "animate-spin" : ""}`} />
-              Refresh
-            </button>
+              <LocalizedText text={"Refresh"} leading={""} trailing={" "} /></button>
             {unreadCount > 0 && (
               <button
                 onClick={handleMarkAllRead}
@@ -320,8 +318,7 @@ export default function NotificationsPage() {
                 className="flex items-center gap-2 rounded-xl bg-[#F33B7D] px-3 py-2 text-xs font-semibold text-white transition-all duration-200 hover:bg-[#d92b6b] disabled:opacity-60"
               >
                 <CheckCheck className="h-4 w-4" />
-                Mark all read
-              </button>
+                <LocalizedText text={"Mark all read"} leading={""} trailing={" "} /></button>
             )}
           </div>
         </div>
@@ -359,8 +356,7 @@ export default function NotificationsPage() {
                 : "No notifications yet"}
             </p>
             <p className="relative mt-1 text-xs text-[#8F8C8C]">
-              New reminders and health updates will appear here automatically.
-            </p>
+              <LocalizedText text={"New reminders and health updates will appear here automatically."} leading={""} trailing={" "} /></p>
           </div>
         )}
 
@@ -370,7 +366,7 @@ export default function NotificationsPage() {
             {unreadCount > 0 && (
               <p className="mb-3 text-xs font-medium text-[#8F8C8C]">
                 <span className="font-bold text-[#F33B7D]">{unreadCount}</span>{" "}
-                unread notification{unreadCount === 1 ? "" : "s"}
+                <LocalizedText text={"unread notification"} leading={""} trailing={""} />{unreadCount === 1 ? "" : "s"}
               </p>
             )}
 

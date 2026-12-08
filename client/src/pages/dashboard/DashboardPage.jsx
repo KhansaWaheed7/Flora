@@ -1,4 +1,5 @@
 // DashboardPage.jsx
+import LocalizedText from "../../components/common/LocalizedText";
 import React, { useState, useEffect } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import DashboardLayout from "../../layouts/DashboardLayout";
@@ -158,7 +159,7 @@ const quickActions = [
   {
     icon: Upload,
     label: "Upload Report",
-    path: "#",
+    path: "/medical-reports/upload",
     description: "Analyze health data",
     iconColor: "#F33B7D",
     bgColor: "#FEE4EB",
@@ -166,7 +167,7 @@ const quickActions = [
   {
     icon: MessageCircle,
     label: "Talk to Doctor",
-    path: "#",
+    path: "/chat/find-doctor",
     description: "Get expert advice",
     iconColor: "#F33B7D",
     bgColor: "#FEE4EB",
@@ -174,7 +175,7 @@ const quickActions = [
   {
     icon: Bot,
     label: "Gynae Assistant",
-    path: "#",
+    path: "/gynae-assistant",
     description: "AI health guidance",
     iconColor: "#F33B7D",
     bgColor: "#FEE4EB",
@@ -182,7 +183,7 @@ const quickActions = [
   {
     icon: BookOpen,
     label: "Health Education",
-    path: "#",
+    path: "/education",
     description: "Learn more",
     iconColor: "#F33B7D",
     bgColor: "#FEE4EB",
@@ -190,7 +191,7 @@ const quickActions = [
   {
     icon: Apple,
     label: "Diet & Nutrition",
-    path: "#",
+    path: "/diet-nutrition",
     description: "Healthy eating guide",
     iconColor: "#F33B7D",
     bgColor: "#FEE4EB",
@@ -198,7 +199,7 @@ const quickActions = [
   {
     icon: Dumbbell,
     label: "Exercise",
-    path: "#",
+    path: "/exercise",
     description: "Stay active & fit",
     iconColor: "#F33B7D",
     bgColor: "#FEE4EB",
@@ -779,7 +780,7 @@ export default function DashboardPage() {
     return (
       <DashboardLayout subtitle="Here's your personalized health overview.">
         <div className="flex items-center justify-center py-12">
-          <p className="text-sm text-[#A8849A]">Loading your health data...</p>
+          <p className="text-sm text-[#A8849A]"><LocalizedText text={"Loading your health data..."} leading={""} trailing={""} /></p>
         </div>
       </DashboardLayout>
     );
@@ -800,14 +801,12 @@ export default function DashboardPage() {
         <div className="rounded-2xl bg-white p-5 shadow-[0_4px_14px_rgba(243,59,125,0.06)] ring-1 ring-[#F5E4EC]">
           <div className="mb-4 flex items-center justify-between">
             <h2 className="font-display text-base font-semibold text-[#3D2A33]">
-              Cycle Overview
-            </h2>
+              <LocalizedText text={"Cycle Overview"} leading={""} trailing={" "} /></h2>
             <Link
               to="/cycle-tracker/history?view=calendar"
               className="text-xs font-semibold text-[#F33B7D] hover:text-[#d92b6b] transition-colors"
             >
-              View Calendar
-            </Link>
+              <LocalizedText text={"View Calendar"} leading={""} trailing={" "} /></Link>
           </div>
 
           <div className="relative mx-auto h-36 w-36">
@@ -832,39 +831,33 @@ export default function DashboardPage() {
               {cycleTrackingPaused ? (
                 <>
                   <p className="font-display text-sm font-semibold text-[#A8849A]">
-                    Paused
-                  </p>
+                    <LocalizedText text={"Paused"} leading={""} trailing={" "} /></p>
                   <p className="mt-0.5 text-[10px] text-[#C9A8B8]">
-                    Pregnancy tracking
-                  </p>
+                    <LocalizedText text={"Pregnancy tracking"} leading={""} trailing={" "} /></p>
                 </>
               ) : cycleNeedsNewEntry ? (
                 <>
                   <p className="font-display text-sm font-semibold text-[#A8849A]">
-                    No tracking
-                  </p>
+                    <LocalizedText text={"No tracking"} leading={""} trailing={" "} /></p>
                   <p className="mt-0.5 text-[10px] text-[#C9A8B8]">
-                    Log your new period
-                  </p>
+                    <LocalizedText text={"Log your new period"} leading={""} trailing={" "} /></p>
                 </>
               ) : hasCycleData ? (
                 <>
-                  <p className="text-xs text-[#A8849A]">Day</p>
+                  <p className="text-xs text-[#A8849A]"><LocalizedText text={"Day"} leading={""} trailing={""} /></p>
                   <p className="font-display text-2xl font-semibold text-[#3D2A33]">
                     {dashboardData?.prediction?.currentPhase?.cycleDay ||
                       predictionData?.currentPhase?.cycleDay ||
                       "-"}
                   </p>
-                  <p className="text-xs text-[#A8849A]">of {cycleLength}</p>
+                  <p className="text-xs text-[#A8849A]"><LocalizedText text={"of"} leading={""} trailing={" "} />{cycleLength}</p>
                 </>
               ) : (
                 <>
                   <p className="font-display text-sm font-semibold text-[#A8849A]">
-                    No data
-                  </p>
+                    <LocalizedText text={"No data"} leading={""} trailing={" "} /></p>
                   <p className="mt-0.5 text-[10px] text-[#C9A8B8]">
-                    Log your period
-                  </p>
+                    <LocalizedText text={"Log your period"} leading={""} trailing={" "} /></p>
                 </>
               )}
             </div>
@@ -891,29 +884,23 @@ export default function DashboardPage() {
           {cycleTrackingPaused && (
             <div className="mt-4 rounded-xl bg-[#FEE4EB] p-3 text-center">
               <p className="text-sm font-bold text-[#F33B7D]">
-                Cycle Tracking Paused
-              </p>
+                <LocalizedText text={"Cycle Tracking Paused"} leading={""} trailing={" "} /></p>
               <p className="mt-1 text-xs text-[#3D2A33]">
-                Cycle tracking is paused while pregnancy is being tracked.
-              </p>
+                <LocalizedText text={"Cycle tracking is paused while pregnancy is being tracked."} leading={""} trailing={" "} /></p>
             </div>
           )}
 
           {!cycleTrackingPaused && cycleNeedsNewEntry && (
             <div className="mt-4 rounded-2xl border border-[#F0DCE4] bg-[#FFF7FA] p-4">
               <h3 className="text-sm font-semibold text-[#3D2A33]">
-                Start a new cycle
-              </h3>
+                <LocalizedText text={"Start a new cycle"} leading={""} trailing={" "} /></h3>
               <p className="mt-1 text-xs text-[#A8849A]">
-                Your pregnancy tracking has ended. Please enter your latest
-                period details to start menstrual cycle tracking again.
-              </p>
+                <LocalizedText text={"Your pregnancy tracking has ended. Please enter your latest\n                period details to start menstrual cycle tracking again."} leading={""} trailing={" "} /></p>
               <Link
                 to="/cycle-tracker/log"
                 className="mt-3 inline-flex rounded-full bg-[#F33B7D] px-4 py-2 text-xs font-semibold text-white hover:bg-[#d92b6b] transition-colors"
               >
-                Log New Period
-              </Link>
+                <LocalizedText text={"Log New Period"} leading={""} trailing={" "} /></Link>
             </div>
           )}
 
@@ -926,8 +913,7 @@ export default function DashboardPage() {
           {!cycleTrackingPaused && !cycleNeedsNewEntry && !hasCycleData && (
             <div className="mt-4 rounded-xl bg-[#FEE4EB] p-3 text-center">
               <p className="text-xs text-[#3D2A33]">
-                Log your first period to start tracking your cycle.
-              </p>
+                <LocalizedText text={"Log your first period to start tracking your cycle."} leading={""} trailing={" "} /></p>
             </div>
           )}
         </div>
@@ -936,11 +922,9 @@ export default function DashboardPage() {
         <div className="rounded-2xl bg-white p-5 shadow-[0_8px_24px_-6px_rgba(243,59,125,0.10),0_2px_6px_rgba(0,0,0,0.04)] ring-1 ring-[#F5E4EC]">
           <div className="mb-4 flex items-center justify-between">
             <h2 className="font-display text-base font-semibold text-[#3D2A33]">
-              Health Insights
-            </h2>
+              <LocalizedText text={"Health Insights"} leading={""} trailing={" "} /></h2>
             <span className="text-xs font-medium text-[#A8849A]">
-              Live from your account
-            </span>
+              <LocalizedText text={"Live from your account"} leading={""} trailing={" "} /></span>
           </div>
 
           <div className="divide-y divide-[#F5E4EC]">
@@ -986,13 +970,11 @@ export default function DashboardPage() {
               })
             ) : (
               <div className="py-5 text-center text-xs text-[#C9A8B8]">
-                No health insights available yet.
-              </div>
+                <LocalizedText text={"No health insights available yet."} leading={""} trailing={" "} /></div>
             )}
           </div>
           <p className="mt-4 text-center text-[10px] text-[#C9A8B8]">
-            Values are based on your saved cycle, screening, report and consultation data.
-          </p>
+            <LocalizedText text={"Values are based on your saved cycle, screening, report and consultation data."} leading={""} trailing={" "} /></p>
         </div>
 
         {/* Latest Notifications + Tip */}
@@ -1000,14 +982,12 @@ export default function DashboardPage() {
           <div className="rounded-2xl bg-white p-5 shadow-[0_8px_24px_-6px_rgba(243,59,125,0.10),0_2px_6px_rgba(0,0,0,0.04)] ring-1 ring-[#F5E4EC]">
             <div className="mb-4 flex items-center justify-between">
               <h2 className="font-display text-base font-semibold text-[#3D2A33]">
-                Latest Notifications
-              </h2>
+                <LocalizedText text={"Latest Notifications"} leading={""} trailing={" "} /></h2>
               <Link
                 to="/notifications"
                 className="text-xs font-semibold text-[#F33B7D] hover:text-[#d92b6b]"
               >
-                View All
-              </Link>
+                <LocalizedText text={"View All"} leading={""} trailing={" "} /></Link>
             </div>
 
             <div className="divide-y divide-[#F5E4EC]">
@@ -1068,16 +1048,15 @@ export default function DashboardPage() {
                 })
               ) : (
                 <div className="py-5 text-center text-xs text-[#C9A8B8]">
-                  No notifications yet.
-                </div>
+                  <LocalizedText text={"No notifications yet."} leading={""} trailing={" "} /></div>
               )}
             </div>
           </div>
 
           <div className="relative flex-1 overflow-hidden rounded-2xl bg-[#F33B7D] p-4 text-white shadow-[0_10px_24px_-4px_rgba(243,59,125,0.4)]">
-            <p className="text-sm font-semibold">Tip of the Day</p>
+            <p className="text-sm font-semibold"><LocalizedText text={"Tip of the Day"} leading={""} trailing={""} /></p>
             <p className="mt-1 max-w-[88%] text-xs text-white/90">{getTipOfTheDay()}</p>
-            <p className="mt-2 text-[10px] font-medium text-white/70">{getTipDateLabel()} · General health tip</p>
+            <p className="mt-2 text-[10px] font-medium text-white/70">{getTipDateLabel()} <LocalizedText text={"· General health tip"} leading={""} trailing={""} /></p>
           </div>
         </div>
       </div>
@@ -1088,11 +1067,9 @@ export default function DashboardPage() {
         <div className="rounded-2xl bg-white p-6 shadow-[0_4px_14px_rgba(243,59,125,0.06)] ring-1 ring-[#F5E4EC] lg:col-span-2">
           <div className="mb-5">
             <h2 className="font-display text-lg font-semibold text-[#3D2A33]">
-              Quick Actions
-            </h2>
+              <LocalizedText text={"Quick Actions"} leading={""} trailing={" "} /></h2>
             <p className="text-sm text-[#A8849A]">
-              Manage your health with one tap
-            </p>
+              <LocalizedText text={"Manage your health with one tap"} leading={""} trailing={" "} /></p>
           </div>
 
           <div className="grid grid-cols-2 gap-4 sm:grid-cols-4">
@@ -1104,7 +1081,7 @@ export default function DashboardPage() {
                 <Link
                   key={label}
                   to={path}
-                  className="group relative overflow-hidden rounded-2xl p-4 transition-all duration-300 hover:scale-[1.02] hover:shadow-lg"
+                  className="group relative min-w-0 overflow-hidden rounded-2xl p-3 transition-all duration-300 hover:scale-[1.02] hover:shadow-lg sm:p-4"
                   style={{ backgroundColor: bgColor }}
                   onMouseEnter={() => setHoveredAction(index)}
                   onMouseLeave={() => setHoveredAction(null)}
@@ -1128,7 +1105,7 @@ export default function DashboardPage() {
                     </div>
 
                     <div className="w-full">
-                      <p className="text-sm font-semibold text-[#3D2A33] group-hover:text-[#F33B7D] transition-colors">
+                      <p className="break-words text-sm font-semibold text-[#3D2A33] group-hover:text-[#F33B7D] transition-colors">
                         {label}
                       </p>
                       <p className="text-xs text-[#A8849A]">{description}</p>
@@ -1152,13 +1129,11 @@ export default function DashboardPage() {
           <div className="mb-5 flex items-center justify-between">
             <div>
               <h2 className="font-display text-lg font-semibold text-[#3D2A33]">
-                Recent Activity
-              </h2>
+                <LocalizedText text={"Recent Activity"} leading={""} trailing={" "} /></h2>
               <p className="text-sm text-[#A8849A]">
-                Your latest health updates
-              </p>
+                <LocalizedText text={"Your latest health updates"} leading={""} trailing={" "} /></p>
             </div>
-            <span className="text-xs font-medium text-[#A8849A]">Latest 4</span>
+            <span className="text-xs font-medium text-[#A8849A]"><LocalizedText text={"Latest 4"} leading={""} trailing={""} /></span>
           </div>
 
           <div className="divide-y divide-[#F5E4EC]">
@@ -1195,8 +1170,7 @@ export default function DashboardPage() {
               })
             ) : (
               <div className="py-8 text-center text-xs text-[#C9A8B8]">
-                No recent activity yet. Start using the health tracker to build your activity history.
-              </div>
+                <LocalizedText text={"No recent activity yet. Start using the health tracker to build your activity history."} leading={""} trailing={" "} /></div>
             )}
           </div>
         </div>
@@ -1207,7 +1181,7 @@ export default function DashboardPage() {
         <div className="rounded-2xl bg-white p-5 shadow-[0_4px_14px_rgba(243,59,125,0.06)] ring-1 ring-[#F5E4EC] lg:col-span-2">
           <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
             <h2 className="font-display text-base font-semibold text-[#3D2A33]">
-              Cycle History{" "}
+              <LocalizedText text={"Cycle History"} leading={""} trailing={""} />{" "}
               <span className="font-normal text-[#A8849A]">
                 {cycleHistoryData.length > 0
                   ? `(Last ${Math.min(cycleHistoryData.length, 6)} Cycles)`
@@ -1216,25 +1190,17 @@ export default function DashboardPage() {
             </h2>
             <div className="flex items-center gap-3 text-[10px] text-[#A8849A]">
               <span className="flex items-center gap-1">
-                <span className="h-2 w-2 rounded-full bg-[#F33B7D]" /> Period
-                Days
-              </span>
+                <span className="h-2 w-2 rounded-full bg-[#F33B7D]" /> <LocalizedText text={"Period\n                Days"} leading={""} trailing={" "} /></span>
               <span className="flex items-center gap-1">
-                <span className="h-2 w-2 rounded-full bg-[#A855F7]" /> Cycle
-                Length
-              </span>
+                <span className="h-2 w-2 rounded-full bg-[#A855F7]" /> <LocalizedText text={"Cycle\n                Length"} leading={""} trailing={" "} /></span>
               <span className="flex items-center gap-1">
-                <span className="h-2 w-2 rounded-full bg-[#22C55E]" /> Ovulation
-                Day
-              </span>
+                <span className="h-2 w-2 rounded-full bg-[#22C55E]" /> <LocalizedText text={"Ovulation\n                Day"} leading={""} trailing={" "} /></span>
             </div>
           </div>
 
           {cycleHistoryData.length === 0 ? (
             <div className="flex h-48 items-center justify-center text-sm text-[#A8849A]">
-              No cycle data available yet. Start logging your cycles to see your
-              history.
-            </div>
+              <LocalizedText text={"No cycle data available yet. Start logging your cycles to see your\n              history."} leading={""} trailing={" "} /></div>
           ) : (
             <div className="h-48">
               <ResponsiveContainer width="100%" height="100%">
@@ -1280,19 +1246,15 @@ export default function DashboardPage() {
             to="/cycle-tracker/history"
             className="mt-3 block w-full text-center text-xs font-semibold text-[#F33B7D] hover:text-[#d92b6b] transition-colors"
           >
-            View Full History →
-          </Link>
+            <LocalizedText text={"View Full History →"} leading={""} trailing={" "} /></Link>
         </div>
 
         <div className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-[#A855F7] to-[#F33B7D] p-5 text-white shadow-[0_20px_40px_-10px_rgba(168,85,247,0.4)]">
-          <p className="font-display text-base font-semibold">Flora Premium</p>
+          <p className="font-display text-base font-semibold"><LocalizedText text={"Flora Premium"} leading={""} trailing={""} /></p>
           <p className="mt-2 text-xs text-white/85 leading-relaxed">
-            Unlock advanced insights, expert consultations and personalized
-            health plans.
-          </p>
+            <LocalizedText text={"Unlock advanced insights, expert consultations and personalized\n            health plans."} leading={""} trailing={" "} /></p>
           <button className="mt-4 rounded-full bg-white px-6 py-2 text-xs font-semibold text-[#F33B7D] hover:bg-white/90 transition-colors">
-            Explore Premium →
-          </button>
+            <LocalizedText text={"Explore Premium →"} leading={""} trailing={" "} /></button>
         </div>
       </div>
     </DashboardLayout>

@@ -9,9 +9,18 @@ const routes = require("./routes");
 
 const notFound = require("./middlewares/notFound");
 const errorHandler = require("./middlewares/errorMiddleware");
+const localizationMiddleware = require("./middlewares/localization.middleware");
 const app = express();
 
-app.use(helmet());
+app.use(
+  helmet({
+    contentSecurityPolicy: {
+      directives: {
+        frameSrc: ["'self'", "https://www.youtube-nocookie.com"],
+      },
+    },
+  })
+);
 
 app.use(compression());
 
@@ -27,6 +36,7 @@ app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
 app.use(cookieParser());
+app.use(localizationMiddleware);
 
 app.use(morgan("dev"));
 

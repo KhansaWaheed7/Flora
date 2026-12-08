@@ -1,3 +1,4 @@
+import LocalizedText from "../../../components/common/LocalizedText";
 import { useState } from "react";
 import useAuth from "../../../hooks/useAuth";
 import toast from "react-hot-toast";
@@ -261,22 +262,18 @@ export default function LoginPage() {
             <Clock className="w-10 h-10 text-amber-600" />
           </div>
           <h3 className="text-lg font-semibold text-[#0D0D0D] mb-2">
-            Registration Submitted for Approval
-          </h3>
+            <LocalizedText text={"Registration Submitted for Approval"} leading={""} trailing={" "} /></h3>
           <p className="text-sm text-[#8F8C8C] max-w-md">
-            Your registration as a doctor has been submitted and is waiting for admin's approval.
-            It may take a few hours. Once approved, you will be able to log in to your account.
-          </p>
+            <LocalizedText text={"Your registration as a doctor has been submitted and is waiting for admin's approval.\r\n            It may take a few hours. Once approved, you will be able to log in to your account."} leading={""} trailing={" "} /></p>
           {pendingEmail && (
             <p className="text-xs text-[#B8AEB2] mt-2">
-              We'll notify you at <span className="font-semibold text-[#F33B7D]">{pendingEmail}</span> 
-              {' '}when your account is approved.
-            </p>
+              <LocalizedText text={"We'll notify you at"} leading={""} trailing={" "} /><span className="font-semibold text-[#F33B7D]">{pendingEmail}</span> 
+              {' '}<LocalizedText text={"when your account is approved."} leading={""} trailing={" "} /></p>
           )}
           <div className="mt-4 p-4 bg-amber-50 rounded-lg border border-amber-200 max-w-md">
             <p className="text-xs text-amber-700 flex items-start gap-2">
               <AlertCircle className="w-4 h-4 flex-shrink-0 mt-0.5" />
-              <span>You will receive an email notification once your account is verified by an admin.</span>
+              <span><LocalizedText text={"You will receive an email notification once your account is verified by an admin."} leading={""} trailing={""} /></span>
             </p>
           </div>
           <button
@@ -287,8 +284,7 @@ export default function LoginPage() {
             }}
             className="mt-6 text-sm font-semibold text-[#F33B7D] hover:underline transition-colors"
           >
-            ← Back to Login
-          </button>
+            <LocalizedText text={"← Back to Login"} leading={""} trailing={" "} /></button>
         </div>
       </AuthSplitLayout>
     );
@@ -309,15 +305,12 @@ export default function LoginPage() {
             <Mail className="w-10 h-10 text-[#EB6991]" />
           </div>
           <h3 className="text-lg font-semibold text-[#0D0D0D] mb-2">
-            Email Verification Required
-          </h3>
+            <LocalizedText text={"Email Verification Required"} leading={""} trailing={" "} /></h3>
           <p className="text-sm text-[#8F8C8C] max-w-md">
-            Please verify your email address before logging in. 
-            We've sent a verification link to your email.
-          </p>
+            <LocalizedText text={"Please verify your email address before logging in. \r\n            We've sent a verification link to your email."} leading={""} trailing={" "} /></p>
           {verificationEmail && (
             <p className="text-xs text-[#B8AEB2] mt-2">
-              Verification email sent to <span className="font-semibold text-[#F33B7D]">{verificationEmail}</span>
+              <LocalizedText text={"Verification email sent to"} leading={""} trailing={" "} /><span className="font-semibold text-[#F33B7D]">{verificationEmail}</span>
             </p>
           )}
           
@@ -325,14 +318,14 @@ export default function LoginPage() {
             <div className="p-4 bg-[#FEE4EB] rounded-lg border border-[#F0DCE4]">
               <p className="text-xs text-[#831843] flex items-start gap-2">
                 <CheckCircle className="w-4 h-4 flex-shrink-0 mt-0.5" />
-                <span>Check your inbox and click the verification link to activate your account.</span>
+                <span><LocalizedText text={"Check your inbox and click the verification link to activate your account."} leading={""} trailing={""} /></span>
               </p>
             </div>
             
             <div className="p-4 bg-amber-50 rounded-lg border border-amber-200">
               <p className="text-xs text-amber-700 flex items-start gap-2">
                 <AlertCircle className="w-4 h-4 flex-shrink-0 mt-0.5" />
-                <span>Didn't receive the email? Check your spam folder or request a new one.</span>
+                <span><LocalizedText text={"Didn't receive the email? Check your spam folder or request a new one."} leading={""} trailing={""} /></span>
               </p>
             </div>
 
@@ -354,8 +347,7 @@ export default function LoginPage() {
               }}
               className="text-sm font-semibold text-[#F33B7D] hover:underline transition-colors"
             >
-              ← Back to Login
-            </button>
+              <LocalizedText text={"← Back to Login"} leading={""} trailing={" "} /></button>
           </div>
         </div>
       </AuthSplitLayout>
@@ -387,11 +379,9 @@ export default function LoginPage() {
       >
         <div className="flex flex-col items-center justify-center mb-6">
           <h2 className="font-display text-xl font-semibold text-[#0D0D0D] text-center">
-            Login
-          </h2>
+            <LocalizedText text={"Login"} leading={""} trailing={" "} /></h2>
           <p className="mt-1 text-sm text-[#8F8C8C] text-center">
-            Welcome back! Please login to your account.
-          </p>
+            <LocalizedText text={"Welcome back! Please login to your account."} leading={""} trailing={" "} /></p>
         </div>
         
         {error && (
@@ -403,7 +393,7 @@ export default function LoginPage() {
 
         <form className="mt-6 space-y-4" onSubmit={handleSubmit}>
           <div>
-            <Label>Email</Label>
+            <Label><LocalizedText text={"Email"} leading={""} trailing={""} /></Label>
             <TextField
               icon={Mail}
               type="email"
@@ -420,7 +410,7 @@ export default function LoginPage() {
           </div>
 
           <div>
-            <Label>Password</Label>
+            <Label><LocalizedText text={"Password"} leading={""} trailing={""} /></Label>
             <PasswordField
               icon={Lock}
               show={showPassword}
@@ -452,8 +442,7 @@ export default function LoginPage() {
             </label> */}
             <div></div> {/* Spacer to maintain layout */}
             <Link to="/forgot-password" className="font-semibold text-[#F33B7D] hover:underline">
-              Forgot Password?
-            </Link>
+              <LocalizedText text={"Forgot Password?"} leading={""} trailing={" "} /></Link>
           </div>
 
           <Button type="submit" disabled={loading}>
@@ -463,8 +452,7 @@ export default function LoginPage() {
 
         <div className="my-5 flex items-center gap-3 text-xs text-[#B8AEB2]">
           <div className="h-px flex-1 bg-[#F0DCE4]" />
-          or continue with
-          <div className="h-px flex-1 bg-[#F0DCE4]" />
+          <LocalizedText text={"or continue with"} leading={""} trailing={" "} /><div className="h-px flex-1 bg-[#F0DCE4]" />
         </div>
 
         <div className="mt-2 flex justify-center">
@@ -573,23 +561,20 @@ export default function LoginPage() {
         </div>
 
         <p className="mt-6 text-center text-[11px] leading-relaxed text-[#B8AEB2]">
-          By continuing, you agree to our{" "}
+          <LocalizedText text={"By continuing, you agree to our"} leading={""} trailing={""} />{" "}
           <Link to="/terms" className="font-semibold text-[#F33B7D] hover:underline">
-            Terms & Conditions
-          </Link>{" "}
-          and{" "}
+            <LocalizedText text={"Terms & Conditions"} leading={""} trailing={" "} /></Link>{" "}
+          <LocalizedText text={"and"} leading={""} trailing={""} />{" "}
           <Link to="/privacy" className="font-semibold text-[#F33B7D] hover:underline">
-            Privacy Policy
-          </Link>
+            <LocalizedText text={"Privacy Policy"} leading={""} trailing={" "} /></Link>
           .
         </p>
       </AuthSplitLayout>
 
       <p className="relative mt-4 text-center text-sm text-[#8F8C8C]">
-        New here?{" "}
+        <LocalizedText text={"New here?"} leading={""} trailing={""} />{" "}
         <Link to="/register" className="font-semibold text-[#F33B7D] hover:underline">
-          Create an account →
-        </Link>
+          <LocalizedText text={"Create an account →"} leading={""} trailing={" "} /></Link>
       </p>
     </>
   );

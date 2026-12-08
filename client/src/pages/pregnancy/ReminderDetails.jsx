@@ -1,3 +1,4 @@
+import LocalizedText from "../../components/common/LocalizedText";
 import { useEffect, useState } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import { CalendarClock } from "lucide-react";
@@ -59,7 +60,7 @@ export default function ReminderDetails() {
       subtitle="View and manage your reminder."
       backTo="/pregnancy/reminders"
     >
-      {loading && <p className="text-sm text-[#8F8C8C]">Loading...</p>}
+      {loading && <p className="text-sm text-[#8F8C8C]"><LocalizedText text={"Loading..."} leading={""} trailing={""} /></p>}
       {error && (
         <div className="mb-4 rounded-xl bg-red-50 px-4 py-3 text-sm text-red-600">
           {error}
@@ -67,8 +68,7 @@ export default function ReminderDetails() {
       )}
       {!loading && !reminder && !error && (
         <div className="rounded-2xl bg-white p-8 text-center text-sm text-[#8F8C8C] shadow-[0_4px_14px_rgba(0,0,0,0.04)] ring-1 ring-black/5">
-          Reminder not found.
-        </div>
+          <LocalizedText text={"Reminder not found."} leading={""} trailing={" "} /></div>
       )}
 
       {!loading && reminder && (
@@ -76,7 +76,7 @@ export default function ReminderDetails() {
           <div className="mb-4 flex items-center justify-between">
             <h2 className="flex items-center gap-2 font-display text-base font-semibold text-[#0D0D0D]">
               <CalendarClock className="h-4.5 w-4.5 text-[#F33B7D]" />
-              Week {reminder.week} - {reminder.title}
+              <LocalizedText text={"Week"} leading={""} trailing={" "} />{reminder.week} - {reminder.title}
             </h2>
             <span
               className={`flex-shrink-0 rounded-full px-2.5 py-1 text-[10px] font-semibold ${
@@ -91,19 +91,19 @@ export default function ReminderDetails() {
 
           <div className="grid grid-cols-2 gap-3">
             <div className="rounded-xl bg-[#FEF4F4] p-3">
-              <p className="text-xs text-[#8F8C8C]">Week</p>
+              <p className="text-xs text-[#8F8C8C]"><LocalizedText text={"Week"} leading={""} trailing={""} /></p>
               <p className="mt-1 text-sm font-semibold text-[#0D0D0D]">
                 {reminder.week}
               </p>
             </div>
             <div className="rounded-xl bg-[#FEF4F4] p-3">
-              <p className="text-xs text-[#8F8C8C]">Status</p>
+              <p className="text-xs text-[#8F8C8C]"><LocalizedText text={"Status"} leading={""} trailing={""} /></p>
               <p className="mt-1 text-sm font-semibold text-[#0D0D0D]">
                 {reminder.completed ? "Completed" : "Upcoming"}
               </p>
             </div>
             <div className="col-span-2 rounded-xl bg-[#FEF4F4] p-3">
-              <p className="text-xs text-[#8F8C8C]">Approximate Date</p>
+              <p className="text-xs text-[#8F8C8C]"><LocalizedText text={"Approximate Date"} leading={""} trailing={""} /></p>
               <p className="mt-1 text-sm font-semibold text-[#0D0D0D]">
                 {formatDate(dateForWeek(pregnancy?.lastPeriodDate, reminder.week))}
               </p>

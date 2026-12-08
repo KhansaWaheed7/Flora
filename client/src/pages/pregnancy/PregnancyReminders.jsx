@@ -1,3 +1,4 @@
+import LocalizedText from "../../components/common/LocalizedText";
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { CalendarClock } from "lucide-react";
@@ -69,7 +70,7 @@ export default function PregnancyReminders() {
         ))}
       </div>
 
-      {loading && <p className="text-sm text-[#8F8C8C]">Loading...</p>}
+      {loading && <p className="text-sm text-[#8F8C8C]"><LocalizedText text={"Loading..."} leading={""} trailing={""} /></p>}
       {error && (
         <div className="rounded-xl bg-red-50 px-4 py-3 text-sm text-red-600">
           {error}
@@ -77,8 +78,7 @@ export default function PregnancyReminders() {
       )}
       {!loading && !error && filtered.length === 0 && (
         <div className="rounded-2xl bg-white p-8 text-center text-sm text-[#8F8C8C] shadow-[0_4px_14px_rgba(0,0,0,0.04)] ring-1 ring-black/5">
-          No reminders here.
-        </div>
+          <LocalizedText text={"No reminders here."} leading={""} trailing={" "} /></div>
       )}
 
       {!loading && !error && filtered.length > 0 && (
@@ -100,7 +100,7 @@ export default function PregnancyReminders() {
               </span>
               <div className="min-w-0 flex-1">
                 <p className="text-sm font-semibold text-[#0D0D0D]">
-                  Week {r.week} - {r.title}
+                  <LocalizedText text={"Week"} leading={""} trailing={" "} />{r.week} - {r.title}
                 </p>
                 <p className="text-xs text-[#8F8C8C]">
                   {formatDate(dateForWeek(pregnancy?.lastPeriodDate, r.week))}

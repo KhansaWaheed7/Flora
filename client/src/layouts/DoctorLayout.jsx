@@ -158,7 +158,7 @@ export default function DoctorLayout({
   };
 
   return (
-    <div className="flex min-h-screen w-full bg-[#FEF4F4]">
+    <div className="flora-shell flex min-h-screen w-full bg-[#FEF4F4]">
       <DoctorSidebar
         sidebarOpen={sidebarOpen}
         setSidebarOpen={setSidebarOpen}

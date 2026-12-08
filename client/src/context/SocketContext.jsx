@@ -24,10 +24,14 @@ export function SocketProvider({ children }) {
       return;
     }
 
-    const token = localStorage.getItem("accessToken");
-    if (!token) return;
+    if (!localStorage.getItem("accessToken")) return;
 
-    const connection = io(SOCKET_URL, { auth: { token }, withCredentials: true, reconnection: true });
+    // Read the token on every (re)connect so a refreshed access token is used.
+    const connection = io(SOCKET_URL, {
+      auth: (cb) => cb({ token: localStorage.getItem("accessToken") }),
+      withCredentials: true,
+      reconnection: true,
+    });
     socketRef.current = connection;
     setSocket(connection);
 
@@ -60,7 +64,7 @@ export function SocketProvider({ children }) {
       setSocket(null);
       setConnected(false);
     };
-  }, [user?._id]);
+  }, [user?._id || user?.id]);
 
   return (
     <SocketContext.Provider value={{ socket, connected, unreadNotificationCount, setUnreadNotificationCount }}>

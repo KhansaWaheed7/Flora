@@ -1,6 +1,6 @@
-import React from "react";
 import Logo from "../components/common/Logo";
 import BackToLogin from "../components/common/BackToLogin";
+import LanguageSwitcher from "../components/common/LanguageSwitcher";
 
 export function AuthSplitLayout({
   showBack = false,
@@ -17,6 +17,7 @@ export function AuthSplitLayout({
       <div className="pointer-events-none absolute -top-24 -right-24 h-72 w-72 rounded-full bg-[#F33B7D]/10 blur-3xl" />
       <div className="pointer-events-none absolute -bottom-24 -left-24 h-72 w-72 rounded-full bg-[#F33B7D]/10 blur-3xl" />
 
+      <div className="absolute right-4 top-4 z-30 sm:right-8 sm:top-8"><LanguageSwitcher /></div>
       {showBack && <BackToLogin />}
 
       <div className="relative mx-auto grid max-w-5xl grid-cols-1 overflow-hidden rounded-3xl bg-white shadow-[0_30px_60px_-15px_rgba(243,59,125,0.2)] ring-1 ring-black/5 md:grid-cols-2">

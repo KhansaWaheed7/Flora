@@ -4,6 +4,7 @@ const PregnancyWeek = require("../models/PregnancyWeek");
 const generatePregnancyReminders = require("../utils/generatePregnancyReminders");
 const PregnancyReminder = require("../models/PregnancyReminder");
 const { createNotification } = require("./notification.service");
+const { localizeStaticContent } = require("../utils/localization");
 
 const {
   calculateDueDate,
@@ -116,7 +117,7 @@ const getPregnancy = async (userId) => {
 // Pregnancy Dashboard
 
 
-const getPregnancyDashboard = async (userId) => {
+const getPregnancyDashboard = async (userId, language = "en") => {
   const pregnancy = await getPregnancy(userId);
 
   if (!pregnancy) {
@@ -158,9 +159,9 @@ return {
 
   weeksRemaining,
 
-  weekInfo,
+  weekInfo: localizeStaticContent(weekInfo, language),
 
-  upcomingReminder,
+  upcomingReminder: localizeStaticContent(upcomingReminder?.toObject ? upcomingReminder.toObject() : upcomingReminder, language),
 };
 };
 

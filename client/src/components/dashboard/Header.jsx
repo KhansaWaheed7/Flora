@@ -1,6 +1,7 @@
 // Header.jsx
+import LocalizedText from "../common/LocalizedText";
 import { Link, useNavigate } from "react-router-dom";
-import { getCurrentUser, logout } from "../../utils/auth";
+import { logout } from "../../utils/auth";
 import Avatar from "../common/Avatar";
 import {
   Bell,
@@ -9,7 +10,6 @@ import {
   LogOut,
   Search,
   Menu,
-  X,
   Calendar,
   MessageCircle,
   FileText,
@@ -19,6 +19,7 @@ import {
 } from "lucide-react";
 import { useState, useEffect, useRef } from "react";
 import { useSocket } from "../../context/SocketContext";
+import { useLanguage } from "../../context/LanguageContext";
 import {
   getNotifications,
   markAllNotificationsAsRead,
@@ -112,8 +113,7 @@ function SearchResults({ results, onSelect }) {
   if (results.length === 0) {
     return (
       <div className="px-4 py-3 text-sm text-[#8F8C8C] text-center">
-        No results found
-      </div>
+        <LocalizedText text={"No results found"} leading={""} trailing={" "} /></div>
     );
   }
 
@@ -147,11 +147,12 @@ export default function Header({
   setNotifOpen,
   profileOpen,
   setProfileOpen,
-  sidebarOpen,
   setSidebarOpen,
   onSearch,
   user,
 }) {
+  const { language, t } = useLanguage();
+  const isUrdu = language === "ur";
   const navigate = useNavigate();
   const { socket, unreadNotificationCount, setUnreadNotificationCount } = useSocket();
 
@@ -420,7 +421,7 @@ export default function Header({
           <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#8F8C8C]" />
           <input
             ref={searchInputRef}
-            placeholder="Search anything..."
+            placeholder={isUrdu ? "کچھ بھی تلاش کریں..." : "Search anything..."}
             value={searchQuery}
             onChange={(e) => handleSearch(e.target.value)}
             onFocus={() =>
@@ -462,14 +463,14 @@ export default function Header({
               <div className="absolute right-0 top-12 w-80 max-h-[400px] overflow-y-auto rounded-2xl bg-white p-2 shadow-[0_20px_40px_-10px_rgba(0,0,0,0.15)] ring-1 ring-black/5">
                 <div className="flex items-center justify-between px-3 py-2 border-b border-[#F0DCE4]">
                   <p className="text-xs font-semibold text-[#8F8C8C]">
-                    Notifications
+                    {t("common.notifications")}
                   </p>
                   {unreadCount > 0 && (
                     <button
                       onClick={handleMarkAllRead}
                       className="text-xs text-[#F33B7D] hover:underline"
                     >
-                      Mark all as read
+                      {isUrdu ? "تمام کو پڑھا ہوا نشان زد کریں" : "Mark all as read"}
                     </button>
                   )}
                 </div>
@@ -485,7 +486,7 @@ export default function Header({
                     ))
                   ) : (
                     <div className="px-3 py-4 text-center text-sm text-[#8F8C8C]">
-                      No notifications
+                      {t("common.noNotifications")}
                     </div>
                   )}
                 </div>
@@ -495,7 +496,7 @@ export default function Header({
                     className="block text-center text-xs font-semibold text-[#F33B7D]"
                     onClick={() => setNotifOpen(false)}
                   >
-                    View All Notifications
+                    {isUrdu ? "تمام اطلاعات دیکھیں" : "View All Notifications"}
                   </Link>
                 </div>
               </div>
@@ -538,8 +539,7 @@ export default function Header({
                 onClick={() => setProfileOpen(false)}
               >
                 <User className="h-4 w-4" />
-                Profile
-              </Link>
+                <LocalizedText text={"Profile"} leading={""} trailing={" "} /></Link>
 
               <Link
                 to="/settings"
@@ -547,8 +547,7 @@ export default function Header({
                 onClick={() => setProfileOpen(false)}
               >
                 <Settings className="h-4 w-4" />
-                Settings
-              </Link>
+                <LocalizedText text={"Settings"} leading={""} trailing={" "} /></Link>
 
               <div className="border-t border-[#F0DCE4] mt-1 pt-1">
                 <button
@@ -556,8 +555,7 @@ export default function Header({
                   className="flex w-full items-center gap-2 rounded-xl px-3 py-2 text-sm text-[#F33B7D] hover:bg-[#FEF4F4]"
                 >
                   <LogOut className="h-4 w-4" />
-                  Logout
-                </button>
+                  <LocalizedText text={"Logout"} leading={""} trailing={" "} /></button>
               </div>
             </div>
           )}

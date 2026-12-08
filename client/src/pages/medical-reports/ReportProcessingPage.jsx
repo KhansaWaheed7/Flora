@@ -1,3 +1,4 @@
+import LocalizedText from "../../components/common/LocalizedText";
 import { useEffect, useState } from "react";
 import {
   useLocation,
@@ -208,8 +209,7 @@ export default function ReportProcessingPage() {
 
         {status === "completed" && (
           <div className="mt-5 rounded-xl bg-green-50 px-5 py-4 text-center text-sm font-medium text-green-600">
-            Analysis completed. Opening your report...
-          </div>
+            <LocalizedText text={"Analysis completed. Opening your report..."} leading={""} trailing={" "} /></div>
         )}
 
         {error && (
@@ -221,22 +221,18 @@ export default function ReportProcessingPage() {
               onClick={() => navigate("/medical-reports")}
               className="mt-3 text-sm font-semibold text-[#F33B7D]"
             >
-              Return to reports
-            </button>
+              <LocalizedText text={"Return to reports"} leading={""} trailing={" "} /></button>
           </div>
         )}
 
         {!error && status !== "completed" && (
           <p className="mt-6 text-center text-sm text-[#8F8C8C]">
-            You will be redirected automatically when the analysis
-            is complete.
-          </p>
+            <LocalizedText text={"You will be redirected automatically when the analysis\r\n            is complete."} leading={""} trailing={" "} /></p>
         )}
 
         <div className="mt-6 flex items-center justify-center gap-2 text-xs text-[#8F8C8C]">
           <ShieldCheck className="h-4 w-4 text-[#F33B7D]" />
-          Your report is encrypted and securely processed.
-        </div>
+          <LocalizedText text={"Your report is encrypted and securely processed."} leading={""} trailing={" "} /></div>
       </section>
     </PageLayout>
   );

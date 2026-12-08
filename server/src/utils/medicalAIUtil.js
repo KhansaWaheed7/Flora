@@ -15,7 +15,7 @@ class MedicalAIUtil {
   /**
    * Analyze extracted medical report text using Gemini + RAG.
    */
-  static async analyzeReport(extractedText) {
+  static async analyzeReport(extractedText, language = "en") {
     if (!extractedText || !extractedText.trim()) {
       throw new Error("No medical report text available for AI analysis");
     }
@@ -115,6 +115,9 @@ Retrieved medical reference information from Flora's medical
 knowledge base.
 
 Your job is to produce a careful, patient-friendly interpretation.
+
+OUTPUT LANGUAGE:
+${language === "ur" ? "Write every patient-facing explanation, overview, finding, recommendation, and disclaimer in clear Urdu used in Pakistan. Keep test names, numeric values, units, reference ranges, JSON keys, status values, and technical codes exactly as they appear in the source or required schema. Avoid unnecessary English mixing." : "Write all patient-facing explanations in clear English."}
 
 =========================================================
 CRITICAL RULES

@@ -1,3 +1,4 @@
+import LocalizedText from "../../components/common/LocalizedText";
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { Heart } from "lucide-react";
@@ -38,11 +39,9 @@ export default function PregnancyOnboarding() {
         </div>
 
         <h2 className="font-display text-lg font-semibold text-[#0D0D0D]">
-          Start Your Pregnancy Journey
-        </h2>
+          <LocalizedText text={"Start Your Pregnancy Journey"} leading={""} trailing={" "} /></h2>
         <p className="mt-1 text-sm text-[#8F8C8C]">
-          Track your pregnancy with personalized guidance at every stage.
-        </p>
+          <LocalizedText text={"Track your pregnancy with personalized guidance at every stage."} leading={""} trailing={" "} /></p>
 
         <form onSubmit={handleStart} className="mt-6 space-y-4 text-left">
           {error && (
@@ -53,8 +52,7 @@ export default function PregnancyOnboarding() {
 
           <div>
             <label className="mb-1.5 block text-xs font-semibold text-[#3D3939]">
-              Last Menstrual Period (LMP)
-            </label>
+              <LocalizedText text={"Last Menstrual Period (LMP)"} leading={""} trailing={" "} /></label>
             <input
               type="date"
               required
@@ -73,8 +71,7 @@ export default function PregnancyOnboarding() {
             {loading ? "Starting..." : "Start Tracking"}
           </button>
           <p className="text-center text-xs text-[#B8AEB2]">
-            Your due date will be calculated automatically.
-          </p>
+            <LocalizedText text={"Your due date will be calculated automatically."} leading={""} trailing={" "} /></p>
         </form>
       </div>
     </PageLayout>

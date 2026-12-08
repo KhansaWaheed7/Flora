@@ -1,3 +1,4 @@
+import LocalizedText from "../../components/common/LocalizedText";
 import React, { useState } from "react";
 import DashboardLayout from "../../layouts/DashboardLayout";
 import { Link } from "react-router-dom";
@@ -236,8 +237,7 @@ weight: formData.weight
           to="/profile"
           className="mb-4 inline-flex items-center gap-1.5 text-xs font-medium text-[#8F8C8C] hover:text-[#F33B7D]"
         >
-          <ArrowLeft className="h-3.5 w-3.5" /> Back
-        </Link>
+          <ArrowLeft className="h-3.5 w-3.5" /> <LocalizedText text={"Back"} leading={""} trailing={" "} /></Link>
 
         <form 
 onSubmit={handleSave} 
@@ -255,8 +255,7 @@ className="grid grid-cols-1 gap-4 lg:grid-cols-3"
           {/* Personal Information */}
           <div className="rounded-2xl bg-white p-5 shadow-[0_4px_14px_rgba(0,0,0,0.04)] ring-1 ring-black/5 lg:col-span-2">
             <h2 className="mb-4 font-display text-base font-semibold text-[#0D0D0D]">
-              Personal Information
-            </h2>
+              <LocalizedText text={"Personal Information"} leading={""} trailing={" "} /></h2>
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
               <div className="sm:col-span-2">
                 <Field
@@ -327,8 +326,7 @@ onChange={handleChange} />
             {/* Profile Picture */}
             <div className="flex flex-col items-center rounded-2xl bg-white p-5 text-center shadow-[0_4px_14px_rgba(0,0,0,0.04)] ring-1 ring-black/5">
               <h2 className="mb-4 self-start font-display text-base font-semibold text-[#0D0D0D]">
-                Profile Picture
-              </h2>
+                <LocalizedText text={"Profile Picture"} leading={""} trailing={" "} /></h2>
               <div className="relative">
               <Avatar
   name={formData.fullName || "User"}
@@ -354,8 +352,7 @@ onChange={handleChange} />
               )}
               
               <p className="mt-4 text-[10px] text-[#B8AEB2]">
-                JPG, PNG or GIF. Max size 2MB.
-              </p>
+                <LocalizedText text={"JPG, PNG or GIF. Max size 2MB."} leading={""} trailing={" "} /></p>
               <input
   type="file"
   id="avatar"
@@ -388,8 +385,8 @@ className={`mt-4 w-full cursor-pointer rounded-full px-4 py-2.5 text-center text
             {/* Medical Information */}
             <div className="rounded-2xl bg-white p-5 shadow-[0_4px_14px_rgba(0,0,0,0.04)] ring-1 ring-black/5">
               <h2 className="mb-4 font-display text-base font-semibold text-[#0D0D0D]">
-                Medical Information{" "}
-                <span className="font-normal text-[#B8AEB2]">(Optional)</span>
+                <LocalizedText text={"Medical Information"} leading={""} trailing={""} />{" "}
+                <span className="font-normal text-[#B8AEB2]"><LocalizedText text={"(Optional)"} leading={""} trailing={""} /></span>
               </h2>
               <div className="grid grid-cols-2 gap-3">
                 <Field label="Height" name="height"

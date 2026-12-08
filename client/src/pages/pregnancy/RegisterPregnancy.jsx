@@ -1,3 +1,4 @@
+import LocalizedText from "../../components/common/LocalizedText";
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import PageLayout from "../../layouts/PageLayout";
@@ -75,7 +76,7 @@ export default function RegisterPregnancy() {
   if (checkingExisting) {
     return (
       <PageLayout title="Register Pregnancy" subtitle="Enter your last menstrual period to get started." backTo="/pregnancy">
-        <p className="text-sm text-[#8F8C8C]">Loading...</p>
+        <p className="text-sm text-[#8F8C8C]"><LocalizedText text={"Loading..."} leading={""} trailing={""} /></p>
       </PageLayout>
     );
   }
@@ -98,11 +99,9 @@ export default function RegisterPregnancy() {
 
         <div>
           <label className="mb-1.5 block text-xs font-semibold text-[#3D3939]">
-            Last Menstrual Period (LMP)
-          </label>
+            <LocalizedText text={"Last Menstrual Period (LMP)"} leading={""} trailing={" "} /></label>
           <p className="mb-2 text-xs text-[#8F8C8C]">
-            Select the first day of your last period.
-          </p>
+            <LocalizedText text={"Select the first day of your last period."} leading={""} trailing={" "} /></p>
           <input
             type="date"
             required
@@ -116,24 +115,18 @@ export default function RegisterPregnancy() {
         {dueDate && (
           <div className="rounded-xl bg-[#FEE4EB] p-4">
             <p className="text-xs font-semibold text-[#F33B7D]">
-              Your Estimated Due Date
-            </p>
+              <LocalizedText text={"Your Estimated Due Date"} leading={""} trailing={" "} /></p>
             <p className="mt-1 font-display text-lg font-semibold text-[#0D0D0D]">
               {formatDate(dueDate)}
             </p>
             <p className="mt-1 text-xs text-[#3D3939]">
-              You are approximately {weeks} Weeks Pregnant
-            </p>
+              <LocalizedText text={"You are approximately"} leading={""} trailing={" "} />{weeks} <LocalizedText text={"Weeks Pregnant"} leading={""} trailing={" "} /></p>
           </div>
         )}
 
         <div className="rounded-xl bg-[#FEF4F4] p-3 text-xs leading-5 text-[#8F8C8C]">
-          <span className="font-semibold text-[#3D3939]">Note: </span>
-          Due date is calculated based on a 28-day cycle. It may vary as your
-          pregnancy progresses. Once pregnancy tracking starts, menstrual-cycle
-          logging and predictions are automatically paused. Your previous cycle
-          history is preserved and can be viewed later.
-        </div>
+          <span className="font-semibold text-[#3D3939]"><LocalizedText text={"Note:"} leading={""} trailing={" "} /></span>
+          <LocalizedText text={"Due date is calculated based on a 28-day cycle. It may vary as your\n          pregnancy progresses. Once pregnancy tracking starts, menstrual-cycle\n          logging and predictions are automatically paused. Your previous cycle\n          history is preserved and can be viewed later."} leading={""} trailing={" "} /></div>
 
         <button
           type="submit"

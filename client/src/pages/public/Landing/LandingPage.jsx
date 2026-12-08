@@ -1,7 +1,9 @@
+import LocalizedText from "../../../components/common/LocalizedText";
 import React, { useState } from "react";
 import "./LandingPage.css";
 import { Link } from "react-router-dom";
 import FloraLogo from "../../../components/common/Logo";
+import LanguageSwitcher from "../../../components/common/LanguageSwitcher";
 import {
   Heart,
   Calendar,
@@ -10,15 +12,12 @@ import {
   MessageCircle,
   Apple,
   BookOpen,
-  Star,
   ChevronDown,
   Menu,
   X,
   ShieldCheck,
   Sparkles,
-  Users,
   Stethoscope,
-  Lock,
   Globe,
   ArrowRight,
   Home,
@@ -26,18 +25,14 @@ import {
   Mail as MailIcon,
   FileText,
   HelpCircle,
-  Utensils,
   Dumbbell,
   FileSearch,
   Bot,
   Award,
   CheckCircle,
-  Zap,
 } from "lucide-react";
-import IconPng from "../../../assets/icons.png";
 import AbstractPng from "../../../assets/abstract.png";
 import backgroundPng from "../../../assets/womencherrybg.png";
-import Background2Png from "../../../assets/background2.png";
 import phoneMockupPng from "../../../assets/phone-mockup.png";
 
 const features = [
@@ -178,29 +173,6 @@ const mobileNavItems = [
   { icon: MailIcon, label: "Contact", href: "#contact" },
 ];
 
-function FlowerMark({ className = "h-6 w-6" }) {
-  return (
-    <svg viewBox="0 0 32 32" fill="none" className={className}>
-      <path
-        d="M16 16c0-4 2-7 2-7s2 3 2 7-2 7-2 7-2-3-2-7Z"
-        fill="currentColor"
-        opacity="0.9"
-      />
-      <path
-        d="M16 16c-4 0-7 2-7 2s3 2 7 2 7-2 7-2-3-2-7-2Z"
-        fill="currentColor"
-        opacity="0.7"
-      />
-      <path
-        d="M16 16c-2.8-2.8-6.5-3.3-6.5-3.3s.5 3.7 3.3 6.5c2.8 2.8 6.5 3.3 6.5 3.3s-.5-3.7-3.3-6.5Z"
-        fill="currentColor"
-        opacity="0.55"
-      />
-      <circle cx="16" cy="16" r="2.4" fill="currentColor" />
-    </svg>
-  );
-}
-
 export default function FloraLanding() {
   const [menuOpen, setMenuOpen] = useState(false);
 
@@ -231,22 +203,18 @@ export default function FloraLanding() {
         <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-4">
           <FloraLogo />
           <nav className="hidden items-center gap-9 text-sm font-medium text-[#5B4650] md:flex">
-            <a href="#features" className="transition hover:text-[#EB6991]">Features</a>
-            <a href="#about" className="transition hover:text-[#EB6991]">About Us</a>
-            <a href="#resources" className="transition hover:text-[#EB6991]">Resources</a>
-            <a href="#contact" className="transition hover:text-[#EB6991]">Contact</a>
+            <a href="#features" className="transition hover:text-[#EB6991]"><LocalizedText text={"Features"} leading={""} trailing={""} /></a>
+            <a href="#about" className="transition hover:text-[#EB6991]"><LocalizedText text={"About Us"} leading={""} trailing={""} /></a>
+            <a href="#resources" className="transition hover:text-[#EB6991]"><LocalizedText text={"Resources"} leading={""} trailing={""} /></a>
+            <a href="#contact" className="transition hover:text-[#EB6991]"><LocalizedText text={"Contact"} leading={""} trailing={""} /></a>
           </nav>
           <div className="hidden items-center gap-5 md:flex">
-            <button className="flex items-center gap-1 text-sm font-medium text-[#5B4650]">
-              <Globe className="h-4 w-4" />
-              EN <ChevronDown className="h-3.5 w-3.5" />
-            </button>
+            <LanguageSwitcher compact />
             <Link
               to="/register"
               className="rounded-full bg-[#EB6991] px-5 py-2.5 text-sm font-semibold text-white shadow-[0_8px_20px_-4px_rgba(235,105,145,0.5)] transition hover:-translate-y-0.5 hover:shadow-[0_12px_24px_-4px_rgba(235,105,145,0.6)]"
             >
-              Get Started
-            </Link>
+              <LocalizedText text={"Get Started"} leading={""} trailing={" "} /></Link>
           </div>
           <button
             className="md:hidden relative z-50 flex items-center justify-center w-10 h-10 rounded-full bg-white/70 backdrop-blur-sm border border-[#FBE4EC] shadow-sm hover:shadow-md transition-all duration-300"
@@ -313,7 +281,7 @@ export default function FloraLanding() {
             <div className="relative space-y-4">
               <button className="flex items-center justify-center gap-2 w-full px-4 py-3.5 rounded-xl bg-white/60 backdrop-blur-md border border-[#FBE4EC]/60 text-sm font-medium text-[#5B4650] hover:border-[#EB6991]/40 hover:shadow-md transition-all duration-300">
                 <Globe className="h-4 w-4" />
-                EN <ChevronDown className="h-3.5 w-3.5" />
+                <LocalizedText text={"EN"} leading={""} trailing={" "} /><ChevronDown className="h-3.5 w-3.5" />
               </button>
 
               <Link
@@ -321,18 +289,17 @@ export default function FloraLanding() {
                 onClick={() => setMenuOpen(false)}
                 className="flex items-center justify-center gap-2 w-full px-4 py-4 rounded-full bg-gradient-to-r from-[#EB6991] to-[#F33B7D] text-sm font-semibold text-white shadow-[0_8px_20px_-4px_rgba(235,105,145,0.5)] hover:shadow-[0_12px_28px_-4px_rgba(235,105,145,0.6)] transform hover:-translate-y-0.5 transition-all duration-300"
               >
-                Get Started
-                <ArrowRight className="h-4 w-4" />
+                <LocalizedText text={"Get Started"} leading={""} trailing={" "} /><ArrowRight className="h-4 w-4" />
               </Link>
             </div>
 
             {/* Quick Links at bottom */}
             <div className="relative mt-6 flex justify-center gap-6 pb-6">
-              <a href="#features" className="text-xs text-[#8F7C87] hover:text-[#EB6991] transition-colors" onClick={() => setMenuOpen(false)}>Features</a>
+              <a href="#features" className="text-xs text-[#8F7C87] hover:text-[#EB6991] transition-colors" onClick={() => setMenuOpen(false)}><LocalizedText text={"Features"} leading={""} trailing={""} /></a>
               <span className="text-[#FBE4EC]/60">|</span>
-              <a href="#about" className="text-xs text-[#8F7C87] hover:text-[#EB6991] transition-colors" onClick={() => setMenuOpen(false)}>About</a>
+              <a href="#about" className="text-xs text-[#8F7C87] hover:text-[#EB6991] transition-colors" onClick={() => setMenuOpen(false)}><LocalizedText text={"About"} leading={""} trailing={""} /></a>
               <span className="text-[#FBE4EC]/60">|</span>
-              <a href="#resources" className="text-xs text-[#8F7C87] hover:text-[#EB6991] transition-colors" onClick={() => setMenuOpen(false)}>Resources</a>
+              <a href="#resources" className="text-xs text-[#8F7C87] hover:text-[#EB6991] transition-colors" onClick={() => setMenuOpen(false)}><LocalizedText text={"Resources"} leading={""} trailing={""} /></a>
             </div>
           </div>
         </div>
@@ -356,10 +323,8 @@ export default function FloraLanding() {
                 textShadow: '0 2px 20px rgba(255,255,255,0.8), 0 2px 4px rgba(255,255,255,0.9)'
               }}
             >
-              Your Health.
-              <br />
-              Your Journey.
-              <br />
+              <LocalizedText text={"Your Health."} leading={""} trailing={" "} /><br />
+              <LocalizedText text={"Your Journey."} leading={""} trailing={" "} /><br />
               <span
                 className="relative inline-block text-[#EB6991]"
                 style={{
@@ -368,8 +333,7 @@ export default function FloraLanding() {
                   textShadow: '0 2px 20px rgba(255,255,255,0.8), 0 2px 4px rgba(255,255,255,0.9)'
                 }}
               >
-                Your Flora.
-              </span>
+                <LocalizedText text={"Your Flora."} leading={""} trailing={" "} /></span>
             </h1>
             <p
               className="mt-6 max-w-md text-base leading-relaxed text-[#6E364B]"
@@ -377,16 +341,13 @@ export default function FloraLanding() {
                 textShadow: '0 2px 20px rgba(255,255,255,0.8), 0 2px 4px rgba(255,255,255,0.9)'
               }}
             >
-              AI-powered gynecological health platform for cycle tracking,
-              PCOS screening, pregnancy care, and doctor consultation.
-            </p>
+              <LocalizedText text={"AI-powered gynecological health platform for cycle tracking,\n              PCOS screening, pregnancy care, and doctor consultation."} leading={""} trailing={" "} /></p>
             <div className="mt-8">
               <Link
                 to="/register"
                 className="inline-flex items-center gap-2 rounded-full bg-[#EB6991] px-6 py-3.5 text-sm font-semibold text-white shadow-[0_14px_28px_-6px_rgba(235,105,145,0.55)] transition hover:-translate-y-0.5 hover:shadow-[0_18px_32px_-6px_rgba(235,105,145,0.65)]"
               >
-                Start Your Journey
-                <ArrowRight className="h-4 w-4" />
+                <LocalizedText text={"Start Your Journey"} leading={""} trailing={" "} /><ArrowRight className="h-4 w-4" />
               </Link>
             </div>
           </div>
@@ -409,13 +370,12 @@ export default function FloraLanding() {
                 </div>
                 <div>
                   <p className="text-base font-semibold leading-snug text-[#2B1620]">
-                    Care that understands
-                    <br className="hidden sm:block" />
-                    <span className="text-[#EB6991]">you, naturally.</span>
+                    <LocalizedText text={"Care that understands"} leading={""} trailing={" "} /><br className="hidden sm:block" />
+                    <span className="text-[#EB6991]"><LocalizedText text={"you, naturally."} leading={""} trailing={""} /></span>
                   </p>
                   <div className="flex items-center gap-2 mt-1">
                     <CheckCircle className="h-3.5 w-3.5 text-[#EB6991]" />
-                    <span className="text-xs text-[#8F7C87]">Trusted by women worldwide</span>
+                    <span className="text-xs text-[#8F7C87]"><LocalizedText text={"Trusted by women worldwide"} leading={""} trailing={""} /></span>
                   </div>
                 </div>
               </div>
@@ -459,18 +419,15 @@ export default function FloraLanding() {
           <div className="mx-auto max-w-2xl text-center">
             <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#EB6991]/10 text-[#EB6991] text-sm font-medium mb-4">
               <Sparkles className="h-3.5 w-3.5" />
-              <span>Comprehensive Care</span>
+              <span><LocalizedText text={"Comprehensive Care"} leading={""} trailing={""} /></span>
             </div>
             <h2 className="font-display text-3xl font-semibold text-[#2B1620] sm:text-4xl">
-              All the Tools You Need,{' '}
+              <LocalizedText text={"All the Tools You Need,"} leading={""} trailing={""} />{' '}
               <span className="text-[#EB6991]" style={{ fontFamily: "'Playfair Display', serif", fontStyle: "italic" }}>
-                in One Place
-              </span>
+                <LocalizedText text={"in One Place"} leading={""} trailing={" "} /></span>
             </h2>
             <p className="mt-4 text-base text-[#5B4650]">
-              Everything you need to track, understand, and improve your
-              health — thoughtfully designed around how women actually live.
-            </p>
+              <LocalizedText text={"Everything you need to track, understand, and improve your\n              health — thoughtfully designed around how women actually live."} leading={""} trailing={" "} /></p>
           </div>
 
           <div className="mt-12 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
@@ -499,11 +456,10 @@ export default function FloraLanding() {
         <div className="mx-auto max-w-7xl px-6">
           <div className="mx-auto max-w-2xl text-center">
             <h2 className="font-display text-3xl font-semibold text-[#2B1620] sm:text-4xl">
-              Health <span className="text-[#EB6991]" style={{ fontFamily: "'Playfair Display', serif", fontStyle: "italic" }}>Resources</span>
+              <LocalizedText text={"Health"} leading={""} trailing={" "} /><span className="text-[#EB6991]" style={{ fontFamily: "'Playfair Display', serif", fontStyle: "italic" }}><LocalizedText text={"Resources"} leading={""} trailing={""} /></span>
             </h2>
             <p className="mt-4 text-[#5B4650]">
-              Empowering you with knowledge in both English and Urdu.
-            </p>
+              <LocalizedText text={"Empowering you with knowledge in both English and Urdu."} leading={""} trailing={" "} /></p>
           </div>
           <div className="mt-12 grid grid-cols-1 gap-8 lg:grid-cols-3">
             {resources.map(({ category, icon: Icon, items }) => (
@@ -538,12 +494,11 @@ export default function FloraLanding() {
         <div className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-14 px-6 md:grid-cols-2">
           <div>
             <h2 className="font-display text-3xl font-semibold text-[#2B1620] sm:text-4xl">
-              Why Choose <span
+              <LocalizedText text={"Why Choose"} leading={""} trailing={" "} /><span
                 className="relative inline-block text-[#EB6991]"
                 style={{ fontFamily: "'Playfair Display', serif", fontStyle: "italic" }}
               >
-                Flora
-              </span>
+                <LocalizedText text={"Flora"} leading={""} trailing={" "} /></span>
             </h2>
             <ul className="mt-8 space-y-4">
               {reasons.map((reason) => (
@@ -575,19 +530,14 @@ export default function FloraLanding() {
           <div className="pointer-events-none absolute -bottom-16 -right-10 h-56 w-56 rounded-full bg-white/10" />
           <div className="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-96 h-96 rounded-full bg-white/5 blur-3xl" />
           <h2 className="font-display text-3xl font-semibold text-white sm:text-4xl">
-            Take Charge of Your Health Today
-          </h2>
+            <LocalizedText text={"Take Charge of Your Health Today"} leading={""} trailing={" "} /></h2>
           <p className="mx-auto mt-4 max-w-lg text-sm text-white/90">
-            Join thousands of women already tracking, understanding, and
-            improving their well-being with Flora.
-          </p>
+            <LocalizedText text={"Join thousands of women already tracking, understanding, and\n            improving their well-being with Flora."} leading={""} trailing={" "} /></p>
           <div className="mt-8 flex flex-wrap justify-center gap-3">
             <Link to="/register" className="rounded-full bg-white px-6 py-3 text-sm font-semibold text-[#EB6991] shadow-[0_10px_24px_-4px_rgba(0,0,0,0.25)] transition hover:-translate-y-0.5 hover:bg-white/90">
-              Get Started for Free
-            </Link>
+              <LocalizedText text={"Get Started for Free"} leading={""} trailing={" "} /></Link>
             <a href="#features" className="rounded-full border border-white/70 px-6 py-3 text-sm font-semibold text-white transition hover:-translate-y-0.5 hover:bg-white/10">
-              Learn More
-            </a>
+              <LocalizedText text={"Learn More"} leading={""} trailing={" "} /></a>
           </div>
         </div>
       </section>
@@ -599,17 +549,15 @@ export default function FloraLanding() {
             <div>
               <FloraLogo />
               <p className="mt-4 max-w-xs text-sm text-[#8F7C87]">
-                Your all-in-one platform for women's health and well-being.
-              </p>
+                <LocalizedText text={"Your all-in-one platform for women's health and well-being."} leading={""} trailing={" "} /></p>
               <div className="mt-4">
                 <p className="text-sm text-[#8F7C87]">
-                  <span className="font-medium text-[#5B4650]">Support:</span>{" "}
+                  <span className="font-medium text-[#5B4650]"><LocalizedText text={"Support:"} leading={""} trailing={""} /></span>{" "}
                   <a
                     href="mailto:flora.app.project@gmail.com"
                     className="text-[#EB6991] hover:underline transition-colors"
                   >
-                    flora.app.project@gmail.com
-                  </a>
+                    <LocalizedText text={"flora.app.project@gmail.com"} leading={""} trailing={" "} /></a>
                 </p>
               </div>
               <div className="mt-5 flex gap-3">
@@ -670,8 +618,8 @@ export default function FloraLanding() {
             ))}
           </div>
           <div className="mt-12 flex flex-col items-center justify-between gap-3 border-t border-[#F7DCE4] pt-6 text-xs text-[#8A7B8F] sm:flex-row">
-            <p>© 2026 Flora. All rights reserved.</p>
-            <p>Made with <span className="text-[#EB6991]">❤</span> for women everywhere.</p>
+            <p><LocalizedText text={"© 2026 Flora. All rights reserved."} leading={""} trailing={""} /></p>
+            <p><LocalizedText text={"Made with"} leading={""} trailing={" "} /><span className="text-[#EB6991]">❤</span> <LocalizedText text={"for women everywhere."} leading={""} trailing={""} /></p>
           </div>
         </div>
       </footer>

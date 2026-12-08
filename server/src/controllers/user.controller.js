@@ -88,3 +88,30 @@ exports.uploadAvatar=asyncHandler(async(req,res)=>{
     );
 
 });
+
+const AI_CONSENT_MODULES = ["gynae-assistant", "pcos-detection", "medical-reports"];
+
+exports.getAIConsent = asyncHandler(async (req, res) => {
+  res.status(200).json(
+    new ApiResponse(200, "AI consents fetched successfully", {
+      aiConsents: req.user.aiConsents || [],
+    })
+  );
+});
+
+exports.acceptAIConsent = asyncHandler(async (req, res) => {
+  const { version, module } = req.body || {};
+  if (typeof version !== "string" || !version.trim() || version.length > 32 || !AI_CONSENT_MODULES.includes(module)) {
+    return res.status(400).json({ success: false, message: "A valid AI consent module and version are required." });
+  }
+
+  const existingIndex = req.user.aiConsents.findIndex((item) => item.module === module);
+  const consentRecord = { module, version: version.trim(), acceptedAt: new Date() };
+  if (existingIndex >= 0) req.user.aiConsents[existingIndex] = consentRecord;
+  else req.user.aiConsents.push(consentRecord);
+  await req.user.save();
+
+  res.status(200).json(
+    new ApiResponse(200, "AI consent saved successfully", { aiConsent: consentRecord })
+  );
+});

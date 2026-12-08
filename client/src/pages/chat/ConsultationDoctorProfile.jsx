@@ -1,3 +1,4 @@
+import LocalizedText from "../../components/common/LocalizedText";
 import { useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import {
@@ -94,11 +95,9 @@ function WeeklySchedule({ schedule = [] }) {
       <div className="rounded-2xl bg-white p-6 shadow-[0_4px_14px_rgba(0,0,0,0.04)] ring-1 ring-black/5">
         <div className="mb-5">
           <h2 className="font-display text-xl font-semibold text-[#0D0D0D]">
-            Weekly Schedule
-          </h2>
+            <LocalizedText text={"Weekly Schedule"} leading={""} trailing={" "} /></h2>
           <p className="mt-1 text-sm text-[#8F8C8C]">
-            The doctor's availability for the week.
-          </p>
+            <LocalizedText text={"The doctor's availability for the week."} leading={""} trailing={" "} /></p>
         </div>
 
         <div className="flex flex-col items-center justify-center py-8 text-center">
@@ -106,11 +105,9 @@ function WeeklySchedule({ schedule = [] }) {
             <CalendarX2 className="h-6 w-6 text-[#F33B7D]" />
           </span>
           <p className="mt-3 text-sm font-medium text-[#0D0D0D]">
-            No weekly schedule set
-          </p>
+            <LocalizedText text={"No weekly schedule set"} leading={""} trailing={" "} /></p>
           <p className="mt-1 text-xs text-[#8F8C8C]">
-            This doctor hasn't published their availability yet.
-          </p>
+            <LocalizedText text={"This doctor hasn't published their availability yet."} leading={""} trailing={" "} /></p>
         </div>
       </div>
     );
@@ -120,11 +117,9 @@ function WeeklySchedule({ schedule = [] }) {
     <div className="rounded-2xl bg-white p-6 shadow-[0_4px_14px_rgba(0,0,0,0.04)] ring-1 ring-black/5">
       <div className="mb-5">
         <h2 className="font-display text-xl font-semibold text-[#0D0D0D]">
-          Weekly Schedule
-        </h2>
+          <LocalizedText text={"Weekly Schedule"} leading={""} trailing={" "} /></h2>
         <p className="mt-1 text-sm text-[#8F8C8C]">
-          The doctor's availability for the week.
-        </p>
+          <LocalizedText text={"The doctor's availability for the week."} leading={""} trailing={" "} /></p>
       </div>
 
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
@@ -175,8 +170,7 @@ function WeeklySchedule({ schedule = [] }) {
                 </div>
               ) : (
                 <p className="mt-auto text-[10px] font-medium text-[#C9A8B8]">
-                  Not available
-                </p>
+                  <LocalizedText text={"Not available"} leading={""} trailing={" "} /></p>
               )}
             </div>
           );
@@ -235,7 +229,7 @@ export default function ConsultationDoctorProfile() {
     return (
       <PageLayout title="Doctor Profile" backTo={`/chat/${id}`}>
         <div className="flex min-h-[60vh] items-center justify-center">
-          <p className="text-sm text-[#8F8C8C]">Loading doctor profile...</p>
+          <p className="text-sm text-[#8F8C8C]"><LocalizedText text={"Loading doctor profile..."} leading={""} trailing={""} /></p>
         </div>
       </PageLayout>
     );
@@ -279,7 +273,7 @@ export default function ConsultationDoctorProfile() {
                 {doctor.specialization || "General Physician"}
               </p>
               <p className="mt-2 text-sm text-[#8F8C8C]">
-                Consultation status:{" "}
+                <LocalizedText text={"Consultation status:"} leading={""} trailing={""} />{" "}
                 <span className="font-semibold capitalize">
                   {doctor.consultationStatus}
                 </span>
@@ -290,8 +284,7 @@ export default function ConsultationDoctorProfile() {
 
         <div className="rounded-2xl bg-white p-6 shadow-[0_4px_14px_rgba(0,0,0,0.04)] ring-1 ring-black/5">
           <h2 className="text-xl font-semibold text-[#0D0D0D]">
-            Doctor Details
-          </h2>
+            <LocalizedText text={"Doctor Details"} leading={""} trailing={" "} /></h2>
           <div className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2">
             <DetailItem
               icon={Stethoscope}
@@ -331,7 +324,7 @@ export default function ConsultationDoctorProfile() {
           <div className="rounded-2xl bg-white p-6 shadow-[0_4px_14px_rgba(0,0,0,0.04)] ring-1 ring-black/5">
             <div className="flex items-center gap-3">
               <GraduationCap className="h-5 w-5 text-[#F33B7D]" />
-              <h2 className="text-xl font-semibold">Qualifications</h2>
+              <h2 className="text-xl font-semibold"><LocalizedText text={"Qualifications"} leading={""} trailing={""} /></h2>
             </div>
             <div className="mt-4 space-y-3">
               {doctor.qualifications.map((q, i) => (
@@ -351,7 +344,7 @@ export default function ConsultationDoctorProfile() {
 
         {doctor.areasOfExpertise?.length > 0 && (
           <div className="rounded-2xl bg-white p-6 shadow-[0_4px_14px_rgba(0,0,0,0.04)] ring-1 ring-black/5">
-            <h2 className="text-xl font-semibold">Areas of Expertise</h2>
+            <h2 className="text-xl font-semibold"><LocalizedText text={"Areas of Expertise"} leading={""} trailing={""} /></h2>
             <div className="mt-4 flex flex-wrap gap-2">
               {doctor.areasOfExpertise.map((x, i) => (
                 <span
@@ -369,7 +362,7 @@ export default function ConsultationDoctorProfile() {
           <div className="rounded-2xl bg-white p-6 shadow-[0_4px_14px_rgba(0,0,0,0.04)] ring-1 ring-black/5">
             <div className="flex items-center gap-3">
               <MessageSquareText className="h-5 w-5 text-[#F33B7D]" />
-              <h2 className="text-xl font-semibold">Languages</h2>
+              <h2 className="text-xl font-semibold"><LocalizedText text={"Languages"} leading={""} trailing={""} /></h2>
             </div>
             <div className="mt-4 flex flex-wrap gap-2">
               {doctor.languages.map((x, i) => (
@@ -388,7 +381,7 @@ export default function ConsultationDoctorProfile() {
 
         {doctor.bio && (
           <div className="rounded-2xl bg-white p-6 shadow-[0_4px_14px_rgba(0,0,0,0.04)] ring-1 ring-black/5">
-            <h2 className="text-xl font-semibold">About the Doctor</h2>
+            <h2 className="text-xl font-semibold"><LocalizedText text={"About the Doctor"} leading={""} trailing={""} /></h2>
             <p className="mt-4 rounded-xl bg-[#FCE4EB] p-5 text-sm leading-7 text-[#3D3939]">
               {doctor.bio}
             </p>

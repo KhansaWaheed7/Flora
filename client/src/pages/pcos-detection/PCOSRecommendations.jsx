@@ -1,3 +1,4 @@
+import LocalizedText from "../../components/common/LocalizedText";
 import { useLocation, useNavigate } from "react-router-dom";
 import {
   Users,
@@ -43,8 +44,7 @@ export default function PCOSRecommendations() {
       <div className="mx-auto max-w-3xl">
         {recommendations.length === 0 ? (
           <div className="rounded-2xl bg-white p-8 text-center text-sm text-[#8F8C8C] shadow-[0_4px_14px_rgba(0,0,0,0.04)] ring-1 ring-black/5">
-            No recommendations available. Take an assessment first.
-          </div>
+            <LocalizedText text={"No recommendations available. Take an assessment first."} leading={""} trailing={" "} /></div>
         ) : (
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
             {recommendations.map((text) => {
@@ -66,10 +66,8 @@ export default function PCOSRecommendations() {
 
         <div className="mt-4 rounded-2xl bg-[#FEE4EB] p-4">
           <p className="text-sm text-[#3D3939]">
-            <span className="font-semibold text-[#F33B7D]">Remember:</span>{" "}
-            Consistency is key. Small changes today can lead to a healthier
-            tomorrow.
-          </p>
+            <span className="font-semibold text-[#F33B7D]"><LocalizedText text={"Remember:"} leading={""} trailing={""} /></span>{" "}
+            <LocalizedText text={"Consistency is key. Small changes today can lead to a healthier\r\n            tomorrow."} leading={""} trailing={" "} /></p>
         </div>
 
         <div className="mt-4 flex gap-3">
@@ -77,14 +75,12 @@ export default function PCOSRecommendations() {
             onClick={() => navigate("/pcos-detection/history")}
             className="flex-1 rounded-full border border-[#F0DCE4] bg-white px-6 py-3 text-sm font-semibold text-[#3D3939] transition hover:bg-[#FEF4F4]"
           >
-            Save Assessment
-          </button>
+            <LocalizedText text={"Save Assessment"} leading={""} trailing={" "} /></button>
           <button
             onClick={() => navigate("/dashboard")}
             className="flex-1 rounded-full bg-[#F33B7D] px-6 py-3 text-sm font-semibold text-white shadow-[0_14px_28px_-6px_rgba(243,59,125,0.5)] transition hover:-translate-y-0.5"
           >
-            Go to Dashboard
-          </button>
+            <LocalizedText text={"Go to Dashboard"} leading={""} trailing={" "} /></button>
         </div>
       </div>
     </PageLayout>

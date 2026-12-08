@@ -1,3 +1,4 @@
+import LocalizedText from "../../components/common/LocalizedText";
 import { useLocation, useNavigate } from "react-router-dom";
 import { ShieldCheck, CalendarDays } from "lucide-react";
 import { PieChart, Pie, Cell, ResponsiveContainer } from "recharts";
@@ -64,8 +65,7 @@ export default function PCOSResult() {
           <div className="flex items-center justify-between">
             <div>
               <p className="text-xs font-semibold text-[#8F8C8C]">
-                Risk Level
-              </p>
+                <LocalizedText text={"Risk Level"} leading={""} trailing={" "} /></p>
               <p
                 className="mt-1 font-display text-2xl font-semibold capitalize"
                 style={{ color }}
@@ -105,16 +105,14 @@ export default function PCOSResult() {
           </div>
         </div>
         <p className="-mt-2 text-center text-xs text-[#8F8C8C]">
-          Probability
-        </p>
+          <LocalizedText text={"Probability"} leading={""} trailing={" "} /></p>
 
         {/* Confidence + Date */}
         <div className="grid grid-cols-2 gap-4">
           <div className="rounded-2xl bg-white p-4 shadow-[0_4px_14px_rgba(0,0,0,0.04)] ring-1 ring-black/5">
             <p className="flex items-center gap-1.5 text-xs text-[#8F8C8C]">
               <ShieldCheck className="h-3.5 w-3.5 text-green-500" />{" "}
-              Confidence Score
-            </p>
+              <LocalizedText text={"Confidence Score"} leading={""} trailing={" "} /></p>
             <p className="mt-1 font-display text-lg font-semibold text-[#0D0D0D]">
               {confidence}%
             </p>
@@ -122,8 +120,7 @@ export default function PCOSResult() {
           <div className="rounded-2xl bg-white p-4 shadow-[0_4px_14px_rgba(0,0,0,0.04)] ring-1 ring-black/5">
             <p className="flex items-center gap-1.5 text-xs text-[#8F8C8C]">
               <CalendarDays className="h-3.5 w-3.5 text-[#F33B7D]" />{" "}
-              Assessment Date
-            </p>
+              <LocalizedText text={"Assessment Date"} leading={""} trailing={" "} /></p>
             <p className="mt-1 text-sm font-semibold text-[#0D0D0D]">
               {formatDateTime(result.createdAt)}
             </p>
@@ -134,11 +131,9 @@ export default function PCOSResult() {
         {factors.length > 0 && (
           <div className="rounded-2xl bg-white p-5 shadow-[0_4px_14px_rgba(0,0,0,0.04)] ring-1 ring-black/5">
             <h2 className="mb-1 font-display text-sm font-semibold text-[#0D0D0D]">
-              Top Contributing Factors
-            </h2>
+              <LocalizedText text={"Top Contributing Factors"} leading={""} trailing={" "} /></h2>
             <p className="mb-3 text-xs text-[#8F8C8C]">
-              These factors most influenced the prediction
-            </p>
+              <LocalizedText text={"These factors most influenced the prediction"} leading={""} trailing={" "} /></p>
             <div className="space-y-2">
               {factors.map((factor, i) => (
   <div
@@ -162,8 +157,7 @@ export default function PCOSResult() {
               <div className="mt-4 rounded-xl bg-[#FEE4EB] p-3">
                 <p className="text-xs leading-relaxed text-[#3D3939]">
                   <span className="font-semibold text-[#F33B7D]">
-                    Disclaimer:
-                  </span>{" "}
+                    <LocalizedText text={"Disclaimer:"} leading={""} trailing={" "} /></span>{" "}
                   {result.disclaimer}
                 </p>
               </div>
@@ -176,8 +170,7 @@ export default function PCOSResult() {
             onClick={() => navigate("/pcos-detection")}
             className="flex-1 rounded-full border border-[#F0DCE4] bg-white px-6 py-3 text-sm font-semibold text-[#3D3939] transition hover:bg-[#FEF4F4]"
           >
-            Done
-          </button>
+            <LocalizedText text={"Done"} leading={""} trailing={" "} /></button>
           <button
             onClick={() =>
               navigate("/pcos-detection/recommendations", {
@@ -186,8 +179,7 @@ export default function PCOSResult() {
             }
             className="flex-1 rounded-full bg-[#F33B7D] px-6 py-3 text-sm font-semibold text-white shadow-[0_14px_28px_-6px_rgba(243,59,125,0.5)] transition hover:-translate-y-0.5"
           >
-            View Recommendations
-          </button>
+            <LocalizedText text={"View Recommendations"} leading={""} trailing={" "} /></button>
         </div>
       </div>
     </PageLayout>

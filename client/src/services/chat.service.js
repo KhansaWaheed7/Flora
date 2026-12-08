@@ -30,6 +30,11 @@ export const getChatMessages = async (chatId) => {
   return response.data.data;
 };
 
+export const markChatMessagesAsRead = async (chatId) => {
+  const response = await api.patch(`/messages/${chatId}/read`);
+  return response.data.data;
+};
+
 
 export const sendChatMessage = async (chatId, message) => {
   const response = await api.post(`/messages/${chatId}`, { message });

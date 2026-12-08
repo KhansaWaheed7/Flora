@@ -1,7 +1,9 @@
+import LocalizedText from "../../components/common/LocalizedText";
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { Clock, MessageCircle, XCircle, CheckCircle2, Plus } from "lucide-react";
 import PageLayout from "../../layouts/PageLayout";
+import { useSocket } from "../../context/SocketContext";
 import {
   getMyRequests,
   getConversations,
@@ -74,6 +76,7 @@ function formatDateTime(value) {
 
 export default function MyConsultations() {
   const navigate = useNavigate();
+  const { socket, connected } = useSocket();
   const [consultations, setConsultations] = useState([]);
   const [unreadCounts, setUnreadCounts] = useState({});
   const [filter, setFilter] = useState("all");
@@ -106,6 +109,31 @@ export default function MyConsultations() {
     load();
   }, []);
 
+  useEffect(() => {
+    if (!socket || !connected) return;
+
+    const handleConversationMessage = ({ chatId, unreadCount }) => {
+      if (!chatId) return;
+      setUnreadCounts((current) => ({
+        ...current,
+        [chatId]: Number.isFinite(unreadCount)
+          ? unreadCount
+          : (current[chatId] || 0) + 1,
+      }));
+    };
+    const handleConversationRead = ({ chatId, unreadCount = 0 }) => {
+      if (!chatId) return;
+      setUnreadCounts((current) => ({ ...current, [chatId]: unreadCount }));
+    };
+
+    socket.on("conversation:new-message", handleConversationMessage);
+    socket.on("conversation:read", handleConversationRead);
+    return () => {
+      socket.off("conversation:new-message", handleConversationMessage);
+      socket.off("conversation:read", handleConversationRead);
+    };
+  }, [socket, connected]);
+
   const filtered =
     filter === "all"
       ? consultations
@@ -134,15 +162,14 @@ export default function MyConsultations() {
             ))}
           </div>
           <button
-            onClick={() => navigate("/chat/doctors")}
+            onClick={() => navigate("/chat/find-doctor")}
             className="flex items-center gap-1.5 rounded-full bg-[#F33B7D] px-4 py-1.5 text-xs font-semibold text-white shadow-[0_10px_24px_-4px_rgba(243,59,125,0.4)] transition hover:-translate-y-0.5"
           >
             <Plus className="h-3.5 w-3.5" />
-            Find a Doctor
-          </button>
+            <LocalizedText text={"Find a Doctor"} leading={""} trailing={" "} /></button>
         </div>
 
-        {loading && <p className="text-sm text-[#8F8C8C]">Loading...</p>}
+        {loading && <p className="text-sm text-[#8F8C8C]"><LocalizedText text={"Loading..."} leading={""} trailing={""} /></p>}
         {error && (
           <div className="rounded-xl bg-red-50 px-4 py-3 text-sm text-red-600">
             {error}
@@ -150,13 +177,12 @@ export default function MyConsultations() {
         )}
         {!loading && !error && filtered.length === 0 && (
           <div className="rounded-2xl bg-white p-8 text-center shadow-[0_4px_14px_rgba(0,0,0,0.04)] ring-1 ring-black/5">
-            <p className="text-sm text-[#8F8C8C]">No consultations yet.</p>
+            <p className="text-sm text-[#8F8C8C]"><LocalizedText text={"No consultations yet."} leading={""} trailing={""} /></p>
             <button
-              onClick={() => navigate("/chat/doctors")}
+              onClick={() => navigate("/chat/find-doctor")}
               className="mt-4 rounded-full bg-[#F33B7D] px-6 py-2.5 text-sm font-semibold text-white"
             >
-              Find a Doctor
-            </button>
+              <LocalizedText text={"Find a Doctor"} leading={""} trailing={" "} /></button>
           </div>
         )}
 

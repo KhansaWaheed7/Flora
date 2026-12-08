@@ -1,3 +1,4 @@
+import LocalizedText from "../common/LocalizedText";
 import { CalendarDays, Clock } from "lucide-react";
 
 const DAY_ORDER = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"];
@@ -15,15 +16,14 @@ export default function DoctorAvailability({ schedule = [], compact = false }) {
           <CalendarDays className="h-5 w-5 text-[#F33B7D]" />
         </div>
         <div>
-          <h2 className="font-display text-xl font-semibold text-[#0D0D0D]">Availability</h2>
-          <p className="text-sm text-[#8F8C8C]">Weekly consultation hours</p>
+          <h2 className="font-display text-xl font-semibold text-[#0D0D0D]"><LocalizedText text={"Availability"} leading={""} trailing={""} /></h2>
+          <p className="text-sm text-[#8F8C8C]"><LocalizedText text={"Weekly consultation hours"} leading={""} trailing={""} /></p>
         </div>
       </div>
 
       {availableDays.length === 0 ? (
         <p className="mt-4 rounded-xl bg-[#FEF4F4] p-4 text-sm text-[#8F8C8C]">
-          This doctor has not added weekly availability yet.
-        </p>
+          <LocalizedText text={"This doctor has not added weekly availability yet."} leading={""} trailing={" "} /></p>
       ) : (
         <div className={`mt-4 ${compact ? "space-y-2" : "space-y-3"}`}>
           {days.map((day) => (
@@ -39,7 +39,7 @@ export default function DoctorAvailability({ schedule = [], compact = false }) {
                   ))}
                 </div>
               ) : (
-                <span className="text-xs text-[#B8AEB2]">Unavailable</span>
+                <span className="text-xs text-[#B8AEB2]"><LocalizedText text={"Unavailable"} leading={""} trailing={""} /></span>
               )}
             </div>
           ))}

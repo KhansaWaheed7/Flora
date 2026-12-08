@@ -1,5 +1,4 @@
-@import "tailwindcss";
-
+@import url("https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;500;600;700&display=swap");
 @import "tailwindcss";
 
 html,
@@ -39,4 +38,88 @@ body{
 .custom-scrollbar {
   scrollbar-width: thin;
   scrollbar-color: #F33B7D #f1f1f1;
+}
+
+/* Flora bilingual layout support */
+html[dir="rtl"],
+html[dir="rtl"] body {
+  direction: rtl;
+}
+
+.flora-urdu,
+html[dir="rtl"] body,
+html[dir="rtl"] input,
+html[dir="rtl"] textarea,
+html[dir="rtl"] select,
+html[dir="rtl"] button {
+  font-family: "Noto Nastaliq Urdu", "Noto Naskh Arabic", serif;
+  line-height: 1.9;
+}
+
+/* Keep the application shell in LTR so every portal sidebar stays on the LEFT.
+   Urdu direction is applied only to the content areas, not to the shell layout. */
+.flora-shell {
+  direction: ltr;
+  flex-direction: row;
+}
+
+html[dir="rtl"] .flora-shell {
+  direction: ltr;
+  flex-direction: row;
+}
+
+html[dir="rtl"] .flora-shell > aside {
+  left: 0 !important;
+  right: auto !important;
+  border-right: 1px solid #F0DCE4;
+  border-left: 0;
+  direction: rtl;
+}
+
+html[dir="rtl"] .flora-shell > main {
+  direction: rtl;
+  text-align: right;
+}
+
+html[dir="rtl"] .flora-shell > aside .text-left {
+  text-align: right;
+}
+
+html[dir="rtl"] .flora-shell > aside .border-r {
+  border-right: 1px solid #F0DCE4;
+  border-left: 0;
+}
+
+@media (max-width: 1023px) {
+  html[dir="rtl"] .flora-shell > aside.-translate-x-full {
+    transform: translateX(-100%) !important;
+  }
+  html[dir="rtl"] .flora-shell > aside.translate-x-0 {
+    transform: translateX(0) !important;
+  }
+}
+
+@media (min-width: 1024px) {
+  html[dir="rtl"] .flora-shell > aside {
+    transform: translateX(0) !important;
+  }
+}
+
+html[dir="rtl"] .flora-shell input,
+html[dir="rtl"] .flora-shell textarea,
+html[dir="rtl"] .flora-shell select {
+  direction: rtl;
+  text-align: right;
+}
+
+/* Preserve left-to-right rendering for technical identifiers and numeric values. */
+html[dir="rtl"] code,
+html[dir="rtl"] pre,
+html[dir="rtl"] .ltr,
+html[dir="rtl"] input[type="email"],
+html[dir="rtl"] input[type="password"],
+html[dir="rtl"] input[type="number"],
+html[dir="rtl"] input[type="tel"] {
+  direction: ltr;
+  text-align: left;
 }

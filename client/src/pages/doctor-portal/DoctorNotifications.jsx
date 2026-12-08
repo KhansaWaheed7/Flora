@@ -1,3 +1,4 @@
+import LocalizedText from "../../components/common/LocalizedText";
 import { useCallback, useEffect, useState } from "react";
 import { Bell, CheckCheck, RefreshCw, ChevronRight } from "lucide-react";
 import { Link } from "react-router-dom";
@@ -171,8 +172,7 @@ export default function DoctorNotifications() {
                   : "text-[#8F8C8C] hover:bg-[#FEF4F4] hover:text-[#F33B7D]"
               }`}
             >
-              All
-            </button>
+              <LocalizedText text={"All"} leading={""} trailing={" "} /></button>
             <button
               onClick={() => setFilter("unread")}
               className={`flex items-center gap-1.5 rounded-full px-4 py-2 text-xs font-semibold transition-all duration-200 ${
@@ -181,8 +181,7 @@ export default function DoctorNotifications() {
                   : "text-[#8F8C8C] hover:bg-[#FEF4F4] hover:text-[#F33B7D]"
               }`}
             >
-              Unread
-              {unreadCount > 0 && (
+              <LocalizedText text={"Unread"} leading={""} trailing={" "} />{unreadCount > 0 && (
                 <span
                   className={`rounded-full px-1.5 py-0.5 text-[10px] font-bold ${
                     filter === "unread"
@@ -203,16 +202,14 @@ export default function DoctorNotifications() {
               className="inline-flex items-center gap-1.5 rounded-xl bg-white px-3 py-2 text-xs font-semibold text-[#8F8C8C] ring-1 ring-[#F0DCE4] transition-all duration-200 hover:bg-[#FEF4F4] hover:text-[#F33B7D] hover:ring-[#F8C9DA] disabled:opacity-60"
             >
               <RefreshCw className={`h-3.5 w-3.5 ${loading ? "animate-spin" : ""}`} />
-              Refresh
-            </button>
+              <LocalizedText text={"Refresh"} leading={""} trailing={" "} /></button>
             {unreadCount > 0 && (
               <button
                 onClick={markAllRead}
                 className="inline-flex items-center gap-1.5 rounded-xl bg-[#F33B7D] px-3 py-2 text-xs font-semibold text-white transition-all duration-200 hover:bg-[#d92b6b]"
               >
                 <CheckCheck className="h-3.5 w-3.5" />
-                Mark all read
-              </button>
+                <LocalizedText text={"Mark all read"} leading={""} trailing={" "} /></button>
             )}
           </div>
         </div>
@@ -249,8 +246,7 @@ export default function DoctorNotifications() {
                 : "No notifications yet"}
             </p>
             <p className="relative mt-1 text-xs text-[#8F8C8C]">
-              New consultation and message updates will appear here.
-            </p>
+              <LocalizedText text={"New consultation and message updates will appear here."} leading={""} trailing={" "} /></p>
           </div>
         )}
 
@@ -309,8 +305,7 @@ export default function DoctorNotifications() {
                       </p>
                       {isUnread && (
                         <span className="mt-0.5 flex-shrink-0 rounded-full bg-[#F33B7D]/10 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-[#F33B7D]">
-                          New
-                        </span>
+                          <LocalizedText text={"New"} leading={""} trailing={" "} /></span>
                       )}
                     </div>
                     <p className="mt-1 text-sm leading-5 text-[#6F686B]">
@@ -324,8 +319,7 @@ export default function DoctorNotifications() {
                         <>
                           <span className="h-1 w-1 rounded-full bg-[#E8D5DD]" />
                           <span className="text-[10px] font-medium text-[#B8B4B4]">
-                            Read
-                          </span>
+                            <LocalizedText text={"Read"} leading={""} trailing={" "} /></span>
                         </>
                       )}
                     </div>

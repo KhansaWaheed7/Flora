@@ -1,3 +1,4 @@
+import LocalizedText from "../../components/common/LocalizedText";
 import { useEffect, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import { Edit3, Trash2, ChevronLeft, ChevronRight, CalendarDays, AlertTriangle, X } from "lucide-react";
@@ -116,16 +117,13 @@ function ConfirmDeleteModal({ open, cycleLabel, onCancel, onConfirm, deleting })
           id="delete-cycle-title"
           className="mt-4 text-center font-display text-lg font-semibold text-[#3D2A33]"
         >
-          Delete this cycle?
-        </h3>
+          <LocalizedText text={"Delete this cycle?"} leading={""} trailing={" "} /></h3>
 
         <p className="mt-2 text-center text-sm text-[#A8849A]">
           {cycleLabel ? (
             <>
-              You're about to delete the cycle entry for{" "}
-              <span className="font-semibold text-[#3D2A33]">{cycleLabel}</span>.
-              This action can't be undone.
-            </>
+              <LocalizedText text={"You're about to delete the cycle entry for"} leading={""} trailing={""} />{" "}
+              <span className="font-semibold text-[#3D2A33]">{cycleLabel}</span><LocalizedText text={".\r\n              This action can't be undone."} leading={""} trailing={" "} /></>
           ) : (
             "This action can't be undone."
           )}
@@ -137,8 +135,7 @@ function ConfirmDeleteModal({ open, cycleLabel, onCancel, onConfirm, deleting })
             disabled={deleting}
             className="flex-1 rounded-full border border-[#F5E4EC] bg-white px-4 py-2.5 text-sm font-semibold text-[#3D2A33] transition hover:bg-[#FEF4F4] disabled:cursor-not-allowed disabled:opacity-60"
           >
-            Cancel
-          </button>
+            <LocalizedText text={"Cancel"} leading={""} trailing={" "} /></button>
           <button
             onClick={onConfirm}
             disabled={deleting}
@@ -249,25 +246,23 @@ export default function CycleHistory() {
                   : "text-[#A8849A]"
               }`}
             >
-              Calendar
-            </button>
+              <LocalizedText text={"Calendar"} leading={""} trailing={" "} /></button>
             <button
               onClick={() => setView("list")}
               className={`rounded-full px-4 py-1.5 text-xs font-semibold transition ${
                 view === "list" ? "bg-[#F33B7D] text-white" : "text-[#A8849A]"
               }`}
             >
-              List
-            </button>
+              <LocalizedText text={"List"} leading={""} trailing={" "} /></button>
           </div>
 
           <select className="rounded-xl border border-[#F0DCE4] bg-white px-3 py-2 text-xs font-medium text-[#3D2A33] outline-none">
-            <option>Sort: Latest</option>
-            <option>Sort: Oldest</option>
+            <option><LocalizedText text={"Sort: Latest"} leading={""} trailing={""} /></option>
+            <option><LocalizedText text={"Sort: Oldest"} leading={""} trailing={""} /></option>
           </select>
         </div>
 
-        {loading && <p className="text-sm text-[#A8849A]">Loading...</p>}
+        {loading && <p className="text-sm text-[#A8849A]"><LocalizedText text={"Loading..."} leading={""} trailing={""} /></p>}
         {error && (
           <div className="rounded-xl bg-red-50 px-4 py-3 text-sm text-red-600">
             {error}
@@ -287,8 +282,7 @@ export default function CycleHistory() {
           <>
             {cycles.length === 0 && (
               <div className="rounded-2xl bg-white p-8 text-center text-sm text-[#A8849A] shadow-[0_4px_14px_rgba(243,59,125,0.06)] ring-1 ring-[#F5E4EC]">
-                No cycles logged yet.
-              </div>
+                <LocalizedText text={"No cycles logged yet."} leading={""} trailing={" "} /></div>
             )}
 
             <div className="space-y-3">
@@ -328,21 +322,18 @@ export default function CycleHistory() {
                     </div>
                     <div className="mt-2 flex flex-wrap items-center gap-x-6 gap-y-2 text-xs text-[#A8849A]">
                       <span>
-                        Cycle Length{" "}
+                        <LocalizedText text={"Cycle Length"} leading={""} trailing={""} />{" "}
                         <span className="font-semibold text-[#3D2A33]">
-                          {cycle.cycleLength ?? "-"} Days
-                        </span>
+                          {cycle.cycleLength ?? "-"} <LocalizedText text={"Days"} leading={""} trailing={" "} /></span>
                       </span>
                       <span>
-                        Period Length{" "}
+                        <LocalizedText text={"Period Length"} leading={""} trailing={""} />{" "}
                         <span className="font-semibold text-[#3D2A33]">
-                          {cycle.periodLength ?? "-"} Days
-                        </span>
+                          {cycle.periodLength ?? "-"} <LocalizedText text={"Days"} leading={""} trailing={" "} /></span>
                       </span>
                       {shown.length > 0 && (
                         <span className="flex items-center gap-1">
-                          Symptoms
-                          {shown.map((s) => (
+                          <LocalizedText text={"Symptoms"} leading={""} trailing={" "} />{shown.map((s) => (
                             <span key={s}>{symptomEmoji[s] || "🔸"}</span>
                           ))}
                           {extra > 0 && (
@@ -360,8 +351,7 @@ export default function CycleHistory() {
               onClick={() => setView("calendar")}
               className="mt-4 flex w-full items-center justify-center gap-2 rounded-full border border-[#F0DCE4] bg-white px-6 py-3 text-sm font-semibold text-[#3D2A33] transition hover:bg-[#FEF4F4]"
             >
-              <CalendarDays className="h-4 w-4" /> View Calendar
-            </button>
+              <CalendarDays className="h-4 w-4" /> <LocalizedText text={"View Calendar"} leading={""} trailing={" "} /></button>
           </>
         )}
       </div>
@@ -501,19 +491,14 @@ function CalendarGrid({ cycles, prediction, monthCursor, setMonthCursor }) {
 
       <div className="mt-5 flex flex-wrap gap-x-4 gap-y-2 border-t border-[#F0DCE4] pt-4 text-xs text-[#A8849A]">
         <span className="flex items-center gap-1.5">
-          <span className="h-2.5 w-2.5 rounded-full bg-[#F33B7D]" /> Period
-        </span>
+          <span className="h-2.5 w-2.5 rounded-full bg-[#F33B7D]" /> <LocalizedText text={"Period"} leading={""} trailing={" "} /></span>
         <span className="flex items-center gap-1.5">
           <span className="h-2.5 w-2.5 rounded-full border-2 border-dashed border-[#F33B7D]" />{" "}
-          Predicted Period
-        </span>
+          <LocalizedText text={"Predicted Period"} leading={""} trailing={" "} /></span>
         <span className="flex items-center gap-1.5">
-          <span className="h-2.5 w-2.5 rounded-full bg-[#A855F7]" /> Ovulation
-        </span>
+          <span className="h-2.5 w-2.5 rounded-full bg-[#A855F7]" /> <LocalizedText text={"Ovulation"} leading={""} trailing={" "} /></span>
         <span className="flex items-center gap-1.5">
-          <span className="h-2.5 w-2.5 rounded-full bg-[#F3E8FF]" /> Fertile
-          Window
-        </span>
+          <span className="h-2.5 w-2.5 rounded-full bg-[#F3E8FF]" /> <LocalizedText text={"Fertile\r\n          Window"} leading={""} trailing={" "} /></span>
       </div>
     </div>
   );

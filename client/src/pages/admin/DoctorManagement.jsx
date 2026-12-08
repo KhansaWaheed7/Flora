@@ -1,3 +1,4 @@
+import LocalizedText from "../../components/common/LocalizedText";
 import { useEffect, useState } from "react";
 import AdminLayout from "../../layouts/AdminLayout";
 import {
@@ -96,7 +97,7 @@ export default function DoctorManagement() {
           <div className="flex justify-center py-12">
             <div className="flex items-center gap-3">
               <div className="h-5 w-5 animate-spin rounded-full border-2 border-[#F33B7D] border-t-transparent" />
-              <p className="text-sm text-[#8F8C8C]">Loading doctors...</p>
+              <p className="text-sm text-[#8F8C8C]"><LocalizedText text={"Loading doctors..."} leading={""} trailing={""} /></p>
             </div>
           </div>
         ) : doctors.length === 0 ? (
@@ -105,11 +106,9 @@ export default function DoctorManagement() {
               <Stethoscope className="h-6 w-6 text-[#F33B7D]" />
             </div>
             <p className="text-sm font-semibold text-[#3D3939]">
-              No verified doctors found
-            </p>
+              <LocalizedText text={"No verified doctors found"} leading={""} trailing={" "} /></p>
             <p className="mt-1 text-xs text-[#8F8C8C]">
-              Try changing your search.
-            </p>
+              <LocalizedText text={"Try changing your search."} leading={""} trailing={" "} /></p>
           </div>
         ) : (
           <>
@@ -119,26 +118,19 @@ export default function DoctorManagement() {
                 <thead>
                   <tr className="border-b border-[#F0DCE4]">
                     <th className="px-4 py-4 text-left text-xs font-semibold text-[#0D0D0D]">
-                      Doctor
-                    </th>
+                      <LocalizedText text={"Doctor"} leading={""} trailing={" "} /></th>
                     <th className="px-4 py-4 text-left text-xs font-semibold text-[#0D0D0D]">
-                      Email
-                    </th>
+                      <LocalizedText text={"Email"} leading={""} trailing={" "} /></th>
                     <th className="px-4 py-4 text-left text-xs font-semibold text-[#0D0D0D]">
-                      Specialization
-                    </th>
+                      <LocalizedText text={"Specialization"} leading={""} trailing={" "} /></th>
                     <th className="px-4 py-4 text-left text-xs font-semibold text-[#0D0D0D]">
-                      Hospital
-                    </th>
+                      <LocalizedText text={"Hospital"} leading={""} trailing={" "} /></th>
                     <th className="px-4 py-4 text-left text-xs font-semibold text-[#0D0D0D]">
-                      Status
-                    </th>
+                      <LocalizedText text={"Status"} leading={""} trailing={" "} /></th>
                     <th className="px-4 py-4 text-left text-xs font-semibold text-[#0D0D0D]">
-                      Joined
-                    </th>
+                      <LocalizedText text={"Joined"} leading={""} trailing={" "} /></th>
                     <th className="px-4 py-4 text-center text-xs font-semibold text-[#0D0D0D]">
-                      Action
-                    </th>
+                      <LocalizedText text={"Action"} leading={""} trailing={" "} /></th>
                   </tr>
                 </thead>
                 <tbody>
@@ -157,8 +149,7 @@ export default function DoctorManagement() {
                               {doctor.fullName || "Unknown Doctor"}
                             </p>
                             <p className="text-xs text-[#8F8C8C]">
-                              Verified Doctor
-                            </p>
+                              <LocalizedText text={"Verified Doctor"} leading={""} trailing={" "} /></p>
                           </div>
                         </div>
                       </td>
@@ -175,8 +166,7 @@ export default function DoctorManagement() {
                         <div className="flex flex-wrap items-center gap-1">
                           <span className="inline-flex items-center gap-1 rounded-full bg-[#22C55E]/10 px-2 py-0.5 text-[10px] font-semibold text-[#22C55E]">
                             <span className="h-1.5 w-1.5 rounded-full bg-[#22C55E]" />
-                            Verified
-                          </span>
+                            <LocalizedText text={"Verified"} leading={""} trailing={" "} /></span>
                           <span
                             className={`inline-block rounded-full px-2 py-0.5 text-[10px] font-semibold ${
                               doctor.accountStatus === "active"
@@ -245,8 +235,7 @@ export default function DoctorManagement() {
                           <div className="mt-1 flex flex-wrap items-center gap-1.5">
                             <span className="inline-flex items-center gap-1 rounded-full bg-[#22C55E]/10 px-2 py-0.5 text-[10px] font-semibold text-[#22C55E]">
                               <span className="h-1.5 w-1.5 rounded-full bg-[#22C55E]" />
-                              Verified
-                            </span>
+                              <LocalizedText text={"Verified"} leading={""} trailing={" "} /></span>
                             <span
                               className={`inline-block rounded-full px-2 py-0.5 text-[10px] font-semibold ${
                                 doctor.accountStatus === "active"
@@ -287,15 +276,15 @@ export default function DoctorManagement() {
                       </div>
                       <div className="mt-2 grid grid-cols-2 gap-1 text-xs text-[#3D3939]">
                         <div>
-                          <span className="text-[#8F8C8C]">Specialization:</span>{" "}
+                          <span className="text-[#8F8C8C]"><LocalizedText text={"Specialization:"} leading={""} trailing={""} /></span>{" "}
                           {doctor.specialization || "—"}
                         </div>
                         <div>
-                          <span className="text-[#8F8C8C]">Hospital:</span>{" "}
+                          <span className="text-[#8F8C8C]"><LocalizedText text={"Hospital:"} leading={""} trailing={""} /></span>{" "}
                           {doctor.hospital || "—"}
                         </div>
                         <div className="col-span-2">
-                          <span className="text-[#8F8C8C]">Joined:</span>{" "}
+                          <span className="text-[#8F8C8C]"><LocalizedText text={"Joined:"} leading={""} trailing={""} /></span>{" "}
                           {doctor.createdAt
                             ? new Date(doctor.createdAt).toLocaleDateString()
                             : "—"}
@@ -311,7 +300,7 @@ export default function DoctorManagement() {
             {pagination && (
               <div className="flex flex-col sm:flex-row items-center justify-between gap-3 border-t border-[#F0DCE4] px-4 sm:px-6 py-4">
                 <p className="text-xs text-[#8F8C8C] order-2 sm:order-1">
-                  Page {pagination.page} of {pagination.totalPages || 1}
+                  <LocalizedText text={"Page"} leading={""} trailing={" "} />{pagination.page} <LocalizedText text={"of"} leading={""} trailing={" "} />{pagination.totalPages || 1}
                 </p>
                 <div className="flex gap-2 order-1 sm:order-2 w-full sm:w-auto">
                   <button
@@ -320,15 +309,13 @@ export default function DoctorManagement() {
                     className="flex-1 sm:flex-none flex items-center justify-center gap-1 rounded-lg border border-[#F0DCE4] px-3 py-2 text-xs font-semibold text-[#3D3939] transition-colors hover:bg-[#FEF4F4] disabled:opacity-50"
                   >
                     <ChevronLeft className="h-4 w-4" />
-                    Previous
-                  </button>
+                    <LocalizedText text={"Previous"} leading={""} trailing={" "} /></button>
                   <button
                     onClick={() => setPage(page + 1)}
                     disabled={!pagination.hasNextPage}
                     className="flex-1 sm:flex-none flex items-center justify-center gap-1 rounded-lg border border-[#F0DCE4] px-3 py-2 text-xs font-semibold text-[#3D3939] transition-colors hover:bg-[#FEF4F4] disabled:opacity-50"
                   >
-                    Next
-                    <ChevronRight className="h-4 w-4" />
+                    <LocalizedText text={"Next"} leading={""} trailing={" "} /><ChevronRight className="h-4 w-4" />
                   </button>
                 </div>
               </div>

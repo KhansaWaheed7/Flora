@@ -1,23 +1,18 @@
+import LocalizedText from "../../components/common/LocalizedText";
+import { useEffect, useState } from "react";
+import { useAuth } from "../../context/AuthContext";
 import AdminLayout from "../../layouts/AdminLayout";
-import { Settings as SettingsIcon } from "lucide-react";
-
-export default function Settings() {
-  return (
-    <AdminLayout title="Admin Settings" subtitle="Manage admin profile and preferences">
-      <div className="rounded-2xl bg-white p-12 shadow-[0_4px_14px_rgba(0,0,0,0.04)] ring-1 ring-black/5 text-center">
-        <div className="flex justify-center mb-4">
-          <div className="h-16 w-16 rounded-full bg-[#FEE4EB] flex items-center justify-center">
-            <SettingsIcon className="h-8 w-8 text-[#F33B7D]" />
-          </div>
-        </div>
-        <h2 className="text-lg font-semibold text-[#0D0D0D] mb-2">Admin Settings Coming Soon</h2>
-        <p className="text-sm text-[#8F8C8C] max-w-md mx-auto">
-          Backend endpoints for admin settings are not implemented yet. This feature will allow admins to manage their profile, change password, and configure preferences.
-        </p>
-        <p className="text-xs text-[#B8AEB2] mt-4">
-          Status: Pending backend development
-        </p>
-      </div>
-    </AdminLayout>
-  );
+import api from "../../api/axios";
+import { ShieldCheck, ClipboardList, Clock3, UserRound, RefreshCw } from "lucide-react";
+export default function Settings(){
+ const {user}=useAuth(); const [logs,setLogs]=useState([]); const [loading,setLoading]=useState(true); const [error,setError]=useState("");
+ const load=async()=>{try{setLoading(true);const r=await api.get("/admin/audit-logs",{params:{page:1,limit:20}});const d=r.data?.data||r.data;setLogs(d.logs||[]);}catch(e){setError(e.response?.data?.message||"Could not load admin activity.");}finally{setLoading(false);}};
+ useEffect(()=>{load();},[]);
+ return <AdminLayout title="Admin Settings" subtitle="Account information, access and administrative activity.">
+ <div className="grid gap-5 xl:grid-cols-[.8fr_1.2fr]">
+ <div className="space-y-4"><section className="rounded-2xl bg-white p-6 shadow-sm ring-1 ring-[#F0DCE4]"><div className="flex items-center gap-3"><div className="grid h-12 w-12 place-items-center rounded-full bg-[#FCE8EF] text-lg font-bold text-[#D84D7C]">{user?.fullName?.[0]?.toUpperCase()||"A"}</div><div><h2 className="font-semibold text-[#49343D]"><LocalizedText text={"Administrator profile"} leading={""} trailing={""} /></h2><p className="text-xs text-[#A18D95]"><LocalizedText text={"Signed-in account"} leading={""} trailing={""} /></p></div></div><div className="mt-6 space-y-4"><div><p className="text-xs text-[#A18D95]"><LocalizedText text={"Full name"} leading={""} trailing={""} /></p><p className="mt-1 text-sm font-medium text-[#49343D]">{user?.fullName||"Administrator"}</p></div><div><p className="text-xs text-[#A18D95]"><LocalizedText text={"Email address"} leading={""} trailing={""} /></p><p className="mt-1 break-all text-sm font-medium text-[#49343D]">{user?.email||"—"}</p></div><div><p className="text-xs text-[#A18D95]"><LocalizedText text={"Role"} leading={""} trailing={""} /></p><p className="mt-1 inline-flex items-center gap-1.5 rounded-full bg-[#FCE8EF] px-3 py-1 text-xs font-semibold capitalize text-[#C44E78]"><ShieldCheck size={14}/> {user?.role||"admin"}</p></div></div></section>
+ <section className="rounded-2xl bg-[#FFF6F9] p-5 ring-1 ring-[#F2D9E3]"><div className="flex gap-3"><ShieldCheck className="shrink-0 text-[#D85C86]"/><div><h3 className="text-sm font-semibold text-[#684B57]"><LocalizedText text={"Protected admin access"} leading={""} trailing={""} /></h3><p className="mt-1 text-xs leading-5 text-[#967B86]"><LocalizedText text={"Administrative pages and actions are restricted to authenticated administrator accounts. For security, this portal does not expose patient conversations."} leading={""} trailing={""} /></p></div></div></section></div>
+ <section id="activity" className="rounded-2xl bg-white p-6 shadow-sm ring-1 ring-[#F0DCE4]"><div className="mb-5 flex items-center justify-between"><div><div className="flex items-center gap-2"><ClipboardList className="text-[#D85C86]"/><h2 className="font-semibold text-[#49343D]"><LocalizedText text={"Administrative activity"} leading={""} trailing={""} /></h2></div><p className="mt-1 text-xs text-[#A18D95]"><LocalizedText text={"Recent account and verification actions"} leading={""} trailing={""} /></p></div><button onClick={load} className="rounded-xl border border-[#F0DCE4] p-2 text-[#8C6C7A] hover:bg-[#FFF7FA]" aria-label="Refresh activity"><RefreshCw size={16}/></button></div>
+ {error&&<p className="mb-3 rounded-xl bg-red-50 p-3 text-sm text-red-700">{error}</p>}{loading?<p className="py-12 text-center text-sm text-[#A18D95]"><LocalizedText text={"Loading activity…"} leading={""} trailing={""} /></p>:!logs.length?<p className="py-12 text-center text-sm text-[#A18D95]"><LocalizedText text={"No administrative actions recorded yet."} leading={""} trailing={""} /></p>:<div className="divide-y divide-[#F7EAF0]">{logs.map((log)=><div key={log._id} className="flex gap-3 py-3"><span className="mt-0.5 grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-[#FFF1F5] text-[#D85C86]"><Clock3 size={16}/></span><div className="min-w-0 flex-1"><p className="text-sm font-medium text-[#59434D]">{(log.action||"ADMIN_ACTION").replaceAll("_"," ").toLowerCase().replace(/\b\w/g,c=>c.toUpperCase())}</p><p className="mt-0.5 text-xs text-[#A18D95]">{log.targetUser?.fullName||"Account"} · {log.details||"Administrative update"}</p><p className="mt-1 text-[11px] text-[#B09DA5]">{log.createdAt?new Date(log.createdAt).toLocaleString():"—"} <LocalizedText text={"· by"} leading={""} trailing={" "} />{log.admin?.fullName||"Admin"}</p></div></div>)}</div>}</section>
+ </div></AdminLayout>
 }

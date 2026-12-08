@@ -1,3 +1,4 @@
+import LocalizedText from "../../../components/common/LocalizedText";
 import React, { useState } from "react";
 import { Mail, Mail as MailIcon, ShieldCheck } from "lucide-react";
 import { Link, useNavigate } from "react-router-dom";
@@ -65,15 +66,13 @@ const handleSubmit = async (e) => {
           <MailIcon className="h-5 w-5 text-[#F33B7D]" />
         </div>
         <h2 className="text-center font-display text-xl font-semibold text-[#0D0D0D]">
-          Reset Password Link
-        </h2>
+          <LocalizedText text={"Reset Password Link"} leading={""} trailing={" "} /></h2>
         <p className="mt-1 text-center text-sm text-[#8F8C8C]">
-          Enter the email address associated with your account.
-        </p>
+          <LocalizedText text={"Enter the email address associated with your account."} leading={""} trailing={" "} /></p>
 
         <form className="mt-6 space-y-4" onSubmit={handleSubmit}>
           <div>
-            <Label>Email</Label>
+            <Label><LocalizedText text={"Email"} leading={""} trailing={""} /></Label>
             <TextField
             icon={Mail}
             type="email"
@@ -83,15 +82,13 @@ const handleSubmit = async (e) => {
             placeholder="Enter your email"/>
           </div>
 
-          <Button type="submit">Send Reset Link</Button>
+          <Button type="submit"><LocalizedText text={"Send Reset Link"} leading={""} trailing={""} /></Button>
         </form>
 
         <div className="mt-5 flex items-start gap-2 rounded-xl bg-[#FEE4EB] p-3">
           <ShieldCheck className="mt-0.5 h-4 w-4 flex-shrink-0 text-[#F33B7D]" />
           <p className="text-xs text-[#3D3939]">
-            For your security, we will send the reset link to your
-            registered email address only.
-          </p>
+            <LocalizedText text={"For your security, we will send the reset link to your\r\n            registered email address only."} leading={""} trailing={" "} /></p>
         </div>
       </AuthSplitLayout>
     </>

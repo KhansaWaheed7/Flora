@@ -1,3 +1,4 @@
+import LocalizedText from "../../components/common/LocalizedText";
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import PageLayout from "../../layouts/PageLayout";
@@ -117,7 +118,7 @@ export default function LogPeriod() {
     >
       {checkingPregnancy ? (
         <div className="mx-auto max-w-2xl rounded-2xl bg-white p-8 text-center shadow-[0_4px_14px_rgba(0,0,0,0.04)] ring-1 ring-black/5">
-          <p className="text-sm text-[#8F8C8C]">Checking your tracking status...</p>
+          <p className="text-sm text-[#8F8C8C]"><LocalizedText text={"Checking your tracking status..."} leading={""} trailing={""} /></p>
         </div>
       ) : pregnancyActive ? (
         <div className="mx-auto max-w-2xl rounded-2xl bg-white p-8 text-center shadow-[0_4px_14px_rgba(0,0,0,0.04)] ring-1 ring-black/5">
@@ -125,18 +126,14 @@ export default function LogPeriod() {
             <span className="text-2xl">♥</span>
           </div>
           <h2 className="mt-5 font-display text-xl font-semibold text-[#0D0D0D]">
-            Period Logging Is Paused
-          </h2>
+            <LocalizedText text={"Period Logging Is Paused"} leading={""} trailing={" "} /></h2>
           <p className="mx-auto mt-2 max-w-md text-sm leading-6 text-[#8F8C8C]">
-            You have an active pregnancy. Menstrual-cycle logging and predictions
-            are paused until the pregnancy tracker is ended. Your old cycle history remains available.
-          </p>
+            <LocalizedText text={"You have an active pregnancy. Menstrual-cycle logging and predictions\n            are paused until the pregnancy tracker is ended. Your old cycle history remains available."} leading={""} trailing={" "} /></p>
           <Link
             to="/pregnancy"
             className="mt-5 inline-flex rounded-full bg-[#F33B7D] px-5 py-2.5 text-sm font-semibold text-white"
           >
-            View Pregnancy
-          </Link>
+            <LocalizedText text={"View Pregnancy"} leading={""} trailing={" "} /></Link>
         </div>
       ) : (
       <form onSubmit={handleSubmit} className="mx-auto max-w-2xl space-y-4">
@@ -149,13 +146,11 @@ export default function LogPeriod() {
         {/* Period Dates */}
         <div className="rounded-2xl bg-white p-5 shadow-[0_4px_14px_rgba(0,0,0,0.04)] ring-1 ring-black/5">
           <h2 className="mb-4 font-display text-sm font-semibold text-[#0D0D0D]">
-  1. Period Dates
-</h2>
+  <LocalizedText text={"1. Period Dates"} leading={""} trailing={" "} /></h2>
           <div className="grid grid-cols-2 gap-4">
             <div>
               <label className="mb-1.5 block text-xs font-semibold text-[#3D3939]">
-  Start Date
-</label>
+  <LocalizedText text={"Start Date"} leading={""} trailing={" "} /></label>
               <input
                 type="date"
                 value={periodStart}
@@ -165,10 +160,9 @@ export default function LogPeriod() {
             </div>
             <div>
               <label className="mb-1.5 block text-xs font-semibold text-[#3D3939]">
-  End Date{" "}
+  <LocalizedText text={"End Date"} leading={""} trailing={""} />{" "}
   <span className="font-normal text-[#B8AEB2]">
-    (Optional)
-  </span>
+    <LocalizedText text={"(Optional)"} leading={""} trailing={" "} /></span>
 </label>
 
               <input
@@ -178,15 +172,12 @@ export default function LogPeriod() {
                 className="w-full rounded-xl border border-[#F0DCE4] bg-[#FEFAFB] px-3.5 py-2.5 text-sm text-[#0D0D0D] outline-none focus:border-[#F33B7D] focus:ring-2 focus:ring-[#F33B7D]/15"
               />
               <p className="mt-3 text-xs text-[#8F8C8C]">
-  You can log your period as soon as it starts.
-  Add the end date when your period finishes.
-</p>
+  <LocalizedText text={"You can log your period as soon as it starts.\n  Add the end date when your period finishes."} leading={""} trailing={" "} /></p>
             </div>
           </div>
           {periodLength && (
             <p className="mt-3 text-xs font-semibold text-[#F33B7D]">
-              Period Length: {periodLength} Days
-            </p>
+              <LocalizedText text={"Period Length:"} leading={""} trailing={" "} />{periodLength} <LocalizedText text={"Days"} leading={""} trailing={" "} /></p>
           )}
         </div>
 
@@ -194,15 +185,13 @@ export default function LogPeriod() {
         <div className="rounded-2xl bg-white p-5 shadow-[0_4px_14px_rgba(0,0,0,0.04)] ring-1 ring-black/5">
           <div className="mb-4 flex items-center justify-between">
             <h2 className="font-display text-sm font-semibold text-[#0D0D0D]">
-              2. Symptoms
-            </h2>
+              <LocalizedText text={"2. Symptoms"} leading={""} trailing={" "} /></h2>
             <button
               type="button"
               onClick={() => setSymptoms([])}
               className="text-xs font-semibold text-[#F33B7D]"
             >
-              Clear All
-            </button>
+              <LocalizedText text={"Clear All"} leading={""} trailing={" "} /></button>
           </div>
           <div className="flex flex-wrap gap-2">
             {symptomOptions.map((symptom) => {
@@ -228,8 +217,8 @@ export default function LogPeriod() {
         {/* Notes */}
         <div className="rounded-2xl bg-white p-5 shadow-[0_4px_14px_rgba(0,0,0,0.04)] ring-1 ring-black/5">
           <h2 className="mb-4 font-display text-sm font-semibold text-[#0D0D0D]">
-            3. Notes{" "}
-            <span className="font-normal text-[#B8AEB2]">(Optional)</span>
+            <LocalizedText text={"3. Notes"} leading={""} trailing={""} />{" "}
+            <span className="font-normal text-[#B8AEB2]"><LocalizedText text={"(Optional)"} leading={""} trailing={""} /></span>
           </h2>
           <textarea
             value={notes}

@@ -267,3 +267,28 @@ exports.suspendDoctor = asyncHandler(async (req, res) => {
     )
   );
 });
+
+exports.getConsultationOverview = asyncHandler(async (req, res) => {
+  const { getConsultationOverview } = require("../services/admin.service");
+  const data = await getConsultationOverview();
+  res.status(200).json(new ApiResponse(200, "Consultation overview fetched successfully.", data));
+});
+
+exports.broadcastNotification = asyncHandler(async (req, res) => {
+  const { title, message, priority, audience } = req.body;
+  if (!title?.trim() || !message?.trim()) {
+    return res.status(400).json(new ApiResponse(400, "Title and message are required.", null));
+  }
+  if (title.trim().length > 120 || message.trim().length > 1000) {
+    return res.status(400).json(new ApiResponse(400, "Title or message exceeds the allowed length.", null));
+  }
+  if (! ["normal", "high", "low"].includes(priority || "normal")) {
+    return res.status(400).json(new ApiResponse(400, "Invalid notification priority.", null));
+  }
+  if (!["all", "patients", "doctors"].includes(audience || "all")) {
+    return res.status(400).json(new ApiResponse(400, "Invalid notification audience.", null));
+  }
+  const { broadcastNotification } = require("../services/admin.service");
+  const result = await broadcastNotification({ title, message, priority, audience });
+  res.status(201).json(new ApiResponse(201, "System notification sent successfully.", result));
+});

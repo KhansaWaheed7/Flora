@@ -1,3 +1,4 @@
+import LocalizedText from "../../components/common/LocalizedText";
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import {
@@ -224,15 +225,13 @@ export default function MedicalReportsPage() {
               active={activeFilter === "all"}
               onClick={() => setActiveFilter("all")}
             >
-              All
-            </FilterButton>
+              <LocalizedText text={"All"} leading={""} trailing={" "} /></FilterButton>
 
             <FilterButton
               active={activeFilter === "completed"}
               onClick={() => setActiveFilter("completed")}
             >
-              Completed
-            </FilterButton>
+              <LocalizedText text={"Completed"} leading={""} trailing={" "} /></FilterButton>
           </div>
 
           <div className="flex flex-col gap-3 sm:flex-row">
@@ -254,15 +253,13 @@ export default function MedicalReportsPage() {
               className="flex items-center justify-center gap-2 rounded-xl bg-[#F33B7D] px-5 py-3 text-sm font-semibold text-white shadow-md shadow-[#F33B7D]/20 transition hover:bg-[#E72E70]"
             >
               <Upload className="h-4 w-4" />
-              Upload Report
-            </button>
+              <LocalizedText text={"Upload Report"} leading={""} trailing={" "} /></button>
           </div>
         </div>
 
         {loading && (
           <div className="mt-8 rounded-2xl bg-white p-10 text-center text-sm text-[#8F8C8C]">
-            Loading reports...
-          </div>
+            <LocalizedText text={"Loading reports..."} leading={""} trailing={" "} /></div>
         )}
 
         {!loading && error && (
@@ -274,8 +271,7 @@ export default function MedicalReportsPage() {
               onClick={() => loadReports(pagination.page)}
               className="mt-3 text-sm font-semibold text-[#F33B7D]"
             >
-              Try again
-            </button>
+              <LocalizedText text={"Try again"} leading={""} trailing={" "} /></button>
           </div>
         )}
 
@@ -284,12 +280,10 @@ export default function MedicalReportsPage() {
             <FileText className="mx-auto h-10 w-10 text-[#F5A0BE]" />
 
             <h2 className="mt-3 font-semibold text-[#2F2B2B]">
-              No reports found
-            </h2>
+              <LocalizedText text={"No reports found"} leading={""} trailing={" "} /></h2>
 
             <p className="mt-1 text-sm text-[#8F8C8C]">
-              Upload your first medical report to analyze it.
-            </p>
+              <LocalizedText text={"Upload your first medical report to analyze it."} leading={""} trailing={" "} /></p>
           </div>
         )}
 
@@ -318,9 +312,7 @@ export default function MedicalReportsPage() {
 
             <div className="mt-6 flex items-center justify-between">
               <p className="text-sm text-[#8F8C8C]">
-                {pagination.total} report
-                {pagination.total === 1 ? "" : "s"} in total
-              </p>
+                {pagination.total} <LocalizedText text={"report"} leading={""} trailing={" "} />{pagination.total === 1 ? "" : "s"} <LocalizedText text={"in total"} leading={""} trailing={" "} /></p>
 
               <div className="flex gap-2">
                 <button
@@ -331,8 +323,7 @@ export default function MedicalReportsPage() {
                   }
                   className="rounded-lg border border-[#F0DCE4] bg-white px-4 py-2 text-sm disabled:cursor-not-allowed disabled:opacity-40"
                 >
-                  Previous
-                </button>
+                  <LocalizedText text={"Previous"} leading={""} trailing={" "} /></button>
 
                 <button
                   type="button"
@@ -342,8 +333,7 @@ export default function MedicalReportsPage() {
                   }
                   className="rounded-lg border border-[#F0DCE4] bg-white px-4 py-2 text-sm disabled:cursor-not-allowed disabled:opacity-40"
                 >
-                  Next
-                </button>
+                  <LocalizedText text={"Next"} leading={""} trailing={" "} /></button>
               </div>
             </div>
           </>
@@ -394,7 +384,7 @@ function ReportCard({
           </h3>
 
           <p className="mt-1 text-xs text-[#8F8C8C]">
-            Uploaded {formatDate(report.createdAt)} ·{" "}
+            <LocalizedText text={"Uploaded"} leading={""} trailing={" "} />{formatDate(report.createdAt)} ·{" "}
             {formatFileSize(report.fileSize)}
           </p>
         </div>
@@ -418,8 +408,7 @@ function ReportCard({
           onClick={onView}
           className="flex-1 rounded-xl border border-[#F0DCE4] px-4 py-2.5 text-sm font-semibold text-[#F33B7D] transition hover:bg-[#FFF0F5]"
         >
-          View Report
-        </button>
+          <LocalizedText text={"View Report"} leading={""} trailing={" "} /></button>
 
         <div className="relative">
           <button
@@ -442,8 +431,7 @@ function ReportCard({
                 className="flex w-full items-center gap-2 rounded-lg px-3 py-2 text-left text-sm text-[#3D3939] hover:bg-[#FFF0F5]"
               >
                 <FileText className="h-4 w-4" />
-                View Report
-              </button>
+                <LocalizedText text={"View Report"} leading={""} trailing={" "} /></button>
 
               <button
                 type="button"
@@ -451,8 +439,7 @@ function ReportCard({
                 className="flex w-full items-center gap-2 rounded-lg px-3 py-2 text-left text-sm text-red-500 hover:bg-red-50"
               >
                 <Trash2 className="h-4 w-4" />
-                Delete Report
-              </button>
+                <LocalizedText text={"Delete Report"} leading={""} trailing={" "} /></button>
             </div>
           )}
         </div>
@@ -524,13 +511,10 @@ function DeleteConfirmationModal({
           id="delete-report-title"
           className="mt-5 text-xl font-semibold text-[#2F2B2B]"
         >
-          Delete this report?
-        </h2>
+          <LocalizedText text={"Delete this report?"} leading={""} trailing={" "} /></h2>
 
         <p className="mt-2 text-sm leading-6 text-[#8F8C8C]">
-          This action cannot be undone. The report and its analysis
-          will be permanently deleted.
-        </p>
+          <LocalizedText text={"This action cannot be undone. The report and its analysis\r\n          will be permanently deleted."} leading={""} trailing={" "} /></p>
 
         <p className="mt-3 truncate rounded-lg bg-[#F9F7F8] px-3 py-2 text-xs font-medium text-[#6F6A6B]">
           {report.fileName}
@@ -543,8 +527,7 @@ function DeleteConfirmationModal({
             disabled={deleting}
             className="rounded-xl border border-[#F33B7D] px-4 py-3 text-sm font-semibold text-[#F33B7D] transition hover:bg-[#FFF0F5] disabled:opacity-50"
           >
-            Cancel
-          </button>
+            <LocalizedText text={"Cancel"} leading={""} trailing={" "} /></button>
 
           <button
             type="button"

@@ -1,5 +1,7 @@
+import LocalizedText from "../../components/common/LocalizedText";
 import { useEffect, useRef, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
+import toast from "react-hot-toast";
 import {
   Send,
   Paperclip,
@@ -16,6 +18,8 @@ import { useAuth } from "../../context/AuthContext";
 import {
   getMyRequests,
   getChatMessages,
+  sendChatMessage,
+  markChatMessagesAsRead,
   sendChatAttachment,
   getChatAttachment,
 } from "../../services/chat.service";
@@ -23,6 +27,20 @@ import {
 // --------------------------------------------------
 // Helpers
 // --------------------------------------------------
+
+const getBrowserPreviewMimeType = (attachment, blob) => {
+  const extension = attachment?.originalName?.split(".").pop()?.toLowerCase();
+  const mimeTypes = {
+    pdf: "application/pdf", png: "image/png", jpg: "image/jpeg",
+    jpeg: "image/jpeg", gif: "image/gif", webp: "image/webp",
+    txt: "text/plain", html: "text/html", htm: "text/html",
+    csv: "text/csv", json: "application/json",
+  };
+  const reportedType = attachment?.mimeType || blob?.type;
+  if (reportedType && reportedType !== "application/octet-stream") return reportedType;
+  return mimeTypes[extension] || reportedType || "application/octet-stream";
+};
+
 
 function Avatar({ name, image, size = "h-9 w-9" }) {
   const initials =
@@ -123,6 +141,7 @@ export default function ChatWithDoctor() {
   const [otherTyping, setOtherTyping] = useState(false);
 
   const messagesEndRef = useRef(null);
+  const messagesContainerRef = useRef(null);
   const fileInputRef = useRef(null);
   const typingTimeoutRef = useRef(null);
 
@@ -159,6 +178,11 @@ export default function ChatWithDoctor() {
         if (!mounted) return;
 
         setMessages(history || []);
+
+        // Mark existing doctor messages as read even when Socket.IO is offline.
+        await markChatMessagesAsRead(id).catch((readError) => {
+          console.error("Failed to mark messages as read:", readError);
+        });
       } catch (error) {
         console.error("Failed to load chat:", error);
       } finally {
@@ -177,17 +201,23 @@ export default function ChatWithDoctor() {
     };
   }, [id]);
 
+  // -----------------------------------------------
   // --------------------------------------------------
-  // Scroll to bottom
-  // --------------------------------------------------
+// Automatically scroll to latest message
+// --------------------------------------------------
 
-  useEffect(() => {
-    setTimeout(() => {
-      messagesEndRef.current?.scrollIntoView({
-        behavior: "smooth",
-      });
-    }, 50);
-  }, [messages]);
+useEffect(() => {
+  const container = messagesContainerRef.current;
+
+  if (!container) return;
+
+  requestAnimationFrame(() => {
+    container.scrollTo({
+      top: container.scrollHeight,
+      behavior: "smooth",
+    });
+  });
+}, [messages, loading]);
 
   // --------------------------------------------------
   // Socket
@@ -200,8 +230,8 @@ export default function ChatWithDoctor() {
 
     socket.emit("join-chat", id);
 
-    socket.emit("mark-read", {
-      chatId: id,
+    markChatMessagesAsRead(id).catch((error) => {
+      console.error("Failed to mark messages as read:", error);
     });
 
     const handleNewMessage = (message) => {
@@ -240,8 +270,8 @@ export default function ChatWithDoctor() {
         });
       }
 
-      socket.emit("mark-read", {
-        chatId: id,
+      markChatMessagesAsRead(id).catch((error) => {
+        console.error("Failed to mark incoming message as read:", error);
       });
     };
 
@@ -330,28 +360,36 @@ export default function ChatWithDoctor() {
   // Send text message
   // --------------------------------------------------
 
-  const handleSendMessage = () => {
-    if (
-      !draft.trim() ||
-      !socket ||
-      !connected ||
-      sending
-    ) {
-      return;
-    }
-
+  const handleSendMessage = async () => {
     const messageText = draft.trim();
 
-    setDraft("");
+    // Use the authenticated REST API to send. Socket.IO is only responsible
+    // for live updates, so a temporary socket disconnect cannot disable send.
+    if (!messageText || sending) return;
 
-    socket.emit("stop-typing", {
-      chatId: id,
-    });
+    try {
+      setSending(true);
+      const newMessage = await sendChatMessage(id, messageText);
 
-    socket.emit("send-message", {
-      chatId: id,
-      message: messageText,
-    });
+      if (newMessage) {
+        setMessages((prev) => {
+          if (newMessage._id && prev.some((item) => item?._id?.toString() === newMessage._id.toString())) {
+            return prev;
+          }
+          return [...prev, newMessage];
+        });
+      }
+
+      setDraft("");
+      socket?.emit("stop-typing", { chatId: id });
+    } catch (error) {
+      console.error("Failed to send message:", error);
+      toast.error(
+        error?.response?.data?.message || "Message could not be sent."
+      );
+    } finally {
+      setSending(false);
+    }
   };
 
   // --------------------------------------------------
@@ -406,7 +444,8 @@ export default function ChatWithDoctor() {
 
       const response = await sendChatAttachment(
         id,
-        selectedFile
+        selectedFile,
+        draft.trim()
       );
 
       const newMessage =
@@ -432,6 +471,7 @@ export default function ChatWithDoctor() {
       }
 
       removeSelectedFile();
+      setDraft("");
     } catch (error) {
       console.error(
         "Failed to send attachment:",
@@ -447,27 +487,44 @@ export default function ChatWithDoctor() {
   // --------------------------------------------------
 
   const handleOpenAttachment = async (message) => {
-    if (!message?._id) return;
+    if (!message?._id || !id) return;
+
+    // Open the tab synchronously during the click so the browser does not
+    // block it as a popup after the attachment request completes.
+    const newTab = window.open("about:blank", "_blank");
+
+    if (!newTab) {
+      console.error("Please allow pop-ups to open chat attachments.");
+      return;
+    }
+
+    newTab.document.title = "Opening attachment...";
+    newTab.document.body.innerHTML =
+      '<p style="font-family:Arial,sans-serif;padding:24px">Opening attachment...</p>';
 
     try {
       setOpeningAttachment(message._id);
 
-      const blob = await getChatAttachment(
-        message._id
+      // The endpoint requires both the chat ID and message ID.
+      const downloadedBlob = await getChatAttachment(id, message._id);
+      const previewType = getBrowserPreviewMimeType(
+        message.attachment,
+        downloadedBlob
       );
-
+      // Give the browser the correct inline MIME type instead of a generic
+      // binary type that can trigger an automatic download.
+      const blob = new Blob([downloadedBlob], { type: previewType });
       const url = URL.createObjectURL(blob);
+      newTab.location.replace(url);
 
-      window.open(url, "_blank");
-
-      setTimeout(() => {
-        URL.revokeObjectURL(url);
-      }, 60000);
+      // Keep the object URL alive while the browser reads the file.
+      setTimeout(() => URL.revokeObjectURL(url), 5 * 60 * 1000);
     } catch (error) {
-      console.error(
-        "Failed to open attachment:",
-        error
-      );
+      console.error("Failed to open attachment:", error);
+      if (!newTab.closed) {
+        newTab.document.body.innerHTML =
+          '<p style="font-family:Arial,sans-serif;color:#dc2626;padding:24px">Failed to open attachment. Please close this tab and try again.</p>';
+      }
     } finally {
       setOpeningAttachment(null);
     }
@@ -505,15 +562,13 @@ export default function ChatWithDoctor() {
       >
         <div className="min-h-[70vh] flex flex-col items-center justify-center">
           <p className="text-gray-600 mb-4">
-            Consultation not found.
-          </p>
+            <LocalizedText text={"Consultation not found."} leading={""} trailing={" "} /></p>
 
           <button
-            onClick={() => navigate("/chat")}
-            className="px-5 py-2 rounded-lg bg-[#F33B7D] text-white hover:bg-[#E83270]"
-          >
-            Back to Chat
-          </button>
+  onClick={() => navigate("/chat/my-consultations")}
+  className="px-5 py-2 rounded-lg bg-[#F33B7D] text-white hover:bg-[#E83270]"
+>
+  <LocalizedText text={"Back to My Consultations"} leading={""} trailing={" "} /></button>
         </div>
       </PageLayout>
     );
@@ -553,15 +608,14 @@ export default function ChatWithDoctor() {
           <div className="flex items-center gap-3 px-5 py-4 border-b border-[#F4DCE6] bg-[#FFF9FB]">
 
             <button
-              onClick={() => navigate("/chat")}
-              className="group flex items-center gap-1.5 rounded-full border border-[#F4DCE6] bg-white px-3 py-2 text-sm font-medium text-[#3D3939] shadow-sm transition hover:border-[#F33B7D] hover:bg-[#FFF1F6] hover:text-[#F33B7D] active:scale-95"
-            >
-              <ArrowLeft
-                size={16}
-                className="transition-transform group-hover:-translate-x-0.5"
-              />
-
-            </button>
+  onClick={() => navigate("/chat/my-consultations")}
+  className="group flex items-center gap-1.5 rounded-full border border-[#F4DCE6] bg-white px-3 py-2 text-sm font-medium text-[#3D3939] shadow-sm transition hover:border-[#F33B7D] hover:bg-[#FFF1F6] hover:text-[#F33B7D] active:scale-95"
+>
+  <ArrowLeft
+    size={16}
+    className="transition-transform group-hover:-translate-x-0.5"
+  />
+</button>
 
             {/* Clickable doctor: avatar + name → profile */}
             <button
@@ -593,7 +647,10 @@ export default function ChatWithDoctor() {
           </div>
 
           {/* Messages */}
-          <div className="h-[60vh] overflow-y-auto px-5 py-5 bg-[#FFF9FB]">
+          <div
+  ref={messagesContainerRef}
+  className="h-[60vh] overflow-y-auto px-5 py-5 bg-[#FFF9FB]"
+>
 
             {messages.length === 0 ? (
               <div className="h-full flex items-center justify-center">
@@ -608,12 +665,10 @@ export default function ChatWithDoctor() {
                   </div>
 
                   <p className="font-medium text-[#3D3939]">
-                    Start your conversation
-                  </p>
+                    <LocalizedText text={"Start your conversation"} leading={""} trailing={" "} /></p>
 
                   <p className="text-sm text-gray-500 mt-1">
-                    Send a message to your doctor.
-                  </p>
+                    <LocalizedText text={"Send a message to your doctor."} leading={""} trailing={" "} /></p>
 
                 </div>
 
@@ -672,7 +727,7 @@ export default function ChatWithDoctor() {
                         key={message._id}
                         className="flex justify-center my-4"
                       >
-                        <div className="bg-[#FDECF3] text-[#8C6B77] text-xs px-4 py-2 rounded-full">
+                        <div data-no-translate className="bg-[#FDECF3] text-[#8C6B77] text-xs px-4 py-2 rounded-full">
                           {message.message ||
                             "System message"}
                         </div>
@@ -695,6 +750,7 @@ export default function ChatWithDoctor() {
                     >
 
                       <div
+                        data-no-translate
                         className={`max-w-[75%] rounded-2xl px-4 py-2.5 text-sm shadow-sm ${
                           isMine
                             ? "bg-[#F33B7D] text-white rounded-br-md"
@@ -744,7 +800,7 @@ export default function ChatWithDoctor() {
 
                         {/* Message */}
                         {message.message && (
-                          <p className="whitespace-pre-wrap break-words">
+                          <p data-translate-dynamic className="whitespace-pre-wrap break-words">
                             {message.message}
                           </p>
                         )}
@@ -892,7 +948,6 @@ export default function ChatWithDoctor() {
                   onClick={handleSendMessage}
                   disabled={
                     !draft.trim() ||
-                    !connected ||
                     sending
                   }
                   className="h-11 w-11 flex-shrink-0 rounded-xl bg-[#F33B7D] text-white flex items-center justify-center hover:bg-[#E83270] disabled:opacity-50 transition"
@@ -904,9 +959,7 @@ export default function ChatWithDoctor() {
             </div>
 
             <p className="text-[10px] text-gray-400 mt-2 px-1">
-              Press Enter to send • Shift + Enter for
-              a new line
-            </p>
+              <LocalizedText text={"Press Enter to send • Shift + Enter for\n              a new line"} leading={""} trailing={" "} /></p>
 
           </div>
 

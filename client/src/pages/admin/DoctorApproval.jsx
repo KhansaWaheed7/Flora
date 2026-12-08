@@ -1,3 +1,4 @@
+import LocalizedText from "../../components/common/LocalizedText";
 import { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import AdminLayout from "../../layouts/AdminLayout";
@@ -70,7 +71,7 @@ export default function DoctorApproval() {
     return (
       <AdminLayout title="Doctor Approval" subtitle="Review and approve pending doctor applications">
         <div className="flex justify-center py-12">
-          <p className="text-sm text-[#8F8C8C]">Loading pending applications...</p>
+          <p className="text-sm text-[#8F8C8C]"><LocalizedText text={"Loading pending applications..."} leading={""} trailing={""} /></p>
         </div>
       </AdminLayout>
     );
@@ -87,7 +88,7 @@ export default function DoctorApproval() {
       <div className="rounded-2xl bg-white shadow-[0_4px_14px_rgba(0,0,0,0.04)] ring-1 ring-black/5 overflow-hidden">
         {doctors.length === 0 ? (
           <div className="flex items-center justify-center py-12">
-            <p className="text-sm text-[#8F8C8C]">No pending doctor applications</p>
+            <p className="text-sm text-[#8F8C8C]"><LocalizedText text={"No pending doctor applications"} leading={""} trailing={""} /></p>
           </div>
         ) : (
           <div className="divide-y divide-[#F0DCE4]">
@@ -118,7 +119,7 @@ export default function DoctorApproval() {
                       )}
                       <div className="flex items-center gap-2 text-xs text-[#8F8C8C]">
                         <Clock className="h-3 w-3" />
-                        Applied: {new Date(doctor.createdAt || Date.now()).toLocaleDateString()}
+                        <LocalizedText text={"Applied:"} leading={""} trailing={" "} />{new Date(doctor.createdAt || Date.now()).toLocaleDateString()}
                       </div>
                     </div>
                   </div>
@@ -129,8 +130,7 @@ export default function DoctorApproval() {
                       className="flex items-center gap-2 rounded-lg bg-[#8F8C8C] px-4 py-2 text-xs font-semibold text-white hover:bg-[#6B6B6B] transition-colors"
                     >
                       <Eye className="h-4 w-4" />
-                      View Details
-                    </Link>
+                      <LocalizedText text={"View Details"} leading={""} trailing={" "} /></Link>
                     <button
                       onClick={() => handleApprove(doctor._id)}
                       disabled={actionLoading[doctor._id] === "approve"}

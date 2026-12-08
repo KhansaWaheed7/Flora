@@ -1,3 +1,4 @@
+import LocalizedText from "../../components/common/LocalizedText";
 import { useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import { CheckCircle2, MessageSquareText } from "lucide-react";
@@ -66,7 +67,7 @@ export default function ConsultationClosed() {
   if (loading) {
     return (
       <PageLayout title="Consultation Closed" backTo="/chat/my-consultations">
-        <p className="text-sm text-[#8F8C8C]">Loading...</p>
+        <p className="text-sm text-[#8F8C8C]"><LocalizedText text={"Loading..."} leading={""} trailing={""} /></p>
       </PageLayout>
     );
   }
@@ -91,20 +92,17 @@ export default function ConsultationClosed() {
             <CheckCircle2 className="h-8 w-8 text-[#8F8C8C]" />
           </div>
           <h2 className="mt-4 font-display text-lg font-semibold text-[#0D0D0D]">
-            Consultation Closed
-          </h2>
+            <LocalizedText text={"Consultation Closed"} leading={""} trailing={" "} /></h2>
           <p className="mt-2 text-sm text-[#8F8C8C]">
-            This consultation has ended. You can still view your chat
-            history below, but no new messages can be sent.
-          </p>
+            <LocalizedText text={"This consultation has ended. You can still view your chat\r\n            history below, but no new messages can be sent."} leading={""} trailing={" "} /></p>
 
           <div className="mt-6 flex flex-col items-center gap-2 rounded-xl bg-[#FEF4F4] p-4">
             <Avatar name={doctor?.fullName} image={doctor?.profilePicture} />
             <p className="text-sm font-semibold text-[#0D0D0D]">
-              Dr. {doctor?.fullName}
+              <LocalizedText text={"Dr."} leading={""} trailing={" "} />{doctor?.fullName}
             </p>
             <p className="text-xs text-[#8F8C8C]">
-              Closed on {formatDateTime(consultation.closedAt)}
+              <LocalizedText text={"Closed on"} leading={""} trailing={" "} />{formatDateTime(consultation.closedAt)}
             </p>
           </div>
 
@@ -112,14 +110,12 @@ export default function ConsultationClosed() {
             onClick={() => navigate(`/chat/${id}`)}
             className="mt-6 flex w-full items-center justify-center gap-2 rounded-full bg-[#F33B7D] px-6 py-3 text-sm font-semibold text-white shadow-[0_14px_28px_-6px_rgba(243,59,125,0.5)] transition hover:-translate-y-0.5"
           >
-            <MessageSquareText className="h-4 w-4" /> View Chat History
-          </button>
+            <MessageSquareText className="h-4 w-4" /> <LocalizedText text={"View Chat History"} leading={""} trailing={" "} /></button>
           <button
             onClick={() => navigate("/chat/my-consultations")}
             className="mt-3 w-full rounded-full border border-[#F0DCE4] bg-white px-6 py-3 text-sm font-semibold text-[#3D3939] transition hover:bg-[#FEF4F4]"
           >
-            Back to Consultations
-          </button>
+            <LocalizedText text={"Back to Consultations"} leading={""} trailing={" "} /></button>
         </div>
       </div>
     </PageLayout>

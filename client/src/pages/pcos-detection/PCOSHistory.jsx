@@ -1,3 +1,4 @@
+import LocalizedText from "../../components/common/LocalizedText";
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { ChevronRight, ShieldCheck } from "lucide-react";
@@ -49,7 +50,7 @@ export default function PCOSHistory() {
       subtitle="View and track your past PCOS assessments."
     >
       <div className="mx-auto max-w-2xl space-y-3">
-        {loading && <p className="text-sm text-[#8F8C8C]">Loading...</p>}
+        {loading && <p className="text-sm text-[#8F8C8C]"><LocalizedText text={"Loading..."} leading={""} trailing={""} /></p>}
         {error && (
           <div className="rounded-xl bg-red-50 px-4 py-3 text-sm text-red-600">
             {error}
@@ -59,17 +60,14 @@ export default function PCOSHistory() {
           <div className="rounded-2xl bg-white p-8 text-center shadow-[0_4px_14px_rgba(0,0,0,0.04)] ring-1 ring-black/5">
             <ShieldCheck className="mx-auto h-8 w-8 text-[#F33B7D]" />
             <p className="mt-3 text-sm font-semibold text-[#0D0D0D]">
-              No assessments yet
-            </p>
+              <LocalizedText text={"No assessments yet"} leading={""} trailing={" "} /></p>
             <p className="mt-1 text-xs text-[#8F8C8C]">
-              Take your first PCOS assessment to see results here.
-            </p>
+              <LocalizedText text={"Take your first PCOS assessment to see results here."} leading={""} trailing={" "} /></p>
             <Link
               to="/pcos-detection"
               className="mt-4 inline-block rounded-full bg-[#F33B7D] px-6 py-2.5 text-sm font-semibold text-white"
             >
-              Start Assessment
-            </Link>
+              <LocalizedText text={"Start Assessment"} leading={""} trailing={" "} /></Link>
           </div>
         )}
 
@@ -97,7 +95,7 @@ export default function PCOSHistory() {
                     {a.risk}
                   </p>
                   <p className="text-xs text-[#8F8C8C]">
-                    Confidence: {Math.round(a.confidence)}%
+                    <LocalizedText text={"Confidence:"} leading={""} trailing={" "} />{Math.round(a.confidence)}%
                   </p>
                 </div>
               </div>
@@ -105,8 +103,7 @@ export default function PCOSHistory() {
                 <span
                   className={`rounded-full px-2.5 py-1 text-xs font-semibold ${colors.bg} ${colors.text}`}
                 >
-                  {Math.round(a.probability)}% Probability
-                </span>
+                  {Math.round(a.probability)}<LocalizedText text={"% Probability"} leading={""} trailing={" "} /></span>
                 <ChevronRight className="h-4 w-4 text-[#B8AEB2]" />
               </div>
             </Link>
@@ -116,9 +113,7 @@ export default function PCOSHistory() {
         {assessments.length > 0 && (
           <div className="rounded-xl bg-[#FEF4F4] p-3 text-center">
             <p className="text-xs text-[#8F8C8C]">
-              Regular assessments help you track your health progress over
-              time.
-            </p>
+              <LocalizedText text={"Regular assessments help you track your health progress over\r\n              time."} leading={""} trailing={" "} /></p>
           </div>
         )}
       </div>

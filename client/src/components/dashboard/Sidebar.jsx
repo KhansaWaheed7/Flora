@@ -1,4 +1,4 @@
-// Sidebar.jsx
+
 import { Link, useLocation } from "react-router-dom";
 import {
   Home,
@@ -13,7 +13,6 @@ import {
   Bell,
   User,
   Settings,
-  LogOut,
   ChevronDown,
   Dumbbell,
 } from "lucide-react";
@@ -22,6 +21,8 @@ import { useState, useEffect } from "react";
 import { getConversations } from "../../services/chat.service";
 import { useSocket } from "../../context/SocketContext";
 import Logo from "../../components/common/Logo";
+import LanguageSwitcher from "../common/LanguageSwitcher";
+import { useLanguage } from "../../context/LanguageContext";
 
 function NavItem({ icon: Icon, label, active, badge, path, onClick }) {
   return (
@@ -29,7 +30,7 @@ function NavItem({ icon: Icon, label, active, badge, path, onClick }) {
       to={path}
       onClick={onClick}
       className={`
-        flex items-center gap-3 rounded-xl px-3 py-2.5 
+        flex items-center gap-3 rounded-xl px-3 py-2.5
         text-sm font-medium transition-all duration-200
         ${
           active
@@ -43,7 +44,9 @@ function NavItem({ icon: Icon, label, active, badge, path, onClick }) {
           active ? "text-white" : "text-[#8F8C8C] group-hover:text-[#F33B7D]"
         }`}
       />
+
       <span className="flex-1">{label}</span>
+
       {Number(badge) > 0 && (
         <span
           className={`
@@ -64,9 +67,11 @@ export default function Sidebar({
   user = { name: "Sarah Khan" },
 }) {
   const location = useLocation();
+  const { t } = useLanguage();
 
   // Unread chat count
   const [unreadChatCount, setUnreadChatCount] = useState(0);
+
   // Unread notifications count
   const { unreadNotificationCount: unreadNotifCount } = useSocket();
 
@@ -98,31 +103,43 @@ export default function Sidebar({
     };
   }, []);
 
-
+  // Sidebar navigation items
   const navItems = [
-    { icon: Home, label: "Dashboard", path: "/dashboard" },
-    { icon: Repeat, label: "Cycle Tracker", path: "/cycle-tracker" },
-    { icon: Stethoscope, label: "PCOS Screening", path: "/pcos-detection" },
-    { icon: Baby, label: "Pregnancy", path: "/pregnancy" },
+    { icon: Home, label: t("common.dashboard"), path: "/dashboard" },
+    { icon: Repeat, label: t("patient.cycleTracker"), path: "/cycle-tracker" },
+    { icon: Stethoscope, label: t("patient.pcosScreening"), path: "/pcos-detection" },
+    { icon: Baby, label: t("patient.pregnancy"), path: "/pregnancy" },
     {
       icon: MessageCircle,
-      label: "Chat",
+      label: t("patient.chat"),
       badge: unreadChatCount,
-      path: "/chat",
+      path: "/chat/my-consultations",
     },
-    { icon: HeartHandshake, label: "Gynae Assistant", path: "/gynae-assistant" },
-    { icon: Apple, label: "Diet & Nutrition", path: "/diet-nutrition" },
-    { icon: Dumbbell, label: "Exercise", path: "/exercise" },
-    { icon: FileText, label: "Medical Reports", path: "/medical-reports" },
-    { icon: BookOpen, label: "Education", path: "/education" },
+    {
+      icon: HeartHandshake,
+      label: t("patient.gynaeAssistant"),
+      path: "/gynae-assistant",
+    },
+    {
+      icon: Apple,
+      label: t("patient.dietNutrition"),
+      path: "/diet-nutrition",
+    },
+    { icon: Dumbbell, label: t("patient.exercise"), path: "/exercise" },
+    {
+      icon: FileText,
+      label: t("patient.medicalReports"),
+      path: "/medical-reports",
+    },
+    { icon: BookOpen, label: t("patient.education"), path: "/education" },
     {
       icon: Bell,
-      label: "Notifications",
+      label: t("common.notifications"),
       badge: unreadNotifCount,
       path: "/notifications",
     },
-    { icon: User, label: "Profile", path: "/profile" },
-    { icon: Settings, label: "Settings", path: "/settings" },
+    { icon: User, label: t("common.profile"), path: "/profile" },
+    { icon: Settings, label: t("common.settings"), path: "/settings" },
   ];
 
   // Check if a path is active
@@ -130,6 +147,7 @@ export default function Sidebar({
     if (path === "/dashboard") {
       return location.pathname === "/dashboard";
     }
+
     return location.pathname.startsWith(path);
   };
 
@@ -172,18 +190,22 @@ export default function Sidebar({
             ))}
           </div>
 
-          {/* Talk to a Gynecologist */}
+          {/* {t("common.talkToGynecologist")} */}
           <div className="mt-4 rounded-2xl bg-[#F33B7D] p-4 text-white shadow-lg shadow-[#F33B7D]/30">
-            <p className="text-sm font-semibold">Talk to a Gynecologist</p>
-            <p className="mt-1 text-xs text-white/85">
-              Get expert advice for your health concerns
+            <p className="text-sm font-semibold">
+              {t("common.talkToGynecologist")}
             </p>
+
+            <p className="mt-1 text-xs text-white/85">
+              {t("common.expertAdvice")}
+            </p>
+
             <Link
-              to="/chat"
+              to="/chat/find-doctor"
               onClick={() => setSidebarOpen(false)}
               className="mt-3 block w-full rounded-full bg-white px-4 py-2 text-center text-xs font-semibold text-[#F33B7D] hover:bg-[#FEF4F4] transition-colors"
             >
-              Start Chat
+              {t("common.startChat")}
             </Link>
           </div>
         </div>
@@ -195,22 +217,19 @@ export default function Sidebar({
             <div className="relative flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-full bg-[#F33B7D] text-sm font-bold text-white">
               {(user?.fullName || user?.name || "U").charAt(0)}
             </div>
+
             <div className="flex-1 min-w-0">
               <p className="text-sm font-semibold text-[#0D0D0D]">
                 {user?.fullName || user?.name || "User"}
               </p>
             </div>
+
             <ChevronDown className="h-4 w-4 text-[#8F8C8C]" />
           </div>
 
-          {/* Light Mode & Language */}
-          <div className="flex items-center justify-between">
-            <span className="text-xs font-medium text-[#3D3939]">
-              Light Mode
-            </span>
-            <div className="flex items-center gap-3">
-              <span className="text-xs font-medium text-[#8F8C8C]">EN ▾</span>
-            </div>
+          <div className="flex items-center justify-between gap-2">
+            <span className="text-xs font-medium text-[#3D3939]">{t("common.lightMode")}</span>
+            <LanguageSwitcher compact />
           </div>
         </div>
       </aside>

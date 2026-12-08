@@ -1,3 +1,4 @@
+import LocalizedText from "../../components/common/LocalizedText";
 import { useEffect, useState } from "react";
 
 import { useNavigate } from "react-router-dom";
@@ -9,6 +10,7 @@ import {
 } from "lucide-react";
 
 import DoctorLayout from "../../layouts/DoctorLayout";
+import { useSocket } from "../../context/SocketContext";
 
 import {
   getConversations,
@@ -187,6 +189,7 @@ function MessagePreview({
 
 export default function DoctorMessages() {
   const navigate = useNavigate();
+  const { socket, connected } = useSocket();
 
   const [conversations, setConversations] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -245,6 +248,50 @@ export default function DoctorMessages() {
   }, []);
 
   // ===================================================
+  // Live inbox updates arrive through the user's private socket room.
+  useEffect(() => {
+    if (!socket || !connected) return;
+
+    const handleConversationMessage = ({ chatId, message, unreadCount }) => {
+      if (!chatId) return;
+      setConversations((current) =>
+        current.map((chat) => {
+          if (chat._id?.toString() !== chatId.toString()) return chat;
+          return {
+            ...chat,
+            lastMessage: message ? {
+              _id: message._id,
+              message: message.message || (message.attachment ? "Attachment" : ""),
+              sender: message.sender,
+              createdAt: message.createdAt,
+            } : chat.lastMessage,
+            lastMessageAt: message?.createdAt || new Date().toISOString(),
+            unreadCount: Number.isFinite(unreadCount)
+              ? unreadCount
+              : (chat.unreadCount || 0) + 1,
+          };
+        })
+      );
+    };
+
+    const handleConversationRead = ({ chatId, unreadCount = 0 }) => {
+      setConversations((current) =>
+        current.map((chat) =>
+          chat._id?.toString() === chatId?.toString()
+            ? { ...chat, unreadCount }
+            : chat
+        )
+      );
+    };
+
+    socket.on("conversation:new-message", handleConversationMessage);
+    socket.on("conversation:read", handleConversationRead);
+    return () => {
+      socket.off("conversation:new-message", handleConversationMessage);
+      socket.off("conversation:read", handleConversationRead);
+    };
+  }, [socket, connected]);
+
   // Filter conversations
   // ===================================================
 
@@ -304,8 +351,7 @@ export default function DoctorMessages() {
 
           <div className="rounded-2xl bg-white p-4 shadow-[0_4px_14px_rgba(0,0,0,0.04)] ring-1 ring-black/5">
             <p className="text-xs text-[#8F8C8C]">
-              Total
-            </p>
+              <LocalizedText text={"Total"} leading={""} trailing={" "} /></p>
 
             <p className="text-xl font-bold text-[#0D0D0D]">
               {conversations.length}
@@ -314,8 +360,7 @@ export default function DoctorMessages() {
 
           <div className="rounded-2xl bg-white p-4 shadow-[0_4px_14px_rgba(0,0,0,0.04)] ring-1 ring-black/5">
             <p className="text-xs text-[#8F8C8C]">
-              Unread
-            </p>
+              <LocalizedText text={"Unread"} leading={""} trailing={" "} /></p>
 
             <p className="text-xl font-bold text-[#F33B7D]">
               {unreadCount}
@@ -324,8 +369,7 @@ export default function DoctorMessages() {
 
           <div className="rounded-2xl bg-white p-4 shadow-[0_4px_14px_rgba(0,0,0,0.04)] ring-1 ring-black/5">
             <p className="text-xs text-[#8F8C8C]">
-              Active
-            </p>
+              <LocalizedText text={"Active"} leading={""} trailing={" "} /></p>
 
             <p className="text-xl font-bold text-green-600">
               {
@@ -402,8 +446,7 @@ export default function DoctorMessages() {
               <div className="mx-auto h-12 w-12 animate-spin rounded-full border-4 border-[#FEE4EB] border-t-[#F33B7D]" />
 
               <p className="mt-4 text-sm font-medium text-[#4A4A4A]">
-                Loading conversations...
-              </p>
+                <LocalizedText text={"Loading conversations..."} leading={""} trailing={" "} /></p>
             </div>
           </div>
         )}
@@ -423,8 +466,7 @@ export default function DoctorMessages() {
               }
               className="mt-4 rounded-full bg-[#F33B7D] px-6 py-2.5 text-sm font-semibold text-white shadow-[0_4px_12px_rgba(243,59,125,0.3)] transition hover:-translate-y-0.5"
             >
-              Try Again
-            </button>
+              <LocalizedText text={"Try Again"} leading={""} trailing={" "} /></button>
           </div>
         )}
 
@@ -440,8 +482,7 @@ export default function DoctorMessages() {
                 </div>
 
                 <h2 className="mt-4 text-lg font-semibold text-[#0D0D0D]">
-                  No conversations found
-                </h2>
+                  <LocalizedText text={"No conversations found"} leading={""} trailing={" "} /></h2>
 
                 <p className="mt-2 text-sm text-[#8F8C8C]">
                   {search
@@ -542,6 +583,7 @@ export default function DoctorMessages() {
                         <div className="mt-1 flex items-center justify-between">
 
                           <p
+                            data-no-translate
                             className={`truncate text-sm ${
                               unreadCount > 0
                                 ? "font-semibold text-[#4A4A4A]"

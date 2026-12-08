@@ -1,3 +1,4 @@
+import LocalizedText from "./LocalizedText";
 import React from "react";
 export default function BackToLogin() {
   return (
@@ -6,8 +7,7 @@ export default function BackToLogin() {
         href="/login"
         className="text-sm font-semibold text-[#F33B7D] hover:underline"
       >
-        ← Back to Login
-      </a>
+        <LocalizedText text={"← Back to Login"} leading={""} trailing={" "} /></a>
     </div>
   );
 }
