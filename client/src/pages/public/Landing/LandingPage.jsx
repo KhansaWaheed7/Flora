@@ -1,5 +1,6 @@
 import LocalizedText from "../../../components/common/LocalizedText";
 import React, { useState } from "react";
+import { useTranslation } from "react-i18next";
 import "./LandingPage.css";
 import { Link } from "react-router-dom";
 import FloraLogo from "../../../components/common/Logo";
@@ -12,7 +13,6 @@ import {
   MessageCircle,
   Apple,
   BookOpen,
-  ChevronDown,
   Menu,
   X,
   ShieldCheck,
@@ -175,6 +175,7 @@ const mobileNavItems = [
 
 export default function FloraLanding() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const { t } = useTranslation();
 
   React.useEffect(() => {
     if (menuOpen) {
@@ -219,7 +220,7 @@ export default function FloraLanding() {
           <button
             className="md:hidden relative z-50 flex items-center justify-center w-10 h-10 rounded-full bg-white/70 backdrop-blur-sm border border-[#FBE4EC] shadow-sm hover:shadow-md transition-all duration-300"
             onClick={() => setMenuOpen((v) => !v)}
-            aria-label="Toggle menu"
+            aria-label={t("Toggle menu", { defaultValue: "Toggle menu" })}
           >
             {menuOpen ? (
               <X className="h-5 w-5 text-[#EB6991]" />
@@ -258,7 +259,7 @@ export default function FloraLanding() {
                     <Icon className="h-5 w-5" />
                   </div>
                   <span className="text-base font-semibold text-[#2B1620] group-hover:text-[#EB6991] transition-colors duration-300">
-                    {label}
+                    <LocalizedText text={label} />
                   </span>
                   <ArrowRight className="h-4 w-4 ml-auto text-[#B8AEB2] group-hover:text-[#EB6991] group-hover:translate-x-1 transition-all duration-300" />
                 </a>
@@ -279,10 +280,9 @@ export default function FloraLanding() {
 
             {/* Language & CTA */}
             <div className="relative space-y-4">
-              <button className="flex items-center justify-center gap-2 w-full px-4 py-3.5 rounded-xl bg-white/60 backdrop-blur-md border border-[#FBE4EC]/60 text-sm font-medium text-[#5B4650] hover:border-[#EB6991]/40 hover:shadow-md transition-all duration-300">
-                <Globe className="h-4 w-4" />
-                <LocalizedText text={"EN"} leading={""} trailing={" "} /><ChevronDown className="h-3.5 w-3.5" />
-              </button>
+              <div className="flex items-center justify-center w-full rounded-xl bg-white/60 px-4 py-3.5 border border-[#FBE4EC]/60 text-sm font-medium text-[#5B4650]">
+                <LanguageSwitcher className="w-full justify-center" />
+              </div>
 
               <Link
                 to="/register"
@@ -365,7 +365,7 @@ export default function FloraLanding() {
                 <div className="relative">
                   <div className="absolute inset-0 rounded-full bg-gradient-to-r from-[#EB6991]/20 to-[#F33B7D]/20 blur-md"></div>
                   <span className="relative flex h-20 w-20 flex-shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-[#FEE4EB] to-[#FDE3E5]">
-                    <img src={AbstractPng} alt="Abstract" className="h-16 w-auto object-cover" />
+                    <img src={AbstractPng} alt="" className="h-16 w-auto object-cover" />
                   </span>
                 </div>
                 <div>
@@ -389,7 +389,7 @@ export default function FloraLanding() {
                     <div className="flex h-10 w-10 items-center justify-center rounded-full bg-gradient-to-br from-[#FEE4EB] to-[#FDE3E5] text-[#EB6991] shadow-[0_4px_12px_rgba(235,105,145,0.15)] transition group-hover:shadow-[0_8px_20px_rgba(235,105,145,0.25)]">
                       <Icon className="h-5 w-5" />
                     </div>
-                    <span className="text-xs font-medium text-[#5B4650] group-hover:text-[#EB6991] transition-colors">{label}</span>
+                    <span className="text-xs font-medium text-[#5B4650] group-hover:text-[#EB6991] transition-colors"><LocalizedText text={label} /></span>
                   </div>
                 ))}
               </div>
@@ -440,10 +440,10 @@ export default function FloraLanding() {
                   <Icon className="h-5 w-5 transition-transform duration-300 group-hover:scale-110" />
                 </div>
                 <h3 className="font-display text-base font-semibold text-[#2B1620] group-hover:text-[#EB6991] transition-colors duration-300">
-                  {title}
+                  <LocalizedText text={title} />
                 </h3>
                 <p className="mt-2 text-sm leading-relaxed text-[#8F7C87]">
-                  {desc}
+                  <LocalizedText text={desc} />
                 </p>
               </div>
             ))}
@@ -472,14 +472,14 @@ export default function FloraLanding() {
                     <Icon className="h-5 w-5" />
                   </div>
                   <h3 className="font-display text-lg font-semibold text-[#2B1620]">
-                    {category}
+                    <LocalizedText text={category} />
                   </h3>
                 </div>
                 <ul className="mt-4 space-y-3">
                   {items.map((item, index) => (
                     <li key={index} className="flex items-start gap-2 text-sm text-[#5B4650] hover:text-[#EB6991] transition-colors cursor-pointer group/item">
                       <span className="mt-1 text-[#EB6991] transition-transform group-hover/item:scale-125">•</span>
-                      <span className="group-hover/item:translate-x-0.5 transition-transform">{item}</span>
+                      <span className="group-hover/item:translate-x-0.5 transition-transform"><LocalizedText text={item} /></span>
                     </li>
                   ))}
                 </ul>
@@ -506,7 +506,7 @@ export default function FloraLanding() {
                   <span className="mt-0.5 flex h-5 w-5 flex-shrink-0 items-center justify-center rounded-full bg-[#EB6991]/10 text-[#EB6991] group-hover:bg-[#EB6991] group-hover:text-white transition-all duration-300">
                     <Heart className="h-3 w-3 fill-current" strokeWidth={0} />
                   </span>
-                  <span className="text-sm text-[#5B4650] group-hover:text-[#2B1620] transition-colors">{reason}</span>
+                  <span className="text-sm text-[#5B4650] group-hover:text-[#2B1620] transition-colors"><LocalizedText text={reason} /></span>
                 </li>
               ))}
             </ul>
@@ -515,7 +515,7 @@ export default function FloraLanding() {
             <div className="relative w-full max-w-[500px]">
               <img
                 src={phoneMockupPng}
-                alt="Flora app dashboard preview"
+                alt={t("Flora app dashboard preview", { defaultValue: "Flora app dashboard preview" })}
                 className="w-full object-cover"
               />
             </div>
@@ -588,7 +588,7 @@ export default function FloraLanding() {
             {footerCols.map((col) => (
               <div key={col.title}>
                 <h4 className="font-display text-sm font-semibold text-[#2B1620]">
-                  {col.title}
+                  <LocalizedText text={col.title} />
                 </h4>
                 <ul className="mt-4 space-y-2.5">
                   {col.links.map((link) => {
@@ -603,11 +603,11 @@ export default function FloraLanding() {
                       <li key={link.label}>
                         {isExternal ? (
                           <a href={link.path} className={linkClasses}>
-                            {link.label}
+                            <LocalizedText text={link.label} />
                           </a>
                         ) : (
                           <Link to={link.path} className={linkClasses}>
-                            {link.label}
+                            <LocalizedText text={link.label} />
                           </Link>
                         )}
                       </li>

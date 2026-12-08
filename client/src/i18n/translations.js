@@ -59,7 +59,7 @@ export const translations = {
       notifications: "اطلاعات", search: "تلاش کریں...", save: "محفوظ کریں", cancel: "منسوخ کریں",
       edit: "ترمیم کریں", delete: "حذف کریں", back: "واپس", submit: "جمع کروائیں", loading: "لوڈ ہو رہا ہے...",
       noNotifications: "کوئی اطلاع موجود نہیں", justNow: "ابھی", language: "زبان",
-      english: "English", urdu: "اردو", lightMode: "لائٹ موڈ", welcomeBack: "خوش آمدید",
+      english: "انگریزی", urdu: "اردو", lightMode: "لائٹ موڈ", welcomeBack: "خوش آمدید",
       readArticle: "مضمون پڑھیں", featured: "نمایاں", minRead: "منٹ مطالعہ", unread: "غیر پڑھی ہوئی",
       contactAdmin: "ایڈمن سے رابطہ کریں", needHelp: "مدد چاہیے؟", supportText: "ہم آپ کی مدد کے لیے موجود ہیں۔",
       startChat: "چیٹ شروع کریں", talkToGynecologist: "ماہرِ امراضِ نسواں سے بات کریں",

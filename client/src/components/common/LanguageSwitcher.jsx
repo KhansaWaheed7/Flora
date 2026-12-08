@@ -13,8 +13,8 @@ export default function LanguageSwitcher({ compact = false, className = "" }) {
         aria-label={t("common.language")}
         className="min-w-[86px] cursor-pointer rounded-lg border border-[#EBCBD7] bg-white px-2 py-1.5 text-xs font-semibold text-[#51434A] outline-none focus:border-[#F33B7D] focus:ring-2 focus:ring-[#F33B7D]/15"
       >
-        <option value="en">English</option>
-        <option value="ur">اردو</option>
+        <option value="en">{t("common.english", "English")}</option>
+        <option value="ur">{t("common.urdu", "اردو")}</option>
       </select>
     </label>
   );
