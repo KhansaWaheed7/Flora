@@ -1,5 +1,5 @@
-import LocalizedText from "../../../components/common/LocalizedText";
 import React, { useState } from "react";
+import { useTranslation } from "react-i18next";
 import toast from "react-hot-toast";
 import { Link, useNavigate } from "react-router-dom";
 import {
@@ -25,6 +25,122 @@ import TextField from "../../../components/ui/TextField";
 import PasswordField from "../../../components/ui/PasswordField";
 import Button from "../../../components/ui/Button";
 import DoctorDocumentUpload from "../../../components/auth/DoctorDocumentUpload";
+
+
+
+// Registration-page copy. Keep these translations local to this page so the
+// registration form is fully bilingual without changing user-entered values.
+const REGISTER_URDU = {
+  "Create Your": "اپنا",
+  "Account": "اکاؤنٹ بنائیں",
+  "Join Flora and take the first step towards a healthier you.": "Flora میں شامل ہوں اور بہتر صحت کی جانب پہلا قدم اٹھائیں۔",
+  "Track your cycle and symptoms": "اپنی ماہواری اور علامات کا ریکارڈ رکھیں",
+  "Get AI-powered health insights": "مصنوعی ذہانت سے صحت سے متعلق معلومات حاصل کریں",
+  "Connect with expert doctors": "ماہر ڈاکٹروں سے رابطہ کریں",
+  "100% Secure and private": "سو فیصد محفوظ اور نجی",
+  "Register": "رجسٹریشن",
+  "Create your account to get started.": "آغاز کرنے کے لیے اپنا اکاؤنٹ بنائیں۔",
+  "Full Name": "پورا نام",
+  "Enter your full name": "اپنا پورا نام درج کریں",
+  "Email": "ای میل",
+  "Enter your email": "اپنا ای میل پتہ درج کریں",
+  "Valid email format": "ای میل کا درست فارمیٹ",
+  "Password": "پاس ورڈ",
+  "Create a password": "پاس ورڈ بنائیں",
+  "Strong password": "مضبوط پاس ورڈ",
+  "Password needs:": "پاس ورڈ میں یہ شامل ہونا چاہیے:",
+  "Confirm Password": "پاس ورڈ کی تصدیق کریں",
+  "Confirm your password": "اپنا پاس ورڈ دوبارہ درج کریں",
+  "Passwords match": "پاس ورڈ یکساں ہیں",
+  "I am a": "میں ہوں",
+  "Patient / User": "مریض / صارف",
+  "Doctor": "ڈاکٹر",
+  "Doctor details (required for approval)": "ڈاکٹر کی تفصیلات (منظوری کے لیے ضروری)",
+  "Specialization": "شعبۂ تخصص",
+  "e.g. Gynecology": "مثلاً امراضِ نسواں",
+  "PMDC Registration Number": "پی ایم ڈی سی رجسٹریشن نمبر",
+  "Enter PMDC registration number": "پی ایم ڈی سی رجسٹریشن نمبر درج کریں",
+  "Registration Type": "رجسٹریشن کی قسم",
+  "Select registration type": "رجسٹریشن کی قسم منتخب کریں",
+  "Permanent": "مستقل",
+  "Provisional": "عارضی",
+  "Specialist": "ماہر",
+  "Medical Qualification": "طبی قابلیت",
+  "Degree (e.g. MBBS)": "ڈگری (مثلاً ایم بی بی ایس)",
+  "Institution": "ادارہ",
+  "Completion year": "تکمیل کا سال",
+  "Hospital / Clinic": "ہسپتال / کلینک",
+  "e.g. Lahore General Hospital": "مثلاً لاہور جنرل ہسپتال",
+  "Years of Experience": "تجربے کے سال",
+  "I agree to": "میں اتفاق کرتی/کرتا ہوں",
+  "Terms & Conditions": "شرائط و ضوابط",
+  "and": "اور",
+  "Privacy Policy": "رازداری کی پالیسی",
+  "Creating Account...": "اکاؤنٹ بنایا جا رہا ہے...",
+  "Create Account": "اکاؤنٹ بنائیں",
+  "Already have an account?": "کیا آپ کا پہلے سے اکاؤنٹ موجود ہے؟",
+  "Login →": "لاگ اِن کریں ←",
+  "Registration Successful!": "رجسٹریشن کامیاب ہو گئی!",
+  "Welcome to Flora! You can now log in to your account.": "Flora میں خوش آمدید! اب آپ اپنے اکاؤنٹ میں لاگ اِن کر سکتی/سکتے ہیں۔",
+  "Your doctor registration has been submitted for admin approval.": "ڈاکٹر کے طور پر آپ کی رجسٹریشن منتظم کی منظوری کے لیے جمع کرا دی گئی ہے۔",
+  "You will be able to login once your account is verified by an admin.": "منتظم کی جانب سے اکاؤنٹ کی تصدیق کے بعد آپ لاگ اِن کر سکیں گی/گے۔",
+  "Please check your email to verify your account.": "اپنے اکاؤنٹ کی تصدیق کے لیے اپنی ای میل چیک کریں۔",
+  "Creating your account...": "آپ کا اکاؤنٹ بنایا جا رہا ہے...",
+  "Full name is required": "پورا نام درج کرنا ضروری ہے",
+  "Full name must be at least 2 characters": "پورے نام میں کم از کم 2 حروف ہونے چاہییں",
+  "Full name must be less than 50 characters": "پورا نام 50 حروف سے کم ہونا چاہیے",
+  "Full name can only contain letters, spaces, hyphens, and apostrophes": "پورے نام میں صرف حروف، خالی جگہ، ہائفن اور اپاسٹرافی استعمال کیے جا سکتے ہیں",
+  "Email is required": "ای میل درج کرنا ضروری ہے",
+  "Please enter a valid email address": "براہِ کرم درست ای میل پتہ درج کریں",
+  "Password is required": "پاس ورڈ درج کرنا ضروری ہے",
+  "Password must be less than 128 characters": "پاس ورڈ 128 حروف سے کم ہونا چاہیے",
+  "Please confirm your password": "براہِ کرم اپنے پاس ورڈ کی تصدیق کریں",
+  "Passwords do not match": "دونوں پاس ورڈ یکساں نہیں ہیں",
+  "You must accept the Terms & Conditions": "آپ کے لیے شرائط و ضوابط قبول کرنا ضروری ہے",
+  "Specialization is required": "شعبۂ تخصص درج کرنا ضروری ہے",
+  "Hospital or clinic is required": "ہسپتال یا کلینک کا نام درج کرنا ضروری ہے",
+  "Years of experience is required": "تجربے کے سال درج کرنا ضروری ہے",
+  "Years of experience must be a whole number": "تجربے کے سال مکمل عدد میں درج کریں",
+  "PMDC registration number is required": "پی ایم ڈی سی رجسٹریشن نمبر درج کرنا ضروری ہے",
+  "Registration type is required": "رجسٹریشن کی قسم منتخب کرنا ضروری ہے",
+  "At least one medical qualification is required": "کم از کم ایک طبی قابلیت درج کرنا ضروری ہے",
+  "Degree is required": "ڈگری درج کرنا ضروری ہے",
+  "Institution is required": "ادارے کا نام درج کرنا ضروری ہے",
+  "Completion year is required": "تکمیل کا سال درج کرنا ضروری ہے",
+  "Please enter a valid completion year": "براہِ کرم تکمیل کا درست سال درج کریں",
+  "PMDC Certificate is required": "پی ایم ڈی سی سرٹیفکیٹ فراہم کرنا ضروری ہے",
+  "Medical Degree is required": "طبی ڈگری فراہم کرنا ضروری ہے",
+  "Identity Document / CNIC is required": "شناختی دستاویز / قومی شناختی کارڈ فراہم کرنا ضروری ہے",
+  "Invalid value": "درج کردہ معلومات درست نہیں",
+  "Email already exists": "یہ ای میل پہلے سے رجسٹرڈ ہے",
+  "Invalid registration details. Please check your input.": "رجسٹریشن کی معلومات درست نہیں۔ براہِ کرم درج کردہ معلومات چیک کریں۔",
+  "Please check all fields and try again.": "براہِ کرم تمام خانے چیک کرکے دوبارہ کوشش کریں۔",
+  "Too many attempts. Please wait a moment before trying again.": "بہت زیادہ کوششیں کی گئی ہیں۔ دوبارہ کوشش کرنے سے پہلے کچھ دیر انتظار کریں۔",
+  "Server error. Please try again later.": "سرور میں خرابی ہے۔ براہِ کرم بعد میں دوبارہ کوشش کریں۔",
+  "Registration failed. Please try again.": "رجسٹریشن مکمل نہیں ہو سکی۔ براہِ کرم دوبارہ کوشش کریں۔",
+  "No internet connection. Please check your network.": "انٹرنیٹ کنکشن موجود نہیں۔ براہِ کرم اپنا نیٹ ورک چیک کریں۔",
+  "Connection error. Please check your internet and try again.": "کنکشن میں خرابی ہے۔ براہِ کرم انٹرنیٹ چیک کرکے دوبارہ کوشش کریں۔",
+};
+
+function LocalizedText({ text, leading = "", trailing = "" }) {
+  const { t, i18n } = useTranslation();
+  const key = String(text ?? "").replace(/\s+/g, " ").trim();
+  let translated = i18n.resolvedLanguage?.startsWith("ur")
+    ? (REGISTER_URDU[key] || t(key, { defaultValue: key }))
+    : t(key, { defaultValue: key });
+  if (i18n.resolvedLanguage?.startsWith("ur") && key.startsWith("Password must contain ")) {
+    const criteria = key.replace("Password must contain ", "").split(", ");
+    const criteriaUrdu = {
+      "at least 8 characters": "کم از کم 8 حروف",
+      "one uppercase letter": "ایک بڑا انگریزی حرف",
+      "one lowercase letter": "ایک چھوٹا انگریزی حرف",
+      "one number": "ایک عدد",
+      "one special character": "ایک خاص علامت",
+    };
+    translated = `پاس ورڈ میں یہ شامل ہونا ضروری ہے: ${criteria.map((item) => criteriaUrdu[item] || item).join("، ")}`;
+  }
+  return <>{leading}{translated}{trailing}</>;
+}
 
 const perks = [
   { icon: Activity, text: "Track your cycle and symptoms" },
@@ -96,6 +212,10 @@ const initialForm = {
 
 export default function RegisterPage() {
   const navigate = useNavigate();
+  const { t, i18n } = useTranslation();
+  const translate = (value) => i18n.resolvedLanguage?.startsWith("ur")
+    ? (REGISTER_URDU[value] || t(value, { defaultValue: value }))
+    : t(value, { defaultValue: value });
 
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirm, setShowConfirm] = useState(false);
@@ -154,7 +274,7 @@ export default function RegisterPage() {
     } else if (form.name.trim().length > 50) {
       errors.name = "Full name must be less than 50 characters";
       isValid = false;
-    } else if (!/^[a-zA-Z\s\-']+$/.test(form.name.trim())) {
+    } else if (!/^[\p{L}\p{M}\s\-']+$/u.test(form.name.trim())) {
       errors.name =
         "Full name can only contain letters, spaces, hyphens, and apostrophes";
       isValid = false;
@@ -301,7 +421,7 @@ export default function RegisterPage() {
 
 
   const showErrorToast = (message, icon = "") => {
-    toast.error(message, {
+    toast.error(<LocalizedText text={message} />, {
       style: {
         background: "rgba(254, 226, 226, 0.7)",
         backdropFilter: "blur(20px)",
@@ -413,7 +533,7 @@ export default function RegisterPage() {
 
     setIsLoading(true);
 
-    toast.loading("Creating your account...", {
+    toast.loading(translate("Creating your account..."), {
       id: "register-loading",
       style: {
         background: "rgba(243, 244, 246, 0.7)",
@@ -702,9 +822,9 @@ export default function RegisterPage() {
 
   return (
     <AuthSplitLayout
-      heading="Create Your"
-      headingAccent="Account"
-      subtitle="Join Flora and take the first step towards a healthier you."
+      heading={<LocalizedText text="Create Your" />}
+      headingAccent={<LocalizedText text="Account" />}
+      subtitle={<LocalizedText text="Join Flora and take the first step towards a healthier you." />}
       leftExtra={
         <ul className="mt-6 w-full space-y-3 text-left">
           {perks.map(({ icon: Icon, text }) => (
@@ -717,7 +837,7 @@ export default function RegisterPage() {
               </span>
 
               <span className="text-sm text-[#3D3939]">
-                {text}
+                <LocalizedText text={text} />
               </span>
             </li>
           ))}
@@ -752,7 +872,7 @@ export default function RegisterPage() {
           <TextField
             icon={User}
             type="text"
-            placeholder="Enter your full name"
+            placeholder={translate("Enter your full name")}
             name="name"
             value={form.name}
             onChange={handleChange}
@@ -768,7 +888,7 @@ export default function RegisterPage() {
           {fieldErrors.name && (
             <p className="mt-1 text-xs text-red-500 flex items-center gap-1">
               <AlertCircle className="w-3 h-3" />
-              {fieldErrors.name}
+              {<LocalizedText text={fieldErrors.name} />}
             </p>
           )}
         </div>
@@ -784,7 +904,7 @@ export default function RegisterPage() {
           <TextField
             icon={Mail}
             type="email"
-            placeholder="Enter your email"
+            placeholder={translate("Enter your email")}
             name="email"
             value={form.email}
             onChange={handleChange}
@@ -800,7 +920,7 @@ export default function RegisterPage() {
           {fieldErrors.email && (
             <p className="mt-1 text-xs text-red-500 flex items-center gap-1">
               <AlertCircle className="w-3 h-3" />
-              {fieldErrors.email}
+              {<LocalizedText text={fieldErrors.email} />}
             </p>
           )}
 
@@ -827,7 +947,7 @@ export default function RegisterPage() {
             onToggle={() =>
               setShowPassword((v) => !v)
             }
-            placeholder="Create a password"
+            placeholder={translate("Create a password")}
             name="password"
             value={form.password}
             onChange={handleChange}
@@ -843,7 +963,7 @@ export default function RegisterPage() {
           {fieldErrors.password && (
             <p className="mt-1 text-xs text-red-500 flex items-center gap-1">
               <AlertCircle className="w-3 h-3" />
-              {fieldErrors.password}
+              {<LocalizedText text={fieldErrors.password} />}
             </p>
           )}
 
@@ -882,7 +1002,7 @@ export default function RegisterPage() {
             onToggle={() =>
               setShowConfirm((v) => !v)
             }
-            placeholder="Confirm your password"
+            placeholder={translate("Confirm your password")}
             name="confirmPassword"
             value={form.confirmPassword}
             onChange={handleChange}
@@ -898,7 +1018,7 @@ export default function RegisterPage() {
           {fieldErrors.confirmPassword && (
             <p className="mt-1 text-xs text-red-500 flex items-center gap-1">
               <AlertCircle className="w-3 h-3" />
-              {fieldErrors.confirmPassword}
+              {<LocalizedText text={fieldErrors.confirmPassword} />}
             </p>
           )}
 
@@ -987,7 +1107,7 @@ export default function RegisterPage() {
               <TextField
                 icon={Stethoscope}
                 name="specialization"
-                placeholder="e.g. Gynecology"
+                placeholder={translate("e.g. Gynecology")}
                 value={form.specialization}
                 onChange={handleChange}
                 className={`py-2 text-sm ${
@@ -1001,7 +1121,7 @@ export default function RegisterPage() {
               {fieldErrors.specialization && (
                 <p className="mt-1 text-xs text-red-500 flex items-center gap-1">
                   <AlertCircle className="w-3 h-3" />
-                  {fieldErrors.specialization}
+                  {<LocalizedText text={fieldErrors.specialization} />}
                 </p>
               )}
             </div>
@@ -1015,7 +1135,7 @@ export default function RegisterPage() {
               <TextField
                 icon={IdCard}
                 name="pmdcRegistrationNumber"
-                placeholder="Enter PMDC registration number"
+                placeholder={translate("Enter PMDC registration number")}
                 value={
                   form.pmdcRegistrationNumber
                 }
@@ -1031,9 +1151,7 @@ export default function RegisterPage() {
               {fieldErrors.pmdcRegistrationNumber && (
                 <p className="mt-1 text-xs text-red-500 flex items-center gap-1">
                   <AlertCircle className="w-3 h-3" />
-                  {
-                    fieldErrors.pmdcRegistrationNumber
-                  }
+                  {<LocalizedText text={fieldErrors.pmdcRegistrationNumber} />}
                 </p>
               )}
             </div>
@@ -1071,7 +1189,7 @@ export default function RegisterPage() {
               {fieldErrors.registrationType && (
                 <p className="mt-1 text-xs text-red-500 flex items-center gap-1">
                   <AlertCircle className="w-3 h-3" />
-                  {fieldErrors.registrationType}
+                  {<LocalizedText text={fieldErrors.registrationType} />}
                 </p>
               )}
             </div>
@@ -1087,7 +1205,7 @@ export default function RegisterPage() {
 
                 <TextField
                   type="text"
-                  placeholder="Degree (e.g. MBBS)"
+                  placeholder={translate("Degree (e.g. MBBS)")}
                   value={
                     form.qualifications[0].degree
                   }
@@ -1120,10 +1238,7 @@ export default function RegisterPage() {
                 {fieldErrors.qualification_degree_0 && (
                   <p className="text-xs text-red-500 flex items-center gap-1">
                     <AlertCircle className="w-3 h-3" />
-                    {
-                      fieldErrors
-                        .qualification_degree_0
-                    }
+                    {<LocalizedText text={fieldErrors.qualification_degree_0} />}
                   </p>
                 )}
 
@@ -1131,7 +1246,7 @@ export default function RegisterPage() {
 
                 <TextField
                   type="text"
-                  placeholder="Institution"
+                  placeholder={translate("Institution")}
                   value={
                     form.qualifications[0]
                       .institution
@@ -1166,10 +1281,7 @@ export default function RegisterPage() {
                 {fieldErrors.qualification_institution_0 && (
                   <p className="text-xs text-red-500 flex items-center gap-1">
                     <AlertCircle className="w-3 h-3" />
-                    {
-                      fieldErrors
-                        .qualification_institution_0
-                    }
+                    {<LocalizedText text={fieldErrors.qualification_institution_0} />}
                   </p>
                 )}
 
@@ -1177,7 +1289,7 @@ export default function RegisterPage() {
 
                 <TextField
                   type="number"
-                  placeholder="Completion year"
+                  placeholder={translate("Completion year")}
                   value={
                     form.qualifications[0]
                       .completionYear
@@ -1211,17 +1323,14 @@ export default function RegisterPage() {
                 {fieldErrors.qualification_year_0 && (
                   <p className="text-xs text-red-500 flex items-center gap-1">
                     <AlertCircle className="w-3 h-3" />
-                    {
-                      fieldErrors
-                        .qualification_year_0
-                    }
+                    {<LocalizedText text={fieldErrors.qualification_year_0} />}
                   </p>
                 )}
 
                 {fieldErrors.qualifications && (
                   <p className="text-xs text-red-500 flex items-center gap-1">
                     <AlertCircle className="w-3 h-3" />
-                    {fieldErrors.qualifications}
+                    {<LocalizedText text={fieldErrors.qualifications} />}
                   </p>
                 )}
               </div>
@@ -1236,7 +1345,7 @@ export default function RegisterPage() {
               <TextField
                 icon={Building2}
                 name="hospital"
-                placeholder="e.g. Lahore General Hospital"
+                placeholder={translate("e.g. Lahore General Hospital")}
                 value={form.hospital}
                 onChange={handleChange}
                 className={`py-2 text-sm ${
@@ -1250,7 +1359,7 @@ export default function RegisterPage() {
               {fieldErrors.hospital && (
                 <p className="mt-1 text-xs text-red-500 flex items-center gap-1">
                   <AlertCircle className="w-3 h-3" />
-                  {fieldErrors.hospital}
+                  {<LocalizedText text={fieldErrors.hospital} />}
                 </p>
               )}
             </div>
@@ -1280,9 +1389,7 @@ export default function RegisterPage() {
               {fieldErrors.yearsOfExperience && (
                 <p className="mt-1 text-xs text-red-500 flex items-center gap-1">
                   <AlertCircle className="w-3 h-3" />
-                  {
-                    fieldErrors.yearsOfExperience
-                  }
+                  {<LocalizedText text={fieldErrors.yearsOfExperience} />}
                 </p>
               )}
             </div>
@@ -1335,7 +1442,7 @@ export default function RegisterPage() {
         {fieldErrors.terms && (
           <p className="mt-1 text-xs text-red-500 flex items-center gap-1">
             <AlertCircle className="w-3 h-3" />
-            {fieldErrors.terms}
+            {<LocalizedText text={fieldErrors.terms} />}
           </p>
         )}
 
@@ -1349,8 +1456,8 @@ export default function RegisterPage() {
           disabled={isLoading}
         >
           {isLoading
-            ? "Creating Account..."
-            : "Create Account"}
+            ? translate("Creating Account...")
+            : translate("Create Account")}
         </Button>
       </form>
 

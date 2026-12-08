@@ -359,8 +359,8 @@ export default function LoginPage() {
       <AuthSplitLayout
         illustrationSrc={WomanPng}
         illustrationAlt="Woman relaxing with tea"
-        heading="Welcome"
-        headingAccent="Back!"
+        heading="Welcome back!"
+        headingAccent=""
         subtitle="Login to continue your journey towards better health."
         leftExtra={
           <div className="mt-8 grid grid-cols-3 gap-3">
