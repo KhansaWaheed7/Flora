@@ -1,4 +1,4 @@
-const User = require("../models/User");
+const { getDoctorAccount } = require("./roleProfile.service");
 const ApiError = require("../utils/ApiError");
 const cloudinary = require("../config/cloudinary");
 
@@ -29,7 +29,7 @@ const uploadDocument = async (
     );
   }
 
-  const user = await User.findById(userId);
+  const user = await getDoctorAccount(userId);
 
   if (!user) {
     throw new ApiError(404, "User not found.");

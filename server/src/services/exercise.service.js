@@ -1,4 +1,4 @@
-const Profile = require("../models/Profile");
+const Patient = require("../models/Patient");
 const Pregnancy = require("../models/Pregnancy");
 const ExerciseSession = require("../models/ExerciseSession");
 const { categories, exercises } = require("../data/exercises");
@@ -7,7 +7,7 @@ const { localizeStaticContent, localizeText } = require("../utils/localization")
 
 const getContext = async (userId) => {
   const [profile, pregnancy] = await Promise.all([
-    Profile.findOne({ user: userId }).lean(),
+    Patient.findOne({ userId }).lean(),
     Pregnancy.findOne({ user: userId, isActive: true }).lean(),
   ]);
   const conditions = (profile?.medicalConditions || []).map((value) => String(value).toLowerCase());

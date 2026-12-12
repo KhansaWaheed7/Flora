@@ -4,6 +4,18 @@ const foodItemSchema = new mongoose.Schema(
   {
     name: { type: String, required: true, trim: true, maxlength: 100 },
     portion: { type: String, trim: true, maxlength: 80, default: "" },
+    foodItem: { type: mongoose.Schema.Types.ObjectId, ref: "FoodItem", default: null },
+    servings: { type: Number, min: 0.1, max: 20, default: 1 },
+    nutritionSnapshot: {
+      calories: { type: Number, min: 0, default: 0 },
+      protein: { type: Number, min: 0, default: 0 },
+      carbohydrates: { type: Number, min: 0, default: 0 },
+      fat: { type: Number, min: 0, default: 0 },
+      fibre: { type: Number, min: 0, default: 0 },
+      iron: { type: Number, min: 0, default: 0 },
+      calcium: { type: Number, min: 0, default: 0 },
+      folate: { type: Number, min: 0, default: 0 },
+    },
   },
   { _id: true }
 );

@@ -17,6 +17,7 @@ app.use(
     contentSecurityPolicy: {
       directives: {
         frameSrc: ["'self'", "https://www.youtube-nocookie.com"],
+        imgSrc: ["'self'", "data:", "blob:"],
       },
     },
   })

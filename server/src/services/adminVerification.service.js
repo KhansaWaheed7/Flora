@@ -1,4 +1,4 @@
-const User = require("../models/User");
+const { getDoctorAccount, findDoctorAccounts } = require("./roleProfile.service");
 const ApiError = require("../utils/ApiError");
 const cloudinary = require("../config/cloudinary");
 const { sendDoctorVerificationEmail } =
@@ -6,28 +6,14 @@ const { sendDoctorVerificationEmail } =
 
 // Get Pending Doctor Verifications
 exports.getPendingDoctors = async () => {
-  const doctors = await User.find({
-    role: "doctor",
-    "doctorVerification.status": "pending",
-  })
-    .select(
-      "fullName email phone specialization hospital yearsOfExperience doctorVerification"
-    )
-    .sort({ createdAt: 1 });
-
-  return doctors;
+  return findDoctorAccounts({ status: "pending", sort: { createdAt: 1 } });
 };
 
 
 // Get Doctor Verification Details
 
 exports.getDoctorVerificationDetails = async (doctorId) => {
-  const doctor = await User.findOne({
-    _id: doctorId,
-    role: "doctor",
-  }).select(
-    "fullName email phone age specialization hospital yearsOfExperience doctorVerification"
-  );
+  const doctor = await getDoctorAccount(doctorId, { select: "fullName email phone age role" });
 
   if (!doctor) {
     throw new ApiError(404, "Doctor not found.");
@@ -39,10 +25,7 @@ exports.getDoctorVerificationDetails = async (doctorId) => {
 // Approve Doctor
 
 exports.approveDoctor = async (doctorId, adminId) => {
-  const doctor = await User.findOne({
-    _id: doctorId,
-    role: "doctor",
-  });
+  const doctor = await getDoctorAccount(doctorId);
 
   if (!doctor) {
     throw new ApiError(404, "Doctor not found.");
@@ -69,10 +52,7 @@ exports.approveDoctor = async (doctorId, adminId) => {
 
 // Reject Doctor
 exports.rejectDoctor = async (doctorId, adminId, rejectionReason) => {
-  const doctor = await User.findOne({
-    _id: doctorId,
-    role: "doctor",
-  });
+  const doctor = await getDoctorAccount(doctorId);
 
   if (!doctor) {
     throw new ApiError(404, "Doctor not found.");
@@ -110,7 +90,7 @@ exports.rejectDoctor = async (doctorId, adminId, rejectionReason) => {
 // Suspend Doctor 
 
 exports.suspendDoctor = async (doctorId, adminId, reason) => {
-  const doctor = await User.findById(doctorId);
+  const doctor = await getDoctorAccount(doctorId);
 
   if (!doctor) {
     throw new ApiError(404, "Doctor not found.");
@@ -139,10 +119,7 @@ exports.suspendDoctor = async (doctorId, adminId, reason) => {
 // Delete Doctor Document
 
 exports.deleteDoctorDocument = async (doctorId, documentId) => {
-  const doctor = await User.findOne({
-    _id: doctorId,
-    role: "doctor",
-  });
+  const doctor = await getDoctorAccount(doctorId);
 
   if (!doctor) {
     throw new ApiError(404, "Doctor not found.");

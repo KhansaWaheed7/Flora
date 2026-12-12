@@ -7,7 +7,9 @@
     "start": "node src/server.js",
     "dev": "nodemon src/server.js",
     "lint": "eslint .",
-    "format": "prettier --write ."
+    "format": "prettier --write .",
+    "migrate:role-profiles": "node scripts/migrateRoleProfiles.js",
+    "verify:role-profiles": "node scripts/verifyRoleProfiles.js"
   },
   "keywords": [],
   "author": "",

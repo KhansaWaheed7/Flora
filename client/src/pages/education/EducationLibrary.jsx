@@ -121,10 +121,6 @@ export default function EducationLibrary() {
     return rows;
   }, [resources, articles, active, category, saved]);
 
-  const tip = resources
-    .filter((r) => r.type === "tip")
-    .sort((a, b) => String(b.publishedAt).localeCompare(String(a.publishedAt)))[0];
-
   const markRead = (id) => {
     try {
       const list = JSON.parse(localStorage.getItem("flora-education-completed") || "[]");
@@ -150,28 +146,6 @@ export default function EducationLibrary() {
     >
       <div className="w-full min-w-0 overflow-x-hidden">
         <div className="mx-auto w-full min-w-0 max-w-7xl space-y-6 px-4 pb-10 sm:space-y-7 sm:px-6 lg:px-8">
-          {/* Daily tip */}
-          {tip && (
-            <section className="flex flex-col gap-3 rounded-2xl border border-[#DDEEE4] bg-[#F5FBF7] p-4 sm:flex-row sm:items-center sm:p-5">
-              <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-white text-[#478768]">
-                <Lightbulb size={22} />
-              </div>
-              <div className="min-w-0 flex-1">
-                <p className="text-[10px] font-bold uppercase tracking-wider text-[#579276]">
-                  <LocalizedText text={"A little learning for today"} leading={""} trailing={" "} /></p>
-                <h3 className="mt-1 break-words font-bold text-[#365B48]">{getTitle(tip, ur)}</h3>
-                <p className="mt-1 break-words text-sm leading-6 text-[#6D8577]">
-                  {getSummary(tip, ur)}
-                </p>
-              </div>
-              <button
-                onClick={() => setSelected(tip)}
-                className="w-full shrink-0 rounded-xl bg-white px-4 py-2.5 text-xs font-semibold text-[#478768] sm:w-auto sm:py-2"
-              >
-                <LocalizedText text={"Explore tip"} leading={""} trailing={" "} /></button>
-            </section>
-          )}
-
           {/* Filters */}
           <section className="space-y-4">
             <div>

@@ -1,4 +1,7 @@
 const User = require("../models/User");
+const Patient = require("../models/Patient");
+const Profile = require("../models/Profile");
+const Doctor = require("../models/Doctor");
 const ApiError = require("../utils/ApiError");
 const crypto = require("crypto");
 const sendEmail = require("../utils/sendEmail");
@@ -37,65 +40,65 @@ const registerUser = async (data, files = []) => {
     accountStatus: "active",
   };
 
-  // Doctor information
+  let doctorProfileData = null;
   if (role === "doctor") {
-
-    const documentTypes = new Set(
-      (files || []).map((document) => document?.documentType)
-    );
-
-    const missingDocuments = [];
-
-    if (!documentTypes.has("pmdc_certificate")) {
-      missingDocuments.push("PMDC Certificate");
-    }
-
-    if (!documentTypes.has("medical_degree")) {
-      missingDocuments.push("Medical Degree");
-    }
-
-    if (!documentTypes.has("identity_document")) {
-      missingDocuments.push("Identity Document / CNIC");
-    }
-
-    if (missingDocuments.length > 0) {
-      throw new ApiError(
-        400,
-        `The following verification documents are required: ${missingDocuments.join(", ")}`
-      );
+    const documentTypes = new Set((files || []).map((document) => document?.documentType));
+    const requiredDocuments = ["pmdc_certificate", "medical_degree", "identity_document"];
+    const missingDocuments = requiredDocuments.filter((type) => !documentTypes.has(type));
+    if (missingDocuments.length) {
+      const labels = { pmdc_certificate: "PMDC Certificate", medical_degree: "Medical Degree", identity_document: "Identity Document / CNIC" };
+      throw new ApiError(400, `The following verification documents are required: ${missingDocuments.map((type) => labels[type]).join(", ")}`);
     }
 
     let qualifications = data.qualifications || [];
     if (typeof qualifications === "string") {
-      try {
-        qualifications = JSON.parse(qualifications);
-      } catch (e) {
-        qualifications = [];
-      }
+      try { qualifications = JSON.parse(qualifications); } catch { qualifications = []; }
     }
-    
-    // Ensure each qualification has required fields
-    if (Array.isArray(qualifications) && qualifications.length > 0) {
-      qualifications = qualifications.map(q => ({
+    if (Array.isArray(qualifications)) {
+      qualifications = qualifications.map((q) => ({
         degree: q.degree || "",
         institution: q.institution || "",
         completionYear: q.completionYear ? Number(q.completionYear) : undefined,
       }));
     }
 
-    userData.specialization = data.specialization;
-    userData.hospital = data.hospital;
-    userData.yearsOfExperience = data.yearsOfExperience ? Number(data.yearsOfExperience) : 0;
-    userData.doctorVerification = {
-      status: "pending",
-      pmdcRegistrationNumber: data.pmdcRegistrationNumber || "",
-      registrationType: data.registrationType || "",
-      qualifications: qualifications || [],
-      documents: [],
+    doctorProfileData = {
+      specialization: data.specialization || "",
+      hospital: data.hospital || "",
+      yearsOfExperience: data.yearsOfExperience ? Number(data.yearsOfExperience) : 0,
+      verification: {
+        status: "pending",
+        pmdcRegistrationNumber: data.pmdcRegistrationNumber || "",
+        registrationType: data.registrationType || "",
+        qualifications,
+        documents: [],
+      },
     };
   }
 
   const user = await User.create(userData);
+
+  if (role === "user") {
+    try {
+      await Patient.findOneAndUpdate(
+        { userId: user._id },
+        { $setOnInsert: { userId: user._id } },
+        { upsert: true, new: true, setDefaultsOnInsert: true }
+      );
+    } catch (error) {
+      await User.findByIdAndDelete(user._id);
+      throw error;
+    }
+  }
+
+  if (role === "doctor") {
+    try {
+      await Doctor.create({ userId: user._id, ...doctorProfileData });
+    } catch (error) {
+      await Promise.all([User.findByIdAndDelete(user._id), Doctor.deleteOne({ userId: user._id })]);
+      throw error;
+    }
+  }
 
   // Upload doctor verification documents.
 
@@ -112,7 +115,7 @@ const registerUser = async (data, files = []) => {
       }
     } catch (error) {
 
-      await User.findByIdAndDelete(user._id);
+      await Promise.all([User.findByIdAndDelete(user._id), Doctor.deleteOne({ userId: user._id })]);
       throw error;
     }
   }
@@ -154,7 +157,8 @@ const loginUser = async (email, password) => {
   }
 
   if (user.role === "doctor") {
-    const status = user.doctorVerification?.status;
+    const doctorProfile = await Doctor.findOne({ userId: user._id }).lean();
+    const status = doctorProfile?.verification?.status || "pending";
     
     if (status === "pending") {
       throw new ApiError(
@@ -399,6 +403,14 @@ const loginWithGoogle = async (idToken) => {
     await user.save();
   }
 
+  if (user.role === "user") {
+    await Patient.findOneAndUpdate(
+      { userId: user._id },
+      { $setOnInsert: { userId: user._id } },
+      { upsert: true, new: true, setDefaultsOnInsert: true }
+    );
+  }
+
   const accessToken = generateAccessToken(user);
   const refreshToken = generateRefreshToken(user);
   await saveRefreshToken(user._id, refreshToken);
@@ -417,6 +429,12 @@ const deleteAccount = async (userId) => {
     throw new ApiError(404, "User not found");
   }
 
+  // Remove role-specific records before the authentication identity.
+  await Promise.all([
+    Patient.deleteOne({ userId }),
+    Doctor.deleteOne({ userId }),
+    Profile.deleteOne({ user: userId }),
+  ]);
   await User.findByIdAndDelete(userId);
 };
 

@@ -1,4 +1,5 @@
 const User = require("../models/User");
+const { getDoctorAccount, findDoctorAccounts, countDoctorAccounts } = require("./roleProfile.service");
 const ApiError = require("../utils/ApiError");
 const AuditLog = require("../models/AuditLog");
 const Chat = require("../models/Chat");
@@ -10,10 +11,7 @@ const SOCKET_EVENTS = require("../constants/socketEvents");
 
 // Pending Doctors
 const getPendingDoctors = async () => {
-  return await User.find({
-    role: "doctor",
-    "doctorVerification.status": "pending",
-  }).select("-password -refreshToken");
+  return findDoctorAccounts({ status: "pending" });
 };
 
 
@@ -24,50 +22,9 @@ const getDoctors = async (
   limit = 10,
   search = ""
 ) => {
-  const skip = (page - 1) * limit;
-
-  const filter = {
-    role: "doctor",
-    "doctorVerification.status": "verified",
-  };
-
-  if (search.trim()) {
-    filter.$or = [
-      {
-        fullName: {
-          $regex: search.trim(),
-          $options: "i",
-        },
-      },
-      {
-        email: {
-          $regex: search.trim(),
-          $options: "i",
-        },
-      },
-      {
-        specialization: {
-          $regex: search.trim(),
-          $options: "i",
-        },
-      },
-      {
-        hospital: {
-          $regex: search.trim(),
-          $options: "i",
-        },
-      },
-    ];
-  }
-
   const [doctors, totalDoctors] = await Promise.all([
-    User.find(filter)
-      .select("-password -refreshToken")
-      .sort({ createdAt: -1 })
-      .skip(skip)
-      .limit(limit),
-
-    User.countDocuments(filter),
+    findDoctorAccounts({ status: "verified", search, page, limit, sort: { createdAt: -1 } }),
+    countDoctorAccounts("verified", search),
   ]);
 
   return {
@@ -87,7 +44,7 @@ const getDoctors = async (
 // Approve Doctor
 
 const approveDoctor = async (doctorId, adminId) => {
-  const doctor = await User.findById(doctorId);
+  const doctor = await getDoctorAccount(doctorId);
 
   if (!doctor || doctor.role !== "doctor") {
     throw new ApiError(404, "Doctor not found.");
@@ -118,7 +75,7 @@ const approveDoctor = async (doctorId, adminId) => {
 
 // Reject Doctor
 const rejectDoctor = async (doctorId, adminId) => {
-  const doctor = await User.findById(doctorId);
+  const doctor = await getDoctorAccount(doctorId);
 
   if (!doctor || doctor.role !== "doctor") {
     throw new ApiError(404, "Doctor not found.");
@@ -162,16 +119,10 @@ const getDashboardStats = async () => {
     }),
 
     // Only admin-approved / verified doctors
-    User.countDocuments({
-      role: "doctor",
-      "doctorVerification.status": "verified",
-    }),
+    countDoctorAccounts("verified"),
 
     // Doctors waiting for admin approval
-    User.countDocuments({
-      role: "doctor",
-      "doctorVerification.status": "pending",
-    }),
+    countDoctorAccounts("pending"),
 
     User.countDocuments({
       accountStatus: "suspended",
@@ -252,7 +203,7 @@ const updatePatientStatus = async (patientId, status, adminId) => {
 // Update Doctor Account Status
 
 const updateDoctorStatus = async (doctorId, status, adminId) => {
-  const doctor = await User.findById(doctorId);
+  const doctor = await getDoctorAccount(doctorId);
 
   if (!doctor || doctor.role !== "doctor") {
     throw new ApiError(404, "Doctor not found.");
@@ -308,7 +259,7 @@ const getAuditLogs = async (page = 1, limit = 20) => {
 // Suspend Doctor
 
 const suspendDoctor = async (doctorId, adminId, reason = "") => {
-  const doctor = await User.findById(doctorId);
+  const doctor = await getDoctorAccount(doctorId);
 
   if (!doctor || doctor.role !== "doctor") {
     throw new ApiError(404, "Doctor not found.");

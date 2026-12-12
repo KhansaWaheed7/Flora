@@ -3,6 +3,7 @@ const Pregnancy = require("../models/Pregnancy");
 const PCOSAssessment = require("../models/PCOSAssessment");
 const MedicalReport = require("../models/MedicalReport");
 const Chat = require("../models/Chat");
+const { getDoctorAccount } = require("./roleProfile.service");
 
 const { calculateAverageCycleLength } = require("../utils/cyclePrediction");
 
@@ -226,21 +227,27 @@ const buildRecentActivity = ({ cycles, assessments, reports, chats }) => {
   });
 
   chats.forEach((chat) => {
-    const doctorName = chat.doctor?.fullName || "your doctor";
-    const lastMessageText = chat.lastMessage?.message?.trim();
-    const isMessageEvent = Boolean(chat.lastMessageAt && lastMessageText);
+  const doctorName = chat.doctor?.fullName || "your doctor";
+  const rawMessage = chat.lastMessage?.message?.trim();
 
-    activity.push({
-      id: `consultation-${chat._id}`,
-      type: "consultation",
-      title: isMessageEvent ? `Message with ${doctorName}` : "Consultation Updated",
-      detail: isMessageEvent
-        ? lastMessageText
-        : `Consultation status: ${(chat.status || "unknown").replace(/_/g, " ")}.`,
-      createdAt: chat.lastMessageAt || chat.updatedAt || chat.createdAt,
-      link: "/chat",
-    });
+const isEncrypted = rawMessage?.startsWith("enc:v1:");
+
+const lastMessageText = isEncrypted
+  ? "You have a new message."
+  : rawMessage;
+  const isMessageEvent = Boolean(chat.lastMessageAt && lastMessageText);
+
+  activity.push({
+    id: `consultation-${chat._id}`,
+    type: "consultation",
+    title: isMessageEvent ? `Message with ${doctorName}` : "Consultation Updated",
+    detail: isMessageEvent
+      ? lastMessageText
+      : `Consultation status: ${(chat.status || "unknown").replace(/_/g, " ")}.`,
+    createdAt: chat.lastMessageAt || chat.updatedAt || chat.createdAt,
+    link: `/chat/${chat._id}`,
   });
+});
 
   return activity
     .filter((item) => item.createdAt)
@@ -280,7 +287,7 @@ const getDashboardSummary = async (userId) => {
     Chat.find({ patient: userId })
       .sort({ lastMessageAt: -1, updatedAt: -1, createdAt: -1 })
       .limit(6)
-      .populate("doctor", "fullName profilePicture specialization")
+      .populate("doctor", "fullName profilePicture")
       .populate("lastMessage", "message createdAt sender")
       .lean(),
     Chat.countDocuments({ patient: userId, status: "active" }),
@@ -289,6 +296,13 @@ const getDashboardSummary = async (userId) => {
       .select("lastPeriodDate dueDate currentWeek trimester createdAt updatedAt")
       .lean(),
   ]);
+
+  await Promise.all(chats.map(async (chat) => {
+    if (chat.doctor?._id) {
+      const doctor = await getDoctorAccount(chat.doctor._id, { select: "fullName profilePicture role" });
+      if (doctor) chat.doctor = doctor.toObject();
+    }
+  }));
 
   const cycleHistoryForAverage = [...cycles].sort(
     (a, b) => new Date(a.periodStart) - new Date(b.periodStart)

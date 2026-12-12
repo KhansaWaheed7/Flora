@@ -13,7 +13,7 @@ const mondayOf = (date) => {
 const formatWeek = (recordOrDate) => {
   if (recordOrDate && typeof recordOrDate === "object" && recordOrDate.week) return `Pregnancy week ${recordOrDate.week}`;
   const value = typeof recordOrDate === "string" ? recordOrDate : recordOrDate?.weekStart;
-  return value?.startsWith("pregnancy-week-") ? `Pregnancy week ${value.split("-").at(-1)}` : value ? `Week of ${new Date(`${value}T12:00:00+05:00`).toLocaleDateString("en-PK", { timeZone: "Asia/Karachi", day: "numeric", month: "short", year: "numeric" })}` : "This week";
+  return value?.startsWith("pregnancy-week-") ? `Pregnancy week ${value.split("-").at(-1)}` : value ? `Week of ${new Date(`${value}T12:00:00+05:00`).toLocaleDateString("en-PK", { timeZone: "Asia/Karachi", day: "numeric", month: "short", year: "numeric" })} · Monday–Sunday` : "This week";
 };
 
 function TrendLine({ title, records, field, unit, normalizeGlucose = false }) {

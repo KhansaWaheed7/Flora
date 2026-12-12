@@ -33,13 +33,18 @@ const pakistanDayBounds = (dateString) => {
 const countMeals = (logs) => {
   const mealCounts = { breakfast: 0, lunch: 0, dinner: 0, snack: 0 };
   let totalFoodItems = 0;
+  const nutrition = { calories: 0, protein: 0, carbohydrates: 0, fat: 0, fibre: 0, iron: 0, calcium: 0, folate: 0 };
   for (const log of logs) {
     if (mealCounts[log.mealType] !== undefined) mealCounts[log.mealType] += 1;
     totalFoodItems += Array.isArray(log.foods) ? log.foods.length : 0;
+    for (const food of (log.foods || [])) {
+      for (const key of Object.keys(nutrition)) nutrition[key] += Number(food.nutritionSnapshot?.[key] || 0);
+    }
   }
+  for (const key of Object.keys(nutrition)) nutrition[key] = Number(nutrition[key].toFixed(1));
   const loggedMealTypes = MEAL_TYPES.filter((type) => mealCounts[type] > 0);
   const missingMealTypes = MEAL_TYPES.filter((type) => mealCounts[type] === 0);
-  return { totalMeals: logs.length, totalFoodItems, mealCounts, loggedMealTypes, missingMealTypes };
+  return { totalMeals: logs.length, totalFoodItems, mealCounts, loggedMealTypes, missingMealTypes, nutrition };
 };
 
 const buildDailyInsights = (summary) => {
@@ -49,6 +54,7 @@ const buildDailyInsights = (summary) => {
     return insights;
   }
   insights.push(`You logged ${summary.totalMeals} meal${summary.totalMeals === 1 ? "" : "s"} and ${summary.totalFoodItems} food item${summary.totalFoodItems === 1 ? "" : "s"} today.`);
+  if (summary.nutrition.calories > 0) insights.push(`Your catalog-based logged intake is approximately ${Math.round(summary.nutrition.calories)} kcal. This is an estimate from foods selected in Flora, not a complete dietary assessment.`);
   if (summary.missingMealTypes.length) {
     insights.push(`No ${summary.missingMealTypes.join(", ")} ${summary.missingMealTypes.length === 1 ? "entry has" : "entries have"} been logged. This is only a tracking reminder, not a nutrition assessment.`);
   } else {
@@ -95,7 +101,8 @@ const getWeeklySummary = async (userId, dateValue) => {
   const insights = [];
   if (daysWithLogs === 0) insights.push("No food logs were recorded this week. Start logging meals to build a record of your eating routine.");
   else insights.push(`You logged food on ${daysWithLogs} of 7 days this week.`);
-  insights.push("These summaries describe logging activity only; they do not measure calories, nutrient intake, or diet quality.");
+  if (totals.nutrition.calories > 0) insights.push(`Your recorded foods total approximately ${Math.round(totals.nutrition.calories)} kcal for the week. Catalog foods and manually entered calorie estimates contribute to nutrition totals.`);
+  else insights.push("Nutrition totals appear when you log catalog foods or provide a calorie estimate for a custom dish. Older free-text entries remain visible but cannot be estimated retrospectively.");
   return {
     weekStart: weekDates[0],
     weekEnd: weekDates[6],

@@ -22,6 +22,7 @@ const dashboardRoutes = require("./dashboard.routes");
 const dietaryRoutes = require("./dietary.routes");
 const exerciseRoutes = require("./exercise.routes");
 const educationRoutes = require("./education.routes");
+const localizationRoutes = require("./localization.routes");
 
 router.use("/auth", authRoutes);
 router.use("/users", userRoutes);
@@ -52,6 +53,7 @@ router.use("/dashboard", dashboardRoutes);
 router.use("/dietary", dietaryRoutes);
 router.use("/exercise", exerciseRoutes);
 router.use("/education", educationRoutes);
+router.use("/localization", localizationRoutes);
 
 router.get("/health", (req, res) => {
   res.status(200).json({

@@ -34,7 +34,6 @@ const createAdmin = async () => {
 
       isEmailVerified: true,
 
-      doctorApprovalStatus: "approved",
 
     });
 

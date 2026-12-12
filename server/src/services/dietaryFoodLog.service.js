@@ -1,6 +1,7 @@
 const mongoose = require("mongoose");
 const DietaryFoodLog = require("../models/DietaryFoodLog");
 const ApiError = require("../utils/ApiError");
+const foodCatalogService = require("./foodCatalog.service");
 
 const MEAL_TYPES = ["breakfast", "lunch", "dinner", "snack"];
 
@@ -15,9 +16,30 @@ const validateFoods = (foods) => {
     if (food.name.trim().length > 100 || (food.portion && String(food.portion).length > 80)) {
       throw new ApiError(400, null, "Food name or portion is too long.");
     }
-    return { name: food.name.trim(), portion: food.portion ? String(food.portion).trim() : "" };
+    const servings = food.servings === undefined ? 1 : Number(food.servings);
+    if (!Number.isFinite(servings) || servings < 0.1 || servings > 20) throw new ApiError(400, null, "Serving quantity must be between 0.1 and 20.");
+    const nutritionSnapshot = {};
+    if (!food.foodItem && food.nutritionSnapshot && typeof food.nutritionSnapshot === "object") {
+      for (const key of ["calories", "protein", "carbohydrates", "fat", "fibre", "iron", "calcium", "folate"]) {
+        const value = food.nutritionSnapshot[key];
+        if (value !== undefined && value !== "") {
+          const numeric = Number(value);
+          if (!Number.isFinite(numeric) || numeric < 0 || numeric > 100000) throw new ApiError(400, null, `Invalid nutrition value for ${key}.`);
+          nutritionSnapshot[key] = Number(numeric.toFixed(2));
+        }
+      }
+      if (nutritionSnapshot.calories === undefined) throw new ApiError(400, null, "Calories are required for a custom food entry.");
+    }
+    return { name: food.name.trim(), portion: food.portion ? String(food.portion).trim() : "", foodItem: food.foodItem || null, servings, nutritionSnapshot };
   });
 };
+
+const enrichFoods = async (foods) => Promise.all(foods.map(async (food) => {
+  if (!food.foodItem) return { ...food, nutritionSnapshot: food.nutritionSnapshot || {} };
+  const catalogItem = await foodCatalogService.getFoodById(food.foodItem);
+  const nutritionSnapshot = Object.fromEntries(Object.entries(catalogItem.nutrition || {}).map(([key, value]) => [key, Number((value * food.servings).toFixed(2))]));
+  return { ...food, name: catalogItem.name, portion: `${food.servings} × ${catalogItem.servingLabel}`, nutritionSnapshot };
+}));
 
 const validateMealType = (mealType) => {
   if (!MEAL_TYPES.includes(mealType)) {
@@ -35,7 +57,7 @@ const parseDate = (value, fieldName) => {
 
 const createFoodLog = async (userId, body) => {
   validateMealType(body.mealType);
-  const foods = validateFoods(body.foods);
+  const foods = await enrichFoods(validateFoods(body.foods));
   const consumedAt = body.consumedAt === undefined ? new Date() : parseDate(body.consumedAt, "consumedAt");
   if (consumedAt > new Date()) throw new ApiError(400, null, "Food log date cannot be in the future.");
   if (body.notes !== undefined && (typeof body.notes !== "string" || body.notes.length > 500)) {
@@ -80,7 +102,7 @@ const updateFoodLog = async (userId, logId, body) => {
     validateMealType(body.mealType);
     log.mealType = body.mealType;
   }
-  if (body.foods !== undefined) log.foods = validateFoods(body.foods);
+  if (body.foods !== undefined) log.foods = await enrichFoods(validateFoods(body.foods));
   if (body.notes !== undefined) {
     if (typeof body.notes !== "string" || body.notes.length > 500) throw new ApiError(400, null, "Notes must be text with a maximum of 500 characters.");
     log.notes = body.notes;

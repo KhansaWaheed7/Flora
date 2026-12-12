@@ -1,4 +1,5 @@
-const Profile = require("../models/Profile");
+
+const Patient = require("../models/Patient");
 const User = require("../models/User");
 const ApiError = require("../utils/ApiError");
 const cloudinary = require("../config/cloudinary");
@@ -12,15 +13,11 @@ const {
 const getProfileCompletion = require("../utils/profileCompletion");
 
 const createProfile = async (userId) => {
-  const existing = await Profile.findOne({ user: userId });
-
-  if (existing) {
-    throw new ApiError(400, "Profile already exists");
-  }
-
-  return await Profile.create({
-    user: userId,
-  });
+  return Patient.findOneAndUpdate(
+    { userId },
+    { $setOnInsert: { userId } },
+    { upsert: true, new: true, setDefaultsOnInsert: true }
+  );
 };
 
 const getProfile = async (userId) => {
@@ -32,12 +29,10 @@ const getProfile = async (userId) => {
     throw new ApiError(404, "User not found");
   }
 
-  let profile = await Profile.findOne({ user: userId });
+  let profile = await Patient.findOne({ userId });
 
   if (!profile) {
-    profile = await Profile.create({
-      user: userId,
-    });
+    profile = await Patient.create({ userId });
   }
 
   const age = calculateAge(profile.dateOfBirth);
@@ -83,8 +78,8 @@ const updateProfile = async (userId, body) => {
     phone,
   });
 
-  const profile = await Profile.findOneAndUpdate(
-    { user: userId },
+  const profile = await Patient.findOneAndUpdate(
+    { userId },
     {
     dateOfBirth: dateOfBirth || undefined,
     gender: gender || undefined,
@@ -103,6 +98,8 @@ const updateProfile = async (userId, body) => {
     }
   );
 
+
+
   return profile;
 };
 
@@ -111,7 +108,7 @@ const uploadAvatar = async (userId, file) => {
     throw new ApiError(400, "No image file provided");
   }
 
-  const profile = await Profile.findOne({ user: userId });
+  const profile = await Patient.findOne({ userId });
 
   if (!profile) {
     throw new ApiError(404, "Profile not found");
@@ -145,17 +142,14 @@ const uploadAvatar = async (userId, file) => {
     );
 
     // Update ONLY the avatar field
-    const updatedProfile = await Profile.findOneAndUpdate(
-      { user: userId },
+    const updatedProfile = await Patient.findOneAndUpdate(
+      { userId },
       { avatar: result.secure_url },
       { new: true }
     );
 
-    console.log(
-      "Avatar saved to profile:",
-      updatedProfile.avatar
-    );
 
+    console.log("Avatar saved to profile:", updatedProfile.avatar);
     return updatedProfile.avatar;
 
   } catch (error) {
@@ -169,7 +163,7 @@ const uploadAvatar = async (userId, file) => {
 };
 
 const removeAvatar = async (userId) => {
-  const profile = await Profile.findOne({ user: userId });
+  const profile = await Patient.findOne({ userId });
 
   if (!profile) {
     throw new ApiError(404, "Profile not found");

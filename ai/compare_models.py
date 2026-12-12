@@ -1,100 +1,50 @@
+"""Compare candidate models using repeated CV on training data only."""
 from preprocessing import load_dataset, preprocess
-
-from sklearn.model_selection import StratifiedKFold, cross_validate
-
+from sklearn.model_selection import train_test_split, RepeatedStratifiedKFold, cross_validate
 from sklearn.ensemble import RandomForestClassifier
-
-from xgboost import XGBClassifier
-
 import numpy as np
 
+try:
+    from xgboost import XGBClassifier
+except ImportError:
+    XGBClassifier = None
 
-# Load Dataset
-
-df = load_dataset("data/pcos.xlsx")
-
-X, y = preprocess(df)
-
-
-# Cross Validation
-
-cv = StratifiedKFold(
-    n_splits=5,
-    shuffle=True,
-    random_state=42
-)
+RANDOM_STATE = 42
 
 
-# Models
-
-models = {
-
-    "Random Forest": RandomForestClassifier(
-        n_estimators=300,
-        max_depth=5,
-        min_samples_leaf=2,
-        min_samples_split=5,
-        random_state=42,
-        class_weight="balanced"
-    ),
-
-    "XGBoost": XGBClassifier(
-        n_estimators=300,
-        max_depth=4,
-        learning_rate=0.03,
-        min_child_weight=5,
-        subsample=0.8,
-        colsample_bytree=0.8,
-        random_state=42,
-        eval_metric="logloss"
+def main():
+    X, y = preprocess(load_dataset("data/pcos.xlsx"))
+    X_dev, _, y_dev, _ = train_test_split(
+        X, y, test_size=0.15, random_state=RANDOM_STATE, stratify=y,
     )
-}
-
-
-
-# Metrics
-
-scoring = {
-    "accuracy": "accuracy",
-    "precision": "precision",
-    "recall": "recall",
-    "f1": "f1",
-    "roc_auc": "roc_auc"
-}
-
-
-# Compare Models
-
-print("\n========================================")
-print("      PCOS MODEL COMPARISON")
-print("========================================\n")
-
-for name, model in models.items():
-
-    print(f"\n========== {name.upper()} ==========\n")
-
-    results = cross_validate(
-        model,
-        X,
-        y,
-        cv=cv,
-        scoring=scoring,
-        n_jobs=-1
+    X_train, _, y_train, _ = train_test_split(
+        X_dev, y_dev, test_size=0.15 / 0.85,
+        random_state=RANDOM_STATE, stratify=y_dev,
     )
-
-    for metric in scoring:
-
-        scores = results[f"test_{metric}"]
-
-        mean = np.mean(scores)
-        std = np.std(scores)
-
-        print(
-            f"{metric.upper():10}: "
-            f"{mean:.4f} ± {std:.4f}"
+    cv = RepeatedStratifiedKFold(n_splits=5, n_repeats=2, random_state=RANDOM_STATE)
+    models = {
+        "Random Forest": RandomForestClassifier(
+            n_estimators=150, max_depth=5, min_samples_leaf=2,
+            min_samples_split=5, random_state=RANDOM_STATE,
+            class_weight="balanced", n_jobs=-1,
         )
+    }
+    if XGBClassifier is not None:
+        models["XGBoost"] = XGBClassifier(
+            n_estimators=300, max_depth=4, learning_rate=0.03,
+            min_child_weight=5, subsample=0.8, colsample_bytree=0.8,
+            random_state=RANDOM_STATE, eval_metric="logloss", n_jobs=-1,
+        )
+    scoring = {"accuracy": "accuracy", "precision": "precision", "recall": "recall",
+               "f1": "f1", "roc_auc": "roc_auc", "average_precision": "average_precision"}
+    print("\nMODEL COMPARISON: REPEATED 5-FOLD CV ON TRAINING DATA ONLY")
+    for name, model in models.items():
+        results = cross_validate(model, X_train, y_train, cv=cv, scoring=scoring, n_jobs=1)
+        print(f"\n{name}")
+        for metric in scoring:
+            values = results[f"test_{metric}"]
+            print(f"{metric:20}: {np.mean(values):.4f} +/- {np.std(values, ddof=1):.4f}")
 
 
-print("\n========================================")
-print("       COMPARISON COMPLETE")
-print("========================================")
+if __name__ == "__main__":
+    main()

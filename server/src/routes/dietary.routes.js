@@ -10,15 +10,6 @@ const {
 } = require("../controllers/dietaryProgress.controller");
 
 const {
-  createFoodLog,
-  getFoodLogs,
-  updateFoodLog,
-  deleteFoodLog,
-} = require("../controllers/dietaryFoodLog.controller");
-
-const { getDailySummary, getWeeklySummary } = require("../controllers/dietarySummary.controller");
-
-const {
   getCategories,
   getRecommendations,
   getCurrentRecommendations,
@@ -26,6 +17,8 @@ const {
   getPersonalizedRecommendations,
 } = require("../controllers/dietaryRecommendation.controller");
 const dietaryHealthProgressController = require("../controllers/dietaryHealthProgress.controller");
+const foodCatalogController = require("../controllers/foodCatalog.controller");
+const mealPlanningController = require("../controllers/mealPlanning.controller");
 
 // All dietary endpoints require an authenticated user.
 router.use(protect);
@@ -39,15 +32,9 @@ router.get("/recommendations/personalized", getPersonalizedRecommendations);
 router.get("/recommendations/current", getCurrentRecommendations);
 router.get("/recommendations/trimester/:trimester", getRecommendationsByTrimester);
 
-// Food-log summaries report tracking activity, not nutritional measurements.
-router.get("/summary/daily", getDailySummary);
-router.get("/summary/weekly", getWeeklySummary);
-
-// General food logging is available to every authenticated user.
-router.post("/food-logs", createFoodLog);
-router.get("/food-logs", getFoodLogs);
-router.put("/food-logs/:id", updateFoodLog);
-router.delete("/food-logs/:id", deleteFoodLog);
+// Food catalog used by personalized meal suggestions.
+router.get("/foods", foodCatalogController.searchFoods);
+router.get("/meal-plan/personalized", mealPlanningController.getPersonalizedMealPlan);
 
 // Weekly weight/glucose tracking for general health and active pregnancy.
 router.post("/general-progress", dietaryHealthProgressController.saveGeneralProgress);

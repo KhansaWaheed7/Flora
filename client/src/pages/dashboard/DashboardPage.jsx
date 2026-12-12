@@ -60,6 +60,32 @@ import { getNotifications } from "../../services/notification.service";
 import { getDashboardSummary } from "../../services/dashboard.service";
 import { getTipDateLabel, getTipOfTheDay } from "../../data/healthTips";
 
+// Render static and dynamic dashboard copy through the existing localization layer.
+const DashboardText = ({ text }) => {
+  const value = String(text ?? "");
+
+  // Keep cycle-day numbers dynamic while localizing the word "Day".
+  const dayRange = value.match(/^Day\s+(\d+)\s*-\s*(\d+)$/i);
+  if (dayRange) {
+    return (
+      <>
+        <LocalizedText text={"Day"} leading={""} trailing={""} /> {dayRange[1]} - {dayRange[2]}
+      </>
+    );
+  }
+
+  const singleDay = value.match(/^Day\s+(\d+)$/i);
+  if (singleDay) {
+    return (
+      <>
+        <LocalizedText text={"Day"} leading={""} trailing={""} /> {singleDay[1]}
+      </>
+    );
+  }
+
+  return <LocalizedText text={value} leading={""} trailing={""} />;
+};
+
 // Pink-toned neutral palette (replaces the old dead-grey tones)
 //   primaryText  : #3D2A33  (deep plum-grey, softer than pure black)
 //   secondaryText: #A8849A  (muted mauve-pink for labels/subtext)
@@ -247,13 +273,13 @@ function StatCard({ label, value, unit, sub, color, icon: Icon }) {
         >
           <Icon className="h-3.5 w-3.5" />
         </span>
-        <p className="text-xs text-[#A8849A]">{label}</p>
+        <p className="text-xs text-[#A8849A]"><DashboardText text={label} /></p>
       </div>
       <p className="mt-2 font-display text-xl font-semibold text-[#3D2A33]">
-        {value}
+        {typeof value === "string" ? <DashboardText text={value} /> : value}
         {unit && <span className="ml-0.5 text-sm font-normal text-[#C9A8B8]">{unit}</span>}
       </p>
-      <p className="mt-0.5 text-xs text-[#C9A8B8]">{sub}</p>
+      <p className="mt-0.5 text-xs text-[#C9A8B8]"><DashboardText text={sub} /></p>
       <Sparkline color={color} />
     </div>
   );
@@ -778,7 +804,7 @@ export default function DashboardPage() {
 
   if (loading) {
     return (
-      <DashboardLayout subtitle="Here's your personalized health overview.">
+      <DashboardLayout subtitle={<DashboardText text={"Here's your personalized health overview."} />}>
         <div className="flex items-center justify-center py-12">
           <p className="text-sm text-[#A8849A]"><LocalizedText text={"Loading your health data..."} leading={""} trailing={""} /></p>
         </div>
@@ -787,7 +813,7 @@ export default function DashboardPage() {
   }
 
   return (
-    <DashboardLayout subtitle="Here's your personalized health overview.">
+    <DashboardLayout subtitle={<DashboardText text={"Here's your personalized health overview."} />}>
       {/* Stats Grid */}
       <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5">
         {stats.map((stat) => (
@@ -874,9 +900,9 @@ export default function DashboardPage() {
                     className="h-2 w-2 rounded-full"
                     style={{ backgroundColor: color }}
                   />
-                  <span className="text-[#3D2A33]">{label}</span>
+                  <span className="text-[#3D2A33]"><DashboardText text={label} /></span>
                 </div>
-                <span className="text-[#C9A8B8]">{days}</span>
+                <span className="text-[#C9A8B8]"><DashboardText text={days} /></span>
               </div>
             ))}
           </div>
@@ -906,7 +932,7 @@ export default function DashboardPage() {
 
           {!cycleTrackingPaused && !cycleNeedsNewEntry && hasCycleData && currentPhase && (
             <div className="mt-4 rounded-xl bg-[#FEE4EB] p-3 text-center">
-              <p className="text-sm font-bold text-[#F33B7D]">{currentPhase}</p>
+              <p className="text-sm font-bold text-[#F33B7D]"><DashboardText text={currentPhase} /></p>
             </div>
           )}
 
@@ -950,14 +976,14 @@ export default function DashboardPage() {
                     </span>
                     <div className="min-w-0 flex-1">
                       <div className="flex items-center justify-between gap-2">
-                        <p className="text-sm font-semibold text-[#3D2A33]">{item.title}</p>
+                        <p className="text-sm font-semibold text-[#3D2A33]"><DashboardText text={item.title} /></p>
                         {item.timeLabel && (
                           <span className="flex-shrink-0 text-[10px] text-[#C9A8B8]">
-                            {item.timeLabel}
+                            <DashboardText text={item.timeLabel} />
                           </span>
                         )}
                       </div>
-                      <p className="mt-0.5 text-xs leading-5 text-[#A8849A]">{item.detail}</p>
+                      <p className="mt-0.5 text-xs leading-5 text-[#A8849A]"><DashboardText text={item.detail} /></p>
                     </div>
                     <span
                       className="flex-shrink-0 rounded-full px-2.5 py-1 text-[10px] font-semibold shadow-sm ring-1 ring-[#F5E4EC]"
@@ -1055,7 +1081,7 @@ export default function DashboardPage() {
 
           <div className="relative flex-1 overflow-hidden rounded-2xl bg-[#F33B7D] p-4 text-white shadow-[0_10px_24px_-4px_rgba(243,59,125,0.4)]">
             <p className="text-sm font-semibold"><LocalizedText text={"Tip of the Day"} leading={""} trailing={""} /></p>
-            <p className="mt-1 max-w-[88%] text-xs text-white/90">{getTipOfTheDay()}</p>
+            <p className="mt-1 max-w-[88%] text-xs text-white/90"><DashboardText text={getTipOfTheDay()} /></p>
             <p className="mt-2 text-[10px] font-medium text-white/70">{getTipDateLabel()} <LocalizedText text={"· General health tip"} leading={""} trailing={""} /></p>
           </div>
         </div>
@@ -1106,9 +1132,9 @@ export default function DashboardPage() {
 
                     <div className="w-full">
                       <p className="break-words text-sm font-semibold text-[#3D2A33] group-hover:text-[#F33B7D] transition-colors">
-                        {label}
+                        <DashboardText text={label} />
                       </p>
-                      <p className="text-xs text-[#A8849A]">{description}</p>
+                      <p className="text-xs text-[#A8849A]"><DashboardText text={description} /></p>
                     </div>
 
                     <div className="absolute right-3 top-3 opacity-0 transition-all duration-300 group-hover:opacity-100">
@@ -1159,8 +1185,8 @@ export default function DashboardPage() {
                       <Icon className="h-5 w-5" />
                     </div>
                     <div className="min-w-0 flex-1">
-                      <p className="text-sm font-semibold text-[#3D2A33]">{item.title}</p>
-                      <p className="truncate text-xs text-[#A8849A]">{item.detail}</p>
+                      <p className="text-sm font-semibold text-[#3D2A33]"><DashboardText text={item.title} /></p>
+                      <p className="truncate text-xs text-[#A8849A]"><DashboardText text={item.detail} /></p>
                     </div>
                     <span className="flex-shrink-0 rounded-full bg-[#FDF2F7] px-2 py-0.5 text-[10px] font-medium text-[#C9A8B8] transition-colors group-hover:bg-white group-hover:text-[#A8849A]">
                       {item.timeLabel}
@@ -1176,9 +1202,9 @@ export default function DashboardPage() {
         </div>
       </div>
 
-      {/* Cycle History + Premium Banner */}
-      <div className="mt-6 grid grid-cols-1 gap-4 lg:grid-cols-3">
-        <div className="rounded-2xl bg-white p-5 shadow-[0_4px_14px_rgba(243,59,125,0.06)] ring-1 ring-[#F5E4EC] lg:col-span-2">
+      {/* Cycle History */}
+      <div className="mt-6 grid grid-cols-1 gap-4">
+        <div className="rounded-2xl bg-white p-5 shadow-[0_4px_14px_rgba(243,59,125,0.06)] ring-1 ring-[#F5E4EC]">
           <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
             <h2 className="font-display text-base font-semibold text-[#3D2A33]">
               <LocalizedText text={"Cycle History"} leading={""} trailing={""} />{" "}
@@ -1247,14 +1273,6 @@ export default function DashboardPage() {
             className="mt-3 block w-full text-center text-xs font-semibold text-[#F33B7D] hover:text-[#d92b6b] transition-colors"
           >
             <LocalizedText text={"View Full History →"} leading={""} trailing={" "} /></Link>
-        </div>
-
-        <div className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-[#A855F7] to-[#F33B7D] p-5 text-white shadow-[0_20px_40px_-10px_rgba(168,85,247,0.4)]">
-          <p className="font-display text-base font-semibold"><LocalizedText text={"Flora Premium"} leading={""} trailing={""} /></p>
-          <p className="mt-2 text-xs text-white/85 leading-relaxed">
-            <LocalizedText text={"Unlock advanced insights, expert consultations and personalized\n            health plans."} leading={""} trailing={" "} /></p>
-          <button className="mt-4 rounded-full bg-white px-6 py-2 text-xs font-semibold text-[#F33B7D] hover:bg-white/90 transition-colors">
-            <LocalizedText text={"Explore Premium →"} leading={""} trailing={" "} /></button>
         </div>
       </div>
     </DashboardLayout>

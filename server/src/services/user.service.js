@@ -1,4 +1,7 @@
 const User = require("../models/User");
+const Patient = require("../models/Patient");
+const Doctor = require("../models/Doctor");
+const Profile = require("../models/Profile");
 const ApiError = require("../utils/ApiError");
 
 const updateProfile = async (userId, data) => {
@@ -48,6 +51,11 @@ const deleteAccount = async (userId) => {
     throw new ApiError(404, "User not found");
   }
 
+  await Promise.all([
+    Patient.deleteOne({ userId }),
+    Doctor.deleteOne({ userId }),
+    Profile.deleteOne({ user: userId }),
+  ]);
   await User.findByIdAndDelete(userId);
 };
 

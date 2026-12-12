@@ -1,7 +1,7 @@
 const asyncHandler = require("../utils/asyncHandler");
 const ApiResponse = require("../utils/ApiResponse");
 const ApiError = require("../utils/ApiError");
-const User = require("../models/User");
+const { getDoctorAccount } = require("../services/roleProfile.service");
 const {
   uploadDocument,
 } = require("../services/doctorVerification.service");
@@ -47,9 +47,7 @@ exports.uploadDoctorDocument = asyncHandler(
 
 exports.getDoctorVerification = asyncHandler(
   async (req, res) => {
-    const user = await User.findById(req.user._id).select(
-      "fullName email specialization hospital yearsOfExperience doctorVerification"
-    );
+    const user = await getDoctorAccount(req.user._id, { select: "fullName email phone role" });
 
     if (!user) {
       throw new ApiError(404, "User not found.");

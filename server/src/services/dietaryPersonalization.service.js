@@ -1,4 +1,4 @@
-const Profile = require("../models/Profile");
+const Patient = require("../models/Patient");
 const Pregnancy = require("../models/Pregnancy");
 const DietaryRecommendation = require("../models/DietaryRecommendation");
 const { calculateCurrentWeek, calculateTrimester } = require("../utils/pregnancyTimeline");
@@ -24,7 +24,7 @@ const safeText = (value, terms) => !terms.some((term) => value.toLowerCase().inc
 
 const getPersonalizedRecommendations = async (userId, language = "en") => {
   const [profile, pregnancy] = await Promise.all([
-    Profile.findOne({ user: userId }).lean(),
+    Patient.findOne({ userId }).lean(),
     Pregnancy.findOne({ user: userId, isActive: true }).lean(),
   ]);
   const conditions = (profile?.medicalConditions || []).map((item) => String(item).toLowerCase());

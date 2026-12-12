@@ -60,134 +60,6 @@ const userSchema = new mongoose.Schema(
     },
 
 
-    // Doctor Profile
-
-    specialization: {
-      type: String,
-      default: "",
-      trim: true,
-    },
-
-    hospital: {
-      type: String,
-      default: "",
-      trim: true,
-    },
-
-    yearsOfExperience: {
-      type: Number,
-      min: 0,
-    },
-
-    // Doctor Verification
-
-    doctorVerification: {
-      status: {
-        type: String,
-        enum: [
-          "pending",
-          "verified",
-          "rejected",
-          "suspended",
-        ],
-        default: "pending",
-      },
-
-      // PMDC registration information
-      pmdcRegistrationNumber: {
-        type: String,
-        default: "",
-        trim: true,
-      },
-
-      registrationType: {
-        type: String,
-        enum: [
-          "permanent",
-          "provisional",
-          "specialist",
-          "",
-        ],
-        default: "",
-      },
-
-      // Academic / professional qualifications
-      qualifications: [
-        {
-          degree: {
-            type: String,
-            trim: true,
-          },
-
-          institution: {
-            type: String,
-            trim: true,
-          },
-
-          completionYear: {
-            type: Number,
-          },
-        },
-      ],
-
-      // Verification documents
-      documents: [
-        {
-          type: {
-            type: String,
-            enum: [
-              "pmdc_certificate",
-              "medical_degree",
-              "specialist_certificate",
-              "identity_document",
-              "other",
-            ],
-          },
-
-          url: {
-            type: String,
-            default: "",
-          },
-
-          publicId: {
-            type: String,
-            default: "",
-          },
-
-          resourceType: {
-  type: String,
-  default: "auto",
-},
-
-          originalName: {
-            type: String,
-            default: "",
-          },
-
-          uploadedAt: {
-            type: Date,
-            default: Date.now,
-          },
-        },
-      ],
-
-      // Admin verification information
-      verifiedAt: {
-        type: Date,
-      },
-
-      verifiedBy: {
-        type: mongoose.Schema.Types.ObjectId,
-        ref: "User",
-      },
-
-      rejectionReason: {
-        type: String,
-        default: "",
-        trim: true,
-      },
-    },
-
     // Email Verification
 
     isEmailVerified: {
@@ -243,77 +115,7 @@ profilePicture: {
 },
 
 
-// Doctor Public Profile
 
-bio: {
-  type: String,
-  default: "",
-  trim: true,
-  maxlength: 1000,
-},
-
-areasOfExpertise: {
-  type: [String],
-  default: [],
-},
-
-languages: {
-  type: [String],
-  default: [],
-},
-
-city: {
-  type: String,
-  default: "",
-  trim: true,
-},
-
-consultationFee: {
-  type: Number,
-  min: 0,
-  default: null,
-},
-
-// Doctor Weekly Availability
-
-weeklySchedule: {
-  type: [
-    {
-      day: {
-        type: Number,
-        min: 0,
-        max: 6,
-        required: true,
-      },
-      enabled: {
-        type: Boolean,
-        default: false,
-      },
-      slots: {
-        type: [
-          {
-            start: {
-              type: String,
-              match: /^([01]\d|2[0-3]):[0-5]\d$/,
-            },
-            end: {
-              type: String,
-              match: /^([01]\d|2[0-3]):[0-5]\d$/,
-            },
-          },
-        ],
-        default: [],
-      },
-    },
-  ],
-  default: [],
-},
-
-scheduleTimezone: {
-  type: String,
-  default: "Asia/Karachi",
-  trim: true,
-},
   },
   {
     timestamps: true,
@@ -344,5 +146,6 @@ userSchema.index(
   { emailVerificationExpire: 1 },
   { expireAfterSeconds: 0 }
 );
+
 
 module.exports = mongoose.model("User", userSchema);

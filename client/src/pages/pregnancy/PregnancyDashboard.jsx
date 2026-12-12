@@ -123,7 +123,7 @@ export default function PregnancyDashboard() {
   const quickActions = [
     { label: "Weekly Guide", to: "/pregnancy/weekly-guide", icon: ClipboardList },
     { label: "Reminders", to: "/pregnancy/reminders", icon: CalendarDays },
-    { label: "Update Pregnancy", to: "/pregnancy/update", icon: Sprout },
+    { label: "Update Pregnancy", to: "/pregnancy/register", icon: Sprout },
     { label: "View Timeline", to: "/pregnancy/timeline", icon: Milestone },
   ];
 

@@ -1,6 +1,6 @@
 import LocalizedText from "../../components/common/LocalizedText";
 import { useEffect, useMemo, useState } from "react";
-import { Activity, Apple, ArrowRight, Baby, BookOpen, CheckCircle2, HeartPulse, Loader2, Salad, ShieldCheck, Sparkles, Utensils } from "lucide-react";
+import { Activity, Apple, ArrowRight, Baby, CheckCircle2, HeartPulse, Loader2, Salad, ShieldCheck, Utensils } from "lucide-react";
 import PageLayout from "../../layouts/PageLayout";
 import { getPersonalizedDietaryRecommendations, getDietaryRecommendations } from "../../services/dietary.service";
 import NutrientGuidance from "./NutrientGuidance";
@@ -90,9 +90,10 @@ export default function DietNutritionPage() {
 
           {tab === "meals" && <div className="space-y-4">
             {pregnancy && <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl bg-[#EEF8F0] px-3 py-2.5 text-xs text-[#43865A]"><span className="font-semibold"><LocalizedText text={"Current stage: trimester"} leading={""} trailing={" "} />{pregnancy.trimester} <LocalizedText text={"· week"} leading={""} trailing={" "} />{pregnancy.currentWeek}</span><span><LocalizedText text={"Pregnancy-safe preparation guidance included"} leading={""} trailing={""} /></span></div>}
-            <MealPlanSection category={category} allergies={profile.allergies || []} conditions={profile.medicalConditions || []} pregnancy={pregnancy} />
+            <MealPlanSection />
             <Panel><p className="text-xs font-semibold text-[#513C48]"><LocalizedText text={"Why these meals?"} leading={""} trailing={""} /></p><p className="mt-1 text-xs leading-5 text-[#8F7482]">{(data?.personalizationNotes || []).slice(0, 2).join(" ") || "Meal suggestions use your health category and foods commonly available in Pakistan."}</p>{profile.allergies?.length > 0 && <p className="mt-2 text-[11px] text-[#A05B7A]"><LocalizedText text={"Allergies considered:"} leading={""} trailing={" "} />{profile.allergies.join(", ")}<LocalizedText text={". Always check ingredient labels and preparation."} leading={""} trailing={""} /></p>}</Panel>
           </div>}
+
 
           {tab === "nutrients" && <div className="space-y-3"><div><h2 className="text-lg font-semibold text-[#3D2A33]"><LocalizedText text={"Daily nutrient guide"} leading={""} trailing={""} /></h2><p className="mt-1 text-xs text-[#A8849A]"><LocalizedText text={"Recommended intake and local food sources for your life stage."} leading={""} trailing={""} /></p></div><NutrientGuidance pregnant={Boolean(pregnancy)} age={profile.age} /></div>}
 

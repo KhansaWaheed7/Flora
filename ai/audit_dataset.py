@@ -1,177 +1,39 @@
+"""Audit the source PCOS workbook before training."""
 import pandas as pd
-
+from preprocessing import load_dataset, FEATURE_COLUMNS, TARGET_COLUMN, SOURCE_CYCLE_LENGTH_COLUMN
 
 DATASET_PATH = "data/pcos.xlsx"
 
 
 def main():
+    df = load_dataset(DATASET_PATH)
+    print("\n========== FLORA PCOS DATASET AUDIT ==========")
+    print(f"Rows: {len(df)} | Columns: {len(df.columns)}")
+    print("\nMissing values:")
+    missing = df.isna().sum()
+    print(missing[missing > 0].to_string() if missing.any() else "None")
 
-    print("\n========================================")
-    print("       PCOS DATASET AUDIT")
-    print("========================================\n")
+    required = FEATURE_COLUMNS + [TARGET_COLUMN]
+    absent = [c for c in required if c not in df.columns]
+    if absent:
+        raise ValueError(f"Missing required columns: {absent}")
+    model_data = df[required].copy()
+    print("\nDuplicate rows across model features + target:")
+    print(int(model_data.duplicated().sum()))
+    print("\nTarget distribution:")
+    print(df[TARGET_COLUMN].value_counts(dropna=False).sort_index().to_string())
 
-    # Load workbook
-    excel_file = pd.ExcelFile(DATASET_PATH)
+    print("\nFeature ranges and unique values:")
+    for col in FEATURE_COLUMNS:
+        s = pd.to_numeric(df[col], errors="coerce")
+        print(f"{col}: min={s.min()}, max={s.max()}, unique={s.nunique(dropna=True)}")
 
-    print("Available sheets:")
-    for sheet in excel_file.sheet_names:
-        print(f"  - {sheet}")
-
-    print()
-
-
-    # Load Full_new sheet
-
-    df = pd.read_excel(
-        DATASET_PATH,
-        sheet_name="Full_new"
-    )
-
-    # Clean column names
-    df.columns = df.columns.str.strip()
-
-
-    # Basic information
-
-    print("Dataset shape:")
-    print(f"Rows    : {df.shape[0]}")
-    print(f"Columns : {df.shape[1]}")
-
-    print("\n========================================")
-    print("COLUMN NAMES")
-    print("========================================\n")
-
-    for i, column in enumerate(df.columns, start=1):
-        print(f"{i:02d}. {column}")
-
-
-    # Target distribution
-
-    target = "PCOS (Y/N)"
-
-    print("\n========================================")
-    print("TARGET DISTRIBUTION")
-    print("========================================\n")
-
-    if target in df.columns:
-
-        print(df[target].value_counts(dropna=False))
-
-        print("\nTarget percentages:")
-
-        percentages = (
-            df[target]
-            .value_counts(normalize=True, dropna=False)
-            .mul(100)
-            .round(2)
-        )
-
-        print(percentages)
-
-    else:
-
-        print(f"WARNING: Target column '{target}' not found.")
-
-
-    # Missing values
-
-    print("\n========================================")
-    print("MISSING VALUES")
-    print("========================================\n")
-
-    missing = df.isnull().sum()
-
-    missing = missing[missing > 0].sort_values(
-        ascending=False
-    )
-
-    if len(missing) == 0:
-
-        print("No missing values found.")
-
-    else:
-
-        print(missing)
-
-
-    # Data types
-
-    print("\n========================================")
-    print("DATA TYPES")
-    print("========================================\n")
-
-    print(df.dtypes)
-
-
-    # Duplicate rows
-
-    print("\n========================================")
-    print("DUPLICATES")
-    print("========================================\n")
-
-    duplicates = df.duplicated().sum()
-
-    print(f"Duplicate rows: {duplicates}")
-
-
-    # Unique values for selected features
-
-    important_columns = [
-        "Age (yrs)",
-        "BMI",
-        "Cycle length(days)",
-        "Cycle(R/I)",
-        "Weight gain(Y/N)",
-        "Pimples(Y/N)",
-        "Hair loss(Y/N)",
-        "hair growth(Y/N)",
-        "Skin darkening (Y/N)",
-        "Reg.Exercise(Y/N)",
-        "Fast food (Y/N)",
-        "PCOS (Y/N)",
-    ]
-
-    print("\n========================================")
-    print("SELECTED FEATURE VALUES")
-    print("========================================\n")
-
-    for column in important_columns:
-
-        if column not in df.columns:
-            print(f"{column}: NOT FOUND")
-            continue
-
-        print(f"\n{column}")
-
-        values = df[column].value_counts(
-            dropna=False
-        )
-
-        print(values.head(20))
-
-
-    # Numerical summary
-
-    print("\n========================================")
-    print("NUMERICAL SUMMARY")
-    print("========================================\n")
-
-    numerical = df.select_dtypes(
-        include="number"
-    )
-
-    if not numerical.empty:
-
-        print(
-            numerical.describe().round(2).to_string()
-        )
-
-
-    # Finished
-
-    print("\n========================================")
-    print("AUDIT COMPLETE")
-    print("========================================\n")
+    # The source cycle-length column is intentionally not a model feature.
+    if SOURCE_CYCLE_LENGTH_COLUMN in df.columns:
+        cycle = pd.to_numeric(df[SOURCE_CYCLE_LENGTH_COLUMN], errors="coerce")
+        print(f"\nEXCLUDED {SOURCE_CYCLE_LENGTH_COLUMN}: min={cycle.min()}, max={cycle.max()}")
+        print("Reason: values are 0..12 and their meaning/unit has not been reconciled with Flora's cycle-tracker days.")
+    print("\nAudit complete. Run python train.py to clean, deduplicate, split and evaluate.")
 
 
 if __name__ == "__main__":

@@ -1,13 +1,14 @@
 const EncryptionUtil = require("../utils/encryptionUtil");
 const Chat = require("../models/Chat");
 const User = require("../models/User");
-const Profile = require("../models/Profile");
+const Patient = require("../models/Patient");
 const Message = require("../models/Message");
 const ApiError = require("../utils/ApiError");
 
 const { emitToUser } = require("../socket/services/socketEmitter");
 const SocketEvents = require("../constants/socketEvents");
 const { createNotification } = require("./notification.service");
+const { getDoctorAccount, findDoctorAccounts } = require("./roleProfile.service");
 
 const DAY_NAMES = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
 
@@ -33,7 +34,7 @@ const createChat = async (patientId, doctorId, reason) => {
     );
   }
 
-  const doctor = await User.findById(doctorId);
+  const doctor = await getDoctorAccount(doctorId);
 
   if (!doctor) {
     throw new ApiError(
@@ -132,18 +133,8 @@ const createChat = async (patientId, doctorId, reason) => {
 // Get Available Doctors
 
 const getAvailableDoctors = async (patientId) => {
-  const doctors = await User.find({
-    role: "doctor",
-    "doctorVerification.status": "verified",
-    isEmailVerified: true,
-  })
-    .select(
-      "fullName specialization hospital yearsOfExperience profilePicture city consultationFee qualifications areasOfExpertise languages bio doctorVerification weeklySchedule scheduleTimezone"
-    )
-    .sort({
-      fullName: 1,
-    })
-    .lean();
+  const doctors = await findDoctorAccounts({ status: "verified", sort: { fullName: 1 } });
+  const verifiedDoctors = doctors.filter((doctor) => doctor.isEmailVerified);
 
 
   // Find active chats for this patient
@@ -162,8 +153,18 @@ const getAvailableDoctors = async (patientId) => {
   );
 
 
-  const doctorsWithChatStatus = doctors.map((doctor) => ({
-    ...doctor,
+  const doctorsWithChatStatus = verifiedDoctors.map((doctor) => {
+    const doctorData = doctor.toObject();
+    delete doctorData.email;
+    delete doctorData.phone;
+    delete doctorData.accountStatus;
+    delete doctorData.isEmailVerified;
+    delete doctorData.role;
+    delete doctorData.age;
+    delete doctorData.createdAt;
+    delete doctorData.updatedAt;
+    return {
+    ...doctorData,
 
     hasActiveChat: activeDoctorIds.has(
       doctor._id.toString()
@@ -173,7 +174,8 @@ const getAvailableDoctors = async (patientId) => {
       doctor.doctorVerification?.status || null,
     weeklySchedule: normalizePublicSchedule(doctor.weeklySchedule || []),
     scheduleTimezone: doctor.scheduleTimezone || "Asia/Karachi",
-  }));
+  };
+  });
 
   return doctorsWithChatStatus;
 };
@@ -181,17 +183,16 @@ const getAvailableDoctors = async (patientId) => {
 // Get Patient Consultation History
 
 const getMyRequests = async (patientId) => {
-  const chats = await Chat.find({
-    patient: patientId,
-  })
-    .populate(
-      "doctor",
-      "fullName specialization hospital yearsOfExperience profilePicture"
-    )
-    .sort({
-      createdAt: -1,
-    });
-
+  const chatDocs = await Chat.find({ patient: patientId })
+    .populate("doctor", "fullName profilePicture")
+    .sort({ createdAt: -1 });
+  const chats = chatDocs.map((chat) => chat.toObject());
+  await Promise.all(chats.map(async (chat) => {
+    if (chat.doctor?._id) {
+      const doctor = await getDoctorAccount(chat.doctor._id, { select: "fullName profilePicture role" });
+      if (doctor) chat.doctor = doctor.toObject();
+    }
+  }));
   return chats;
 };
 
@@ -199,32 +200,21 @@ const getMyRequests = async (patientId) => {
 // Get Conversations
 
 const getConversations = async (userId) => {
-  const chats = await Chat.find({
+  const chatDocs = await Chat.find({
     participants: userId,
-    status: {
-      $in: ["active", "pending"],
-    },
+    status: { $in: ["active", "pending"] },
   })
-    .populate(
-      "patient",
-      "fullName profilePicture"
-    )
-    .populate(
-      "doctor",
-      "fullName profilePicture specialization"
-    )
-    .populate({
-      path: "lastMessage",
-      select: "message createdAt sender",
-      populate: {
-        path: "sender",
-        select: "fullName",
-      },
-    })
-    .sort({
-      lastMessageAt: -1,
-      updatedAt: -1,
-    });
+    .populate("patient", "fullName profilePicture")
+    .populate("doctor", "fullName profilePicture")
+    .populate({ path: "lastMessage", select: "message createdAt sender", populate: { path: "sender", select: "fullName" } })
+    .sort({ lastMessageAt: -1, updatedAt: -1 });
+  const chats = chatDocs.map((chat) => chat.toObject());
+  await Promise.all(chats.map(async (chat) => {
+    if (chat.doctor?._id) {
+      const doctor = await getDoctorAccount(chat.doctor._id, { select: "fullName profilePicture role" });
+      if (doctor) chat.doctor = doctor.toObject();
+    }
+  }));
 
   const conversations = chats.map((chat) => {
     const isPatient =
@@ -273,12 +263,7 @@ const getDoctorProfileForConsultation = async (patientId, chatId) => {
     throw new ApiError(404, "Consultation not found.");
   }
 
-  const doctor = await User.findOne({
-    _id: chat.doctor,
-    role: "doctor",
-  }).select(
-    "fullName email phone profilePicture specialization hospital yearsOfExperience bio areasOfExpertise languages city consultationFee doctorVerification weeklySchedule scheduleTimezone"
-  );
+  const doctor = await getDoctorAccount(chat.doctor, { select: "fullName email phone profilePicture role" });
 
   if (!doctor) {
     throw new ApiError(404, "Doctor profile not found.");
@@ -365,7 +350,7 @@ const getPatientProfileForConsultation = async (doctorId, chatId) => {
     throw new ApiError(404, "Patient profile not found.");
   }
 
-  let profile = await Profile.findOne({ user: patient._id }).lean();
+  let profile = await Patient.findOne({ userId: patient._id }).lean();
 
   if (!profile) {
     profile = {

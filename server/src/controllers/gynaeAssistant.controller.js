@@ -1,7 +1,6 @@
 const {
   generateGynaeResponse,
 } = require("../services/gynaeAssistant.service");
-const { localizeStaticContent } = require("../utils/localization");
 
 const GynaeConversation = require("../models/GynaeConversation");
 const { createNotification } = require("../services/notification.service");
@@ -227,10 +226,21 @@ const getAssessmentQuestionPayload = (
 
 // Translate only display text. Stable IDs, option values, risk levels and types
 // remain unchanged so the existing assessment validation continues to work.
-const localizeGynaePayload = (payload, language) => {
-  // Assessment prompts and structured labels use Flora's local, curated Urdu
-  // dictionary. They are never sent to Gemini for translation.
-  return localizeStaticContent(payload, language);
+const localizeGynaePayload = async (payload, language) => {
+  if (language !== "ur" || !payload) return payload;
+  try {
+    const prompt = `Translate the user-facing English text in this JSON into natural, clear Urdu used in Pakistan.
+Preserve the exact JSON structure, every key, all IDs, option values, numeric values, risk levels, statuses and technical codes. Translate only human-readable text and labels. Return ONLY valid JSON.
+
+JSON:
+${JSON.stringify(payload)}`;
+    const raw = await generateGynaeResponse(prompt);
+    const cleaned = String(raw || "").replace(/```json/gi, "").replace(/```/g, "").trim();
+    return JSON.parse(cleaned);
+  } catch (error) {
+    console.error("Gynae Urdu localization fallback:", error.message);
+    return payload;
+  }
 };
 
 
@@ -316,7 +326,7 @@ const processAssessmentAnswer = async (
       nextQuestion.id;
 
     const assistantResponse = `${answerFeedback} ${nextQuestion.question}`;
-    const localized = localizeGynaePayload({
+    const localized = await localizeGynaePayload({
       response: assistantResponse,
       question: getAssessmentQuestionPayload(nextQuestion),
     }, language);
@@ -383,7 +393,7 @@ const processAssessmentAnswer = async (
         : `\n\nNo immediate red flags were identified from your answers.`
     );
 
-  const localizedFinal = localizeGynaePayload({
+  const localizedFinal = await localizeGynaePayload({
     response: finalResponse,
     assessment: {
       riskLevel: conversation.assessment.riskLevel,
@@ -440,7 +450,7 @@ const sendMessage = async (
       conversationId,
       message,
     } = req.body;
-    const language = (req.body.language || req.get("x-flora-language") || req.get("accept-language") || "en").toLowerCase().startsWith("ur") ? "ur" : "en";
+    const language = (req.body.language || req.get("accept-language") || "en").toLowerCase().startsWith("ur") ? "ur" : "en";
 
     
     // Validate message
@@ -780,7 +790,7 @@ Return ONLY valid JSON:
           confidence:
             result.confidence,
 
-          question: localizeGynaePayload(getAssessmentQuestionPayload(currentQuestion), language),
+          question: await localizeGynaePayload(getAssessmentQuestionPayload(currentQuestion), language),
           response: assistantResponse,
         },
       });
@@ -833,7 +843,7 @@ Return ONLY valid JSON:
 
       if (nextQuestion) {
         conversation.currentQuestion = nextQuestion.id;
-        nextQuestionPayload = localizeGynaePayload(getAssessmentQuestionPayload(nextQuestion), language);
+        nextQuestionPayload = await localizeGynaePayload(getAssessmentQuestionPayload(nextQuestion), language);
         assistantResponse = `${result.response} ${nextQuestionPayload?.text || nextQuestion.question}`;
       }
     }

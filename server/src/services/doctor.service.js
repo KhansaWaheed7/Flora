@@ -1,6 +1,6 @@
 const EncryptionUtil = require("../utils/encryptionUtil");
 const Chat = require("../models/Chat");
-const User = require("../models/User");
+const { getDoctorAccount } = require("./roleProfile.service");
 const ApiError = require("../utils/ApiError");
 const cloudinary = require("../config/cloudinary");
 const streamifier = require("streamifier");
@@ -188,9 +188,7 @@ const getDashboard = async (doctorId) => {
     })
     .limit(5);
 
-  const doctor = await User.findById(doctorId)
-    .select("weeklySchedule scheduleTimezone")
-    .lean();
+  const doctor = await getDoctorAccount(doctorId, { select: "role" });
 
   const schedule = normalizeSchedule(doctor?.weeklySchedule || []);
   const timezone = doctor?.scheduleTimezone || DEFAULT_TIMEZONE;
@@ -305,17 +303,16 @@ const acceptConsultation = async (doctorId, chatId) => {
     metadata: { chatId: chat._id, doctorId },
   });
 
-  await chat.populate(
-  "doctor",
-  "fullName specialization profilePicture"
-);
+  await chat.populate("doctor", "fullName profilePicture");
+  const doctorProfile = await getDoctorAccount(doctorId, { select: "fullName profilePicture role" });
+  const doctorPayload = doctorProfile ? doctorProfile.toObject() : chat.doctor;
 
 emitToUser(
   chat.patient,
   SocketEvents.CONSULTATION_ACCEPTED,
   {
     chatId: chat._id,
-    doctor: chat.doctor,
+    doctor: doctorPayload,
     acceptedAt: chat.acceptedAt,
   }
 );
@@ -355,17 +352,16 @@ const rejectConsultation = async (doctorId, chatId) => {
     metadata: { chatId: chat._id, doctorId },
   });
 
-  await chat.populate(
-  "doctor",
-  "fullName specialization profilePicture"
-);
+  await chat.populate("doctor", "fullName profilePicture");
+  const doctorProfile = await getDoctorAccount(doctorId, { select: "fullName profilePicture role" });
+  const doctorPayload = doctorProfile ? doctorProfile.toObject() : chat.doctor;
 
 emitToUser(
   chat.patient,
   SocketEvents.CONSULTATION_REJECTED,
   {
     chatId: chat._id,
-    doctor: chat.doctor,
+    doctor: doctorPayload,
   }
 );
 
@@ -421,10 +417,7 @@ const closeConsultation = async (doctorId, chatId) => {
 
 // Doctor Schedule
 const getDoctorSchedule = async (doctorId) => {
-  const doctor = await User.findOne({
-    _id: doctorId,
-    role: "doctor",
-  }).select("weeklySchedule scheduleTimezone");
+  const doctor = await getDoctorAccount(doctorId, { select: "role" });
 
   if (!doctor) {
     throw new ApiError(404, "Doctor profile not found.");
@@ -442,10 +435,7 @@ const getDoctorSchedule = async (doctorId) => {
 };
 
 const updateDoctorSchedule = async (doctorId, schedule, scheduleTimezone = DEFAULT_TIMEZONE) => {
-  const doctor = await User.findOne({
-    _id: doctorId,
-    role: "doctor",
-  });
+  const doctor = await getDoctorAccount(doctorId);
 
   if (!doctor) {
     throw new ApiError(404, "Doctor profile not found.");
@@ -466,12 +456,7 @@ const updateDoctorSchedule = async (doctorId, schedule, scheduleTimezone = DEFAU
 // Get Doctor Profile
 
 const getDoctorProfile = async (doctorId) => {
-  const doctor = await User.findOne({
-    _id: doctorId,
-    role: "doctor",
-  }).select(
-    "fullName email phone age profilePicture specialization hospital yearsOfExperience bio areasOfExpertise languages city consultationFee doctorVerification weeklySchedule scheduleTimezone"
-  );
+  const doctor = await getDoctorAccount(doctorId, { select: "fullName email phone age profilePicture role" });
 
   if (!doctor) {
     throw new ApiError(404, "Doctor profile not found.");
@@ -505,10 +490,7 @@ const getDoctorProfile = async (doctorId) => {
 // Update Doctor Profile
 
 const updateDoctorProfile = async (doctorId, data) => {
-  const doctor = await User.findOne({
-    _id: doctorId,
-    role: "doctor",
-  });
+  const doctor = await getDoctorAccount(doctorId);
 
   if (!doctor) {
     throw new ApiError(404, "Doctor profile not found.");
@@ -594,10 +576,7 @@ const uploadDoctorAvatar = async (doctorId, file) => {
     throw new ApiError(400, "No image file provided.");
   }
 
-  const doctor = await User.findOne({
-    _id: doctorId,
-    role: "doctor",
-  });
+  const doctor = await getDoctorAccount(doctorId);
 
   if (!doctor) {
     throw new ApiError(404, "Doctor profile not found.");
@@ -679,10 +658,7 @@ const uploadDoctorAvatar = async (doctorId, file) => {
 // Remove Doctor Profile Picture
 
 const removeDoctorAvatar = async (doctorId) => {
-  const doctor = await User.findOne({
-    _id: doctorId,
-    role: "doctor",
-  });
+  const doctor = await getDoctorAccount(doctorId);
 
   if (!doctor) {
     throw new ApiError(404, "Doctor profile not found.");
