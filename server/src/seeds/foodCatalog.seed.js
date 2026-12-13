@@ -90,12 +90,12 @@ module.exports = async function seedFoodCatalog() {
   const imageFiles = {
     "Whole-wheat roti": "flatbread", "Chapati": "flatbread", "Corn roti": "flatbread",
     "Plain paratha": "flatbread", "Aloo paratha": "aloo-paratha", "Aloo paratha with yogurt": "aloo-paratha",
-    "Halwa puri": "flatbread", "Anda paratha": "aloo-paratha", "Paratha with omelette": "aloo-paratha",
+    "Halwa puri": "flatbread", "Anda paratha": "anda-paratha", "Paratha with omelette": "anda-paratha",
     "Plain cooked rice": "rice", "Chicken pulao": "chicken-pulao", "Vegetable pulao": "chicken-pulao",
     "Chicken biryani": "chicken-pulao", "Daal chawal": "lentil", "Rajma chawal": "chickpea",
     "Cooked masoor daal": "lentil", "Chana daal": "lentil", "Moong daal": "lentil",
     "Urad daal": "lentil", "Mixed daal": "lentil", "Cooked chana": "chickpea",
-    "Chana masala": "chickpea", "Anda cholay": "chickpea", "Lobia curry": "chickpea",
+    "Chana masala": "chickpea", "Anda cholay": "chickpea",
     "Boiled chickpeas chaat": "chana-chaat", "Dahi bhallay": "chana-chaat",
     "Boiled egg": "egg", "Omelette": "egg", "Aloo anda bhujia": "egg",
     "Plain yogurt": "dairy", "Milk": "dairy", "Lassi (plain salted)": "dairy",
@@ -109,7 +109,7 @@ module.exports = async function seedFoodCatalog() {
     "Papaya": "papaya", "Pomegranate": "fruit", "Dates": "dates", "Strawberries": "strawberries",
     "Samosa": "snacks", "Pakora": "snacks", "Kheer": "kheer", "Peanuts": "peanuts",
     "Almonds": "almonds", "Walnuts": "walnuts", "Dates and milk": "dairy", "Roasted chana": "chickpea",
-    "Aloo paratha": "aloo-paratha", "Aloo paratha with yogurt": "aloo-paratha", "Anda paratha": "aloo-paratha",
+    "Aloo paratha": "aloo-paratha", "Aloo paratha with yogurt": "aloo-paratha", "Anda paratha": "anda-paratha",
   };
   const categoryImageFiles = {
     grain: "flatbread", pulse: "lentil", protein: "chicken-curry", dairy: "dairy",
